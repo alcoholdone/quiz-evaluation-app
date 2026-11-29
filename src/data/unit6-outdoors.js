@@ -415,5 +415,115 @@ export const unit6 = {
   <circle cx="68" cy="56" r="3" fill="#ffffff" opacity="0.55"/>
 </svg>`,
         explanation: '📦 By สะกดว่า B - Y แปลว่า ข้างๆ (อยู่ติดกัน) เช่น ลูกบอลอยู่ข้างๆ กล่อง (It’s by the box.) จ้า'
+      },
+      {
+        word: 'Igloo',
+        meaning: 'บ้านน้ำแข็ง',
+        syllable: 'ig-loo',
+        label: 'n',
+        image: `<svg viewBox="0 0 100 100" class="svg-icon" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="46" fill="#eff6ff"/>
+  <!-- Snowy ground -->
+  <ellipse cx="50" cy="82" rx="38" ry="8" fill="#dbeafe"/>
+  <!-- Igloo Dome -->
+  <path d="M 16,78 A 34,34 0 0,1 84,78 Z" fill="#ffffff" stroke="#60a5fa" stroke-width="2.5"/>
+  <!-- Ice brick grid lines -->
+  <path d="M 22,58 Q 50,52 78,58" fill="none" stroke="#93c5fd" stroke-width="1.8"/>
+  <path d="M 30,44 Q 50,39 70,44" fill="none" stroke="#93c5fd" stroke-width="1.8"/>
+  <line x1="50" y1="44" x2="50" y2="55" stroke="#93c5fd" stroke-width="1.8"/>
+  <line x1="35" y1="56" x2="33" y2="78" stroke="#93c5fd" stroke-width="1.8"/>
+  <line x1="65" y1="56" x2="67" y2="78" stroke="#93c5fd" stroke-width="1.8"/>
+  <!-- Igloo Entrance Tunnel -->
+  <path d="M 37,78 L 37,62 A 13,13 0 0,1 63,62 L 63,78 Z" fill="#e0f2fe" stroke="#3b82f6" stroke-width="2.2"/>
+  <path d="M 42,78 L 42,65 A 8,8 0 0,1 58,65 L 58,78 Z" fill="#1e3a8a"/>
+  <!-- Snowflakes -->
+  <circle cx="22" cy="28" r="2.2" fill="#93c5fd"/>
+  <circle cx="78" cy="30" r="2.2" fill="#93c5fd"/>
+  <circle cx="50" cy="20" r="2" fill="#bfdbfe"/>
+</svg>`,
+        explanation: '🧊 Igloo สะกดว่า I - G - L - O - O แปลว่า บ้านน้ำแข็ง บ้านทรงโดมที่สร้างจากก้อนน้ำแข็ง (ใช้ an นำหน้าเป็น an igloo) จ้า'
+      },
+      {
+        word: 'Bib',
+        meaning: 'ผ้ากันเปื้อน',
+        syllable: 'bib',
+        label: 'n',
+        image: `<svg viewBox="0 0 100 100" class="svg-icon" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="46" fill="#fdf2f8"/>
+  <!-- Neck straps -->
+  <path d="M 34,26 C 34,14 66,14 66,26" fill="none" stroke="#60a5fa" stroke-width="6" stroke-linecap="round"/>
+  <!-- Bib body -->
+  <path d="M 34,24 C 38,34 62,34 66,24 L 74,40 C 78,52 76,76 62,82 C 54,85 46,85 38,82 C 24,76 22,52 26,40 Z" fill="#93c5fd" stroke="#2563eb" stroke-width="2.5"/>
+  <!-- Inner white trim -->
+  <path d="M 36,30 C 42,38 58,38 64,30 L 69,43 C 72,53 70,71 59,76 C 53,79 47,79 41,76 C 30,71 28,53 31,43 Z" fill="#eff6ff"/>
+  <!-- Cute yellow star in the center -->
+  <polygon points="50,43 53,51 61,51 55,56 57,64 50,59 43,64 45,56 39,51 47,51" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+  <!-- Snap button -->
+  <circle cx="50" cy="18" r="2.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+</svg>`,
+        explanation: '👶 Bib สะกดว่า B - I - B แปลว่า ผ้ากันเปื้อน ผ้าคล้องคอสำหรับกันเปื้อนเวลารับประทานอาหารจ้า'
+      },
+      {
+        word: 'Big',
+        meaning: 'ใหญ่',
+        syllable: 'big',
+        label: 'n',
+        image: `<svg viewBox="0 0 100 100" class="svg-icon" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="46" fill="#fff7ed"/>
+  <!-- Ground shadow -->
+  <ellipse cx="44" cy="84" rx="28" ry="5" fill="#9a3412" opacity="0.16"/>
+  <!-- BIG Red Ball -->
+  <circle cx="44" cy="52" r="28" fill="#ef4444" stroke="#b91c1c" stroke-width="2.5"/>
+  <path d="M 22,42 Q 44,54 66,42" fill="none" stroke="#fecaca" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="33" cy="36" r="5" fill="#ffffff" opacity="0.5"/>
+  <!-- Little comparison ball on the right -->
+  <circle cx="82" cy="74" r="7" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+  <!-- Expand arrows highlighting BIG -->
+  <path d="M 44,16 L 44,21 M 44,16 L 40,20 M 44,16 L 48,20" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 78,52 L 73,52 M 78,52 L 74,48 M 78,52 L 74,56" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`,
+        explanation: '🎈 Big สะกดว่า B - I - G แปลว่า ใหญ่ มีขนาดใหญ่โตกว่าสิ่งของทั่วๆ ไปจ้า'
+      },
+      {
+        word: 'Pit',
+        meaning: 'หลุม',
+        syllable: 'pit',
+        label: 'n',
+        image: `<svg viewBox="0 0 100 100" class="svg-icon" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="46" fill="#fefce8"/>
+  <!-- Grassy ground patch -->
+  <ellipse cx="50" cy="64" rx="40" ry="20" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+  <!-- Soil rim around pit -->
+  <ellipse cx="50" cy="62" rx="28" ry="13" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+  <!-- Deep dark pit interior -->
+  <ellipse cx="50" cy="64" rx="22" ry="9.5" fill="#451a03"/>
+  <path d="M 32,65 Q 50,57 68,65" fill="none" stroke="#78350f" stroke-width="2"/>
+  <!-- Small dirt pebbles -->
+  <circle cx="20" cy="66" r="2.5" fill="#92400e"/>
+  <circle cx="80" cy="68" r="2.5" fill="#92400e"/>
+  <circle cx="72" cy="76" r="2" fill="#78350f"/>
+</svg>`,
+        explanation: '🕳️ Pit สะกดว่า P - I - T แปลว่า หลุม หลุมลึกที่อยู่บนพื้นดินจ้า'
+      },
+      {
+        word: 'Dig',
+        meaning: 'ขุด',
+        syllable: 'dig',
+        label: 'v',
+        image: `<svg viewBox="0 0 100 100" class="svg-icon" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="50" cy="50" r="46" fill="#ecfdf5"/>
+  <!-- Dirt mound & pit -->
+  <ellipse cx="50" cy="76" rx="34" ry="10" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+  <ellipse cx="44" cy="77" rx="16" ry="5.5" fill="#451a03"/>
+  <!-- Shovel handle & blade digging into the dirt -->
+  <line x1="72" y1="20" x2="50" y2="56" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 67,16 L 77,22 L 74,27 L 64,21 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="1.5"/>
+  <path d="M 43,53 L 57,61 L 47,76 Q 43,78 40,74 L 38,61 Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+  <!-- Flying dirt clods -->
+  <circle cx="26" cy="58" r="3" fill="#92400e"/>
+  <circle cx="32" cy="48" r="2.2" fill="#b45309"/>
+  <circle cx="22" cy="68" r="2.2" fill="#78350f"/>
+</svg>`,
+        explanation: '⛏️ Dig สะกดว่า D - I - G แปลว่า ขุด การใช้พลั่วหรือมือขุดดินให้เป็นหลุมจ้า'
       }
     ]};

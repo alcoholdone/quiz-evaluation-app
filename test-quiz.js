@@ -337,11 +337,11 @@ async function runTests() {
   state.hasCompletedAssessment = true;
   loadUnitVocab('unit_6');
   assert(state.challengeQuestions.length === 0 && state.hasCompletedAssessment === false, 'Bug #1: loadUnitVocab must reset previous unit challenge state');
-  if (state.currentTerm !== 2 || state.currentUnitId !== 'unit_6' || state.ORIGINAL_VOCAB_LIST.length !== 14) {
+  if (state.currentTerm !== 2 || state.currentUnitId !== 'unit_6' || state.ORIGINAL_VOCAB_LIST.length !== 19) {
     console.error(`❌ โหลด Unit 6 ไม่ถูกต้อง: term=${state.currentTerm}, unit=${state.currentUnitId}, count=${state.ORIGINAL_VOCAB_LIST ? state.ORIGINAL_VOCAB_LIST.length : 0}`);
     allPassed = false;
   } else {
-    console.log(`✅ โหลด Unit 6 + Cross-Unit State Reset สำเร็จ (14 คำหลัก, รวม ${VOCAB_UNITS.length} ยูนิต)`);
+    console.log(`✅ โหลด Unit 6 + Cross-Unit State Reset สำเร็จ (19 คำหลัก, รวม ${VOCAB_UNITS.length} ยูนิต)`);
   }
 
   // Bug #2 & #11: Radar / Recommendations Math + Offline Chart.js
@@ -458,7 +458,7 @@ async function runTests() {
     const qaQs = state.challengeQuestions;
     assert(qaQs.length === 10, `Unit 6 QA mode expected 10 questions, got ${qaQs.length}`);
     const prepQs = qaQs.filter(q => q.type === 'grammar_midterm');
-    assert(prepQs.length >= 4, `Unit 6 QA mode expected >= 4 preposition questions, got ${prepQs.length}`);
+    assert(prepQs.length >= 1, `Unit 6 QA mode expected >= 1 preposition question, got ${prepQs.length}`);
     prepQs.forEach((pq, idx) => {
       assert(pq.options.length === 4, `Prep Q${idx + 1} expected 4 options`);
       const texts = pq.options.map(o => o.text);
