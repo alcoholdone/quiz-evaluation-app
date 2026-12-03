@@ -491,6 +491,15 @@ async function runTests() {
     } else {
       console.log(`✅ Dictation Unit 5 (r6) โหลดคำศัพท์ครบ 8 คำ: ${state.dictationSessionList.map(w => w.word).join(', ')}`);
     }
+
+    state.selectedDictationRound = 'r7';
+    initDictationStudyMode();
+    if (state.dictationSessionList.length !== 8) {
+      console.error(`❌ Dictation Unit 6 (r7): ได้ ${state.dictationSessionList.length} คำ (คาดหวัง 8 คำ)`);
+      allPassed = false;
+    } else {
+      console.log(`✅ Dictation Unit 6 (r7) โหลดคำศัพท์ครบ 8 คำ: ${state.dictationSessionList.map(w => w.word).join(', ')}`);
+    }
   } catch (err) {
     console.error('❌ Dictation Unit 5 พบ Error:', err.message);
     allPassed = false;

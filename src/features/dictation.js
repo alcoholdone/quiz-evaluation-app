@@ -445,7 +445,7 @@ export function renderDictationHistoryInDashboard() {
     const item = document.createElement('div');
     item.className = 'dictation-history-item';
 
-    const totalQ = attempt.total || (attempt.round === 'r6' ? 8 : 5);
+    const totalQ = attempt.total || (DICTATION_ROUNDS[attempt.round]?.length || 5);
     let stars = '';
     for (let s = 0; s < totalQ; s++) {
       stars += s < attempt.score ? '⭐' : '☆';

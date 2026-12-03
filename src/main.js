@@ -166,12 +166,14 @@ export function setupEventListeners() {
   const btnR4 = document.getElementById('btn-dictation-r4');
   const btnR5 = document.getElementById('btn-dictation-r5');
   const btnR6 = document.getElementById('btn-dictation-r6');
+  const btnR7 = document.getElementById('btn-dictation-r7');
   if (btnR1) btnR1.addEventListener('click', () => updateDictationRound('r1'));
   if (btnR2) btnR2.addEventListener('click', () => updateDictationRound('r2'));
   if (btnR3) btnR3.addEventListener('click', () => updateDictationRound('r3'));
   if (btnR4) btnR4.addEventListener('click', () => updateDictationRound('r4'));
   if (btnR5) btnR5.addEventListener('click', () => updateDictationRound('r5'));
   if (btnR6) btnR6.addEventListener('click', () => updateDictationRound('r6'));
+  if (btnR7) btnR7.addEventListener('click', () => updateDictationRound('r7'));
 
   // Unit 5 Exam Study Guide buttons
   const btnGoUnit5Exam = document.getElementById('btn-go-unit5-exam');
