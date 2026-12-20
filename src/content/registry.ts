@@ -65,8 +65,8 @@ const scenarioSvgUrls = import.meta.glob<string>('/content/scenarios/images/*.sv
   import: 'default',
 });
 
-const examModules = import.meta.glob<ExamBlueprint>('/content/exams/*.json', {
-  eager: true,
+const examLoaders = import.meta.glob<ExamBlueprint>('/content/exams/*.json', {
+  eager: false,
   import: 'default',
 });
 
@@ -76,9 +76,7 @@ const unitsSorted: readonly UnitMeta[] = Object.values(unitMetaModules).sort(
 
 const unitsById = new Map<string, UnitMeta>(unitsSorted.map((u) => [u.id, u]));
 
-const examsSorted: readonly ExamBlueprint[] = Object.values(examModules).sort(
-  (a, b) => a.term - b.term || a.id.localeCompare(b.id),
-);
+let cachedExams: readonly ExamBlueprint[] | null = null;
 
 function resolveUnitSlug(unitId: string): string | undefined {
   return unitsById.get(unitId)?.slug;
@@ -165,6 +163,14 @@ export function getScenarioSvgUrl(file: string): string | undefined {
   return scenarioSvgUrls[`/content/scenarios/images/${file}`];
 }
 
-export function listExams(): readonly ExamBlueprint[] {
-  return examsSorted;
+export async function loadAllExams(): Promise<readonly ExamBlueprint[]> {
+  if (cachedExams) return cachedExams;
+  const loaded = await Promise.all(Object.values(examLoaders).map((loader) => loader()));
+  cachedExams = loaded.sort((a, b) => a.term - b.term || a.id.localeCompare(b.id));
+  return cachedExams;
+}
+
+export async function loadExamBlueprint(examId: string): Promise<ExamBlueprint | undefined> {
+  const exams = await loadAllExams();
+  return exams.find((exam) => exam.id === examId);
 }

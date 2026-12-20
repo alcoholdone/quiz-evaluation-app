@@ -1,11 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { PhaseStub } from '@/shared/ui/PhaseStub';
+import { DashboardPage } from '@/features/dashboard/DashboardPage';
 
 export const Route = createFileRoute('/dashboard')({
-  component: () => (
-    <PhaseStub
-      title="รายงานผลสำหรับผู้ปกครอง"
-      description="กำลังย้ายกราฟ Chart.js, แยกทักษะ, เฉลยรายข้อ และคำแนะนำผู้ปกครองใน Phase 3B"
-    />
-  ),
+  component: DashboardPage,
 });

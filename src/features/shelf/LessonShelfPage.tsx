@@ -1,8 +1,9 @@
 import { Link, useNavigate } from '@tanstack/react-router';
 import { BookOpen, PencilLine, Sparkles } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAppStore } from '@/app/store';
-import { listExams, listUnits } from '@/content/registry';
+import { listUnits, loadAllExams } from '@/content/registry';
+import type { ExamBlueprint } from '@/content/schemas';
 import { cn } from '@/shared/lib/cn';
 import { ACCENT_STYLES } from '@/shared/ui/unit-accent';
 
@@ -10,13 +11,23 @@ type TermFilter = 'all' | '1' | '2';
 
 export function LessonShelfPage() {
   const [term, setTerm] = useState<TermFilter>('all');
+  const [exams, setExams] = useState<readonly ExamBlueprint[]>([]);
   const activeUnitId = useAppStore((s) => s.activeUnitId);
   const setActiveUnit = useAppStore((s) => s.setActiveUnit);
   const navigate = useNavigate();
 
   const units = listUnits();
-  const exams = listExams();
   const visibleUnits = term === 'all' ? units : units.filter((u) => String(u.term) === term);
+
+  useEffect(() => {
+    let active = true;
+    void loadAllExams().then((loaded) => {
+      if (active) setExams(loaded);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const openUnit = (unitId: string, destination: '/learn' | '/game' | '/special') => {
     setActiveUnit(unitId);
