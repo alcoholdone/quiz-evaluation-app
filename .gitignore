@@ -7,3 +7,11 @@ Thumbs.db
 
 # Claude local settings (machine-specific)
 .claude/settings.local.json
+
+# Build & tooling
+node_modules/
+dist/
+.vite/
+coverage/
+src/routeTree.gen.ts
+.firebase/
