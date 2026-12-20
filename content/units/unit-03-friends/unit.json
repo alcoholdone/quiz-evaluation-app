@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "unit_3",
+  "slug": "unit-03-friends",
+  "order": 3,
+  "term": 1,
+  "title": "Unit 3: Friends and play",
+  "code": "Unit 3",
+  "titleEn": "Friends & play",
+  "titleTh": "เพื่อนและการเล่น",
+  "icon": "🏫",
+  "accent": "plum",
+  "hasSpecial": true
+}

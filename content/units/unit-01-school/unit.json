@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "unit_1",
+  "slug": "unit-01-school",
+  "order": 1,
+  "term": 1,
+  "title": "Unit 1: Things for school",
+  "code": "Unit 1",
+  "titleEn": "Things for school",
+  "titleTh": "สิ่งของในโรงเรียน",
+  "icon": "✏️",
+  "accent": "sage"
+}

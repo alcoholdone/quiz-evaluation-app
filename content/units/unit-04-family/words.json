@@ -1,0 +1,237 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_4",
+  "words": [
+    {
+      "id": "grandmother",
+      "word": "Grandmother",
+      "meaning": "คุณยาย / คุณย่า",
+      "media": {
+        "kind": "svg",
+        "file": "grandmother.svg"
+      },
+      "label": "n",
+      "explanation": "👵 Grandmother สะกดว่า G - R - A - N - D - M - O - T - H - E - R แปลว่า คุณยาย หรือ คุณย่า คือแม่ของพ่อหรือแม่ของเราจ้า"
+    },
+    {
+      "id": "grandfather",
+      "word": "Grandfather",
+      "meaning": "คุณตา / คุณปู่",
+      "media": {
+        "kind": "svg",
+        "file": "grandfather.svg"
+      },
+      "label": "n",
+      "explanation": "👴 Grandfather สะกดว่า G - R - A - N - D - F - A - T - H - E - R แปลว่า คุณตา หรือ คุณปู่ คือพ่อของพ่อหรือแม่ของเราจ้า"
+    },
+    {
+      "id": "mother",
+      "word": "Mother",
+      "meaning": "แม่",
+      "media": {
+        "kind": "svg",
+        "file": "mother.svg"
+      },
+      "label": "n",
+      "explanation": "👩 Mother สะกดว่า M - O - T - H - E - R แปลว่า แม่ คือผู้หญิงที่ให้กำเนิดหรือเลี้ยงดูเราจ้า"
+    },
+    {
+      "id": "father",
+      "word": "Father",
+      "meaning": "พ่อ",
+      "media": {
+        "kind": "svg",
+        "file": "father.svg"
+      },
+      "label": "n",
+      "explanation": "👨 Father สะกดว่า F - A - T - H - E - R แปลว่า พ่อ คือผู้ชายที่ให้กำเนิดหรือเลี้ยงดูเราจ้า"
+    },
+    {
+      "id": "sister",
+      "word": "Sister",
+      "meaning": "พี่สาว / น้องสาว",
+      "media": {
+        "kind": "svg",
+        "file": "sister.svg"
+      },
+      "label": "n",
+      "explanation": "👧 Sister สะกดว่า S - I - S - T - E - R แปลว่า พี่สาว หรือ น้องสาว คือสมาชิกในครอบครัวที่เป็นผู้หญิงจ้า"
+    },
+    {
+      "id": "brother",
+      "word": "Brother",
+      "meaning": "พี่ชาย / น้องชาย",
+      "media": {
+        "kind": "svg",
+        "file": "brother.svg"
+      },
+      "label": "n",
+      "explanation": "👦 Brother สะกดว่า B - R - O - T - H - E - R แปลว่า พี่ชาย หรือ น้องชาย คือสมาชิกในครอบครัวที่เป็นผู้ชายจ้า"
+    },
+    {
+      "id": "baby-sister",
+      "word": "Baby sister",
+      "meaning": "น้องสาวคนเล็ก",
+      "media": {
+        "kind": "svg",
+        "file": "baby-sister.svg"
+      },
+      "label": "n",
+      "explanation": "👶🎀 Baby sister สะกดว่า B - A - B - Y  S - I - S - T - E - R แปลว่า น้องสาวคนเล็ก คือน้องสาวที่ยังเป็นทารกหรือเด็กเล็กมากๆ จ้า"
+    },
+    {
+      "id": "baby-brother",
+      "word": "Baby brother",
+      "meaning": "น้องชายคนเล็ก",
+      "media": {
+        "kind": "svg",
+        "file": "baby-brother.svg"
+      },
+      "label": "n",
+      "explanation": "👶💙 Baby brother สะกดว่า B - A - B - Y  B - R - O - T - H - E - R แปลว่า น้องชายคนเล็ก คือน้องชายที่ยังเป็นทารกหรือเด็กเล็กมากๆ จ้า"
+    },
+    {
+      "id": "tall",
+      "word": "Tall",
+      "meaning": "สูง",
+      "media": {
+        "kind": "svg",
+        "file": "tall.svg"
+      },
+      "label": "adj",
+      "explanation": "📏 Tall สะกดว่า T - A - L - L แปลว่า สูง ใช้บอกว่าใครหรืออะไรมีความสูงมากกว่าปกติจ้า"
+    },
+    {
+      "id": "short",
+      "word": "Short",
+      "meaning": "เตี้ย, สั้น",
+      "media": {
+        "kind": "svg",
+        "file": "short.svg"
+      },
+      "label": "adj",
+      "explanation": "📏 Short สะกดว่า S - H - O - R - T แปลว่า เตี้ย หรือ สั้น ใช้บอกว่าใครหรืออะไรมีความสูงน้อยกว่าปกติ หรือมีความยาวน้อยจ้า"
+    },
+    {
+      "id": "young",
+      "word": "Young",
+      "meaning": "อายุน้อย",
+      "media": {
+        "kind": "svg",
+        "file": "young.svg"
+      },
+      "label": "adj",
+      "explanation": "🌟 Young สะกดว่า Y - O - U - N - G แปลว่า อายุน้อย ใช้บอกว่าใครหรืออะไรยังมีอายุน้อย หรือยังเยาว์วัยจ้า"
+    },
+    {
+      "id": "old",
+      "word": "Old",
+      "meaning": "อายุมาก, แก่",
+      "media": {
+        "kind": "svg",
+        "file": "old.svg"
+      },
+      "label": "adj",
+      "explanation": "👴 Old สะกดว่า O - L - D แปลว่า อายุมาก หรือ แก่ ใช้บอกว่าใครหรืออะไรมีอายุมาก เป็นคำตรงข้ามกับ Young จ้า"
+    },
+    {
+      "id": "pretty",
+      "word": "Pretty",
+      "meaning": "สวย, น่ารัก",
+      "media": {
+        "kind": "svg",
+        "file": "pretty.svg"
+      },
+      "label": "adj",
+      "explanation": "🌸 Pretty สะกดว่า P - R - E - T - T - Y แปลว่า สวย หรือ น่ารัก ใช้ชมคนหรือสิ่งของที่ดูสวยงามน่ามองจ้า"
+    },
+    {
+      "id": "handsome",
+      "word": "Handsome",
+      "meaning": "หล่อ, รูปหล่อ",
+      "media": {
+        "kind": "svg",
+        "file": "handsome.svg"
+      },
+      "label": "adj",
+      "explanation": "🤵 Handsome สะกดว่า H - A - N - D - S - O - M - E แปลว่า หล่อ หรือ รูปหล่อ ใช้ชมผู้ชายที่ดูดีน่ามอง คล้ายกับคำว่า Pretty ที่ใช้ชมผู้หญิงจ้า"
+    },
+    {
+      "id": "say",
+      "word": "Say",
+      "meaning": "พูด, กล่าว",
+      "media": {
+        "kind": "svg",
+        "file": "say.svg"
+      },
+      "label": "v.t",
+      "explanation": "🗣️ Say สะกดว่า S - A - Y แปลว่า พูด หรือ กล่าว ใช้ตอนที่เราเอ่ยคำพูดออกมา เช่น Say hello! คือ พูดว่าสวัสดีจ้า"
+    },
+    {
+      "id": "read",
+      "word": "Read",
+      "meaning": "อ่าน",
+      "media": {
+        "kind": "svg",
+        "file": "read.svg"
+      },
+      "label": "v.t",
+      "explanation": "📖 Read สะกดว่า R - E - A - D แปลว่า อ่าน ใช้ตอนที่เรามองตัวหนังสือแล้วเข้าใจความหมาย เช่น Read a book คือ อ่านหนังสือจ้า"
+    },
+    {
+      "id": "write",
+      "word": "Write",
+      "meaning": "เขียน",
+      "media": {
+        "kind": "svg",
+        "file": "write.svg"
+      },
+      "label": "v.t",
+      "explanation": "✏️ Write สะกดว่า W - R - I - T - E แปลว่า เขียน ใช้ตอนที่เราใช้ดินสอหรือปากกาเขียนตัวหนังสือลงบนกระดาษจ้า"
+    },
+    {
+      "id": "ask",
+      "word": "Ask",
+      "meaning": "ถาม",
+      "media": {
+        "kind": "svg",
+        "file": "ask.svg"
+      },
+      "label": "v.t",
+      "explanation": "🙋 Ask สะกดว่า A - S - K แปลว่า ถาม เช่น ถามคำถามคุณครูหรือเพื่อนๆ จ้า"
+    },
+    {
+      "id": "answer",
+      "word": "Answer",
+      "meaning": "ตอบ",
+      "media": {
+        "kind": "svg",
+        "file": "answer.svg"
+      },
+      "label": "v.t",
+      "explanation": "💡 Answer สะกดว่า A - N - S - W - E - R แปลว่า ตอบ เช่น ตอบคำถามที่คุณครูถามจ้า"
+    },
+    {
+      "id": "apple",
+      "word": "Apple",
+      "meaning": "แอปเปิ้ล",
+      "media": {
+        "kind": "svg",
+        "file": "apple.svg"
+      },
+      "label": "n",
+      "explanation": "🍎 Apple สะกดว่า A - P - P - L - E แปลว่า แอปเปิ้ล เป็นผลไม้ลูกกลมสีแดงหรือสีเขียว กินแล้วกรอบหวานและมีประโยชน์จ้า"
+    },
+    {
+      "id": "cap",
+      "word": "Cap",
+      "meaning": "หมวกแก๊ป",
+      "media": {
+        "kind": "svg",
+        "file": "cap.svg"
+      },
+      "label": "n",
+      "explanation": "🧢 Cap สะกดว่า C - A - P แปลว่า หมวกแก๊ป เป็นหมวกที่มีปีกยื่นออกมาด้านหน้า ใส่กันแดดตอนออกไปเล่นข้างนอกจ้า"
+    }
+  ]
+}

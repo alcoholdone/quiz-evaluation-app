@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_6",
+  "rounds": [
+    {
+      "id": "r7",
+      "term": 2,
+      "label": "ยูนิต 6",
+      "words": [
+        "weather",
+        "windy",
+        "cloudy",
+        "flower",
+        "cloud",
+        "puddle",
+        "under",
+        "igloo"
+      ]
+    }
+  ]
+}

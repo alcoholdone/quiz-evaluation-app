@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "final_exam_prep",
+  "term": 1,
+  "icon": "🏆",
+  "title": "ติวสอบปลายภาค",
+  "subtitle": "Unit 3–4 + Grammar",
+  "questionCount": 29,
+  "bonusStars": 25,
+  "theme": "final",
+  "sections": []
+}

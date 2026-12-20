@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_3",
+  "words": [
+    {
+      "id": "friend",
+      "word": "Friend",
+      "meaning": "เพื่อน",
+      "media": {
+        "kind": "emoji",
+        "value": "🧑‍🤝‍🧑"
+      },
+      "label": "n",
+      "explanation": "🧑‍🤝‍🧑 Friend สะกดว่า F - R - I - E - N - D แปลว่า เพื่อน ที่เราเล่นและเรียนด้วยกันจ้า"
+    },
+    {
+      "id": "play",
+      "word": "Play",
+      "meaning": "เล่น",
+      "media": {
+        "kind": "emoji",
+        "value": "🪀"
+      },
+      "label": "v",
+      "explanation": "🪀 Play สะกดว่า P - L - A - Y แปลว่า เล่น ของเล่นหรือกิจกรรมแสนสนุกจ้า"
+    },
+    {
+      "id": "notebook",
+      "word": "Notebook",
+      "meaning": "สมุดจด",
+      "media": {
+        "kind": "emoji",
+        "value": "📓"
+      },
+      "label": "n",
+      "explanation": "📓 Notebook สะกดว่า N - O - T - E - B - O - O - K แปลว่า สมุดจด เอาไว้จดบันทึกสิ่งต่างๆ จ้า"
+    },
+    {
+      "id": "pencil-case",
+      "word": "Pencil case",
+      "meaning": "กล่องดินสอ",
+      "media": {
+        "kind": "svg",
+        "file": "pencil-case.svg"
+      },
+      "label": "n",
+      "explanation": "✏️ Pencil case สะกดว่า P - E - N - C - I - L - C - A - S - E แปลว่า กล่องดินสอ เอาไว้เก็บอุปกรณ์เขียนหนังสือให้เรียบร้อยจ้า"
+    },
+    {
+      "id": "one",
+      "word": "One",
+      "meaning": "หนึ่ง",
+      "media": {
+        "kind": "emoji",
+        "value": "1️⃣"
+      },
+      "label": "n",
+      "explanation": "1️⃣ One สะกดว่า O - N - E แปลว่า หนึ่ง (จำนวน 1) จ้า"
+    },
+    {
+      "id": "two",
+      "word": "Two",
+      "meaning": "สอง",
+      "media": {
+        "kind": "emoji",
+        "value": "2️⃣"
+      },
+      "label": "n",
+      "explanation": "2️⃣ Two สะกดว่า T - W - O แปลว่า สอง (จำนวน 2) จ้า"
+    },
+    {
+      "id": "three",
+      "word": "Three",
+      "meaning": "สาม",
+      "media": {
+        "kind": "emoji",
+        "value": "3️⃣"
+      },
+      "label": "n",
+      "explanation": "3️⃣ Three สะกดว่า T - H - R - E - E แปลว่า สาม (จำนวน 3) จ้า"
+    },
+    {
+      "id": "four",
+      "word": "Four",
+      "meaning": "สี่",
+      "media": {
+        "kind": "emoji",
+        "value": "4️⃣"
+      },
+      "label": "n",
+      "explanation": "4️⃣ Four สะกดว่า F - O - U - R แปลว่า สี่ (จำนวน 4) จ้า"
+    },
+    {
+      "id": "five",
+      "word": "Five",
+      "meaning": "ห้า",
+      "media": {
+        "kind": "emoji",
+        "value": "5️⃣"
+      },
+      "label": "n",
+      "explanation": "5️⃣ Five สะกดว่า F - I - V - E แปลว่า ห้า (จำนวน 5) จ้า"
+    },
+    {
+      "id": "six",
+      "word": "Six",
+      "meaning": "หก",
+      "media": {
+        "kind": "emoji",
+        "value": "6️⃣"
+      },
+      "label": "n",
+      "explanation": "6️⃣ Six สะกดว่า S - I - X แปลว่า หก (จำนวน 6) จ้า"
+    },
+    {
+      "id": "seven",
+      "word": "Seven",
+      "meaning": "เจ็ด",
+      "media": {
+        "kind": "emoji",
+        "value": "7️⃣"
+      },
+      "label": "n",
+      "explanation": "7️⃣ Seven สะกดว่า S - E - V - E - N แปลว่า เจ็ด (จำนวน 7) จ้า"
+    },
+    {
+      "id": "eight",
+      "word": "Eight",
+      "meaning": "แปด",
+      "media": {
+        "kind": "emoji",
+        "value": "8️⃣"
+      },
+      "label": "n",
+      "explanation": "8️⃣ Eight สะกดว่า E - I - G - H - T แปลว่า แปด (จำนวน 8) จ้า"
+    },
+    {
+      "id": "nine",
+      "word": "Nine",
+      "meaning": "เก้า",
+      "media": {
+        "kind": "emoji",
+        "value": "9️⃣"
+      },
+      "label": "n",
+      "explanation": "9️⃣ Nine สะกดว่า N - I - N - E แปลว่า เก้า (จำนวน 9) จ้า"
+    },
+    {
+      "id": "ten",
+      "word": "Ten",
+      "meaning": "สิบ",
+      "media": {
+        "kind": "emoji",
+        "value": "🔟"
+      },
+      "label": "n",
+      "explanation": "🔟 Ten สะกดว่า T - E - N แปลว่า สิบ (จำนวน 10) จ้า"
+    },
+    {
+      "id": "cd",
+      "word": "CD",
+      "meaning": "แผ่นซีดี",
+      "media": {
+        "kind": "emoji",
+        "value": "💿"
+      },
+      "label": "n",
+      "explanation": "💿 CD ย่อมาจาก Compact Disc แปลว่า แผ่นซีดี ใช้เก็บข้อมูล เพลง หรือวิดีโอจ้า"
+    },
+    {
+      "id": "video-game",
+      "word": "Video game",
+      "meaning": "วีดีโอเกม",
+      "media": {
+        "kind": "emoji",
+        "value": "🎮"
+      },
+      "label": "n",
+      "explanation": "🎮 Video game สะกดว่า V - I - D - E - O G - A - M - E แปลว่า วีดีโอเกม เกมที่เล่นบนหน้าจอสนุกมากๆ จ้า"
+    },
+    {
+      "id": "cell-phone",
+      "word": "Cell phone",
+      "meaning": "โทรศัพท์เคลื่อนที่",
+      "media": {
+        "kind": "emoji",
+        "value": "📱"
+      },
+      "label": "n",
+      "explanation": "📱 Cell phone สะกดว่า C - E - L - L P - H - O - N - E แปลว่า โทรศัพท์เคลื่อนที่ ใช้โทรหาคนที่เรารักได้ทุกที่จ้า"
+    },
+    {
+      "id": "computer",
+      "word": "Computer",
+      "meaning": "คอมพิวเตอร์",
+      "media": {
+        "kind": "emoji",
+        "value": "💻"
+      },
+      "label": "n",
+      "explanation": "💻 Computer สะกดว่า C - O - M - P - U - T - E - R แปลว่า คอมพิวเตอร์ ใช้ทำงาน เรียนรู้ และเล่นเกมได้จ้า"
+    },
+    {
+      "id": "point",
+      "word": "Point",
+      "meaning": "ชี้",
+      "media": {
+        "kind": "emoji",
+        "value": "👆"
+      },
+      "label": "v",
+      "explanation": "👆 Point สะกดว่า P - O - I - N - T แปลว่า ชี้ เช่น She can point to the door. แปลว่า เธอสามารถชี้ไปที่ประตูได้จ้า"
+    },
+    {
+      "id": "find",
+      "word": "Find",
+      "meaning": "พบ, เจอ",
+      "media": {
+        "kind": "emoji",
+        "value": "🔍"
+      },
+      "label": "v",
+      "explanation": "🔍 Find สะกดว่า F - I - N - D แปลว่า พบ หรือ เจอ เช่น I can find my toys. แปลว่า ฉันสามารถหาของเล่นของฉันเจอจ้า"
+    },
+    {
+      "id": "count",
+      "word": "Count",
+      "meaning": "นับ",
+      "media": {
+        "kind": "emoji",
+        "value": "🔢"
+      },
+      "label": "v",
+      "explanation": "🔢 Count สะกดว่า C - O - U - N - T แปลว่า นับ เช่น Let's count together! แปลว่า มานับด้วยกันเลยจ้า"
+    },
+    {
+      "id": "door",
+      "word": "Door",
+      "meaning": "ประตู",
+      "media": {
+        "kind": "emoji",
+        "value": "🚪"
+      },
+      "label": "n",
+      "explanation": "🚪 Door สะกดว่า D - O - O - R แปลว่า ประตู เช่น Open the door, please. แปลว่า ช่วยเปิดประตูหน่อยนะจ้า"
+    },
+    {
+      "id": "toys",
+      "word": "Toys",
+      "meaning": "ของเล่น",
+      "media": {
+        "kind": "emoji",
+        "value": "🧸"
+      },
+      "label": "n",
+      "explanation": "🧸 Toys สะกดว่า T - O - Y - S แปลว่า ของเล่น เช่น I have many toys. แปลว่า ฉันมีของเล่นเยอะมากจ้า"
+    },
+    {
+      "id": "tiger",
+      "word": "Tiger",
+      "meaning": "เสือ",
+      "media": {
+        "kind": "emoji",
+        "value": "🐯"
+      },
+      "label": "n",
+      "explanation": "🐯 Tiger สะกดว่า T - I - G - E - R แปลว่า เสือ สัตว์ใหญ่ลายพาดกลอนที่แข็งแรงมากจ้า"
+    },
+    {
+      "id": "duck",
+      "word": "Duck",
+      "meaning": "เป็ด",
+      "media": {
+        "kind": "emoji",
+        "value": "🦆"
+      },
+      "label": "n",
+      "explanation": "🦆 Duck สะกดว่า D - U - C - K แปลว่า เป็ด ชอบว่ายน้ำและร้อง ก๊าบๆ จ้า"
+    },
+    {
+      "id": "store",
+      "word": "Store",
+      "meaning": "ร้านค้า",
+      "media": {
+        "kind": "emoji",
+        "value": "🏬"
+      },
+      "label": "n",
+      "explanation": "🏬 Store สะกดว่า S - T - O - R - E แปลว่า ร้านค้า เป็นที่ซื้อของต่างๆ จ้า"
+    },
+    {
+      "id": "how-many",
+      "word": "How many",
+      "meaning": "กี่ตัว / จำนวนเท่าไหร่",
+      "media": {
+        "kind": "emoji",
+        "value": "🔢"
+      },
+      "label": "phrase",
+      "explanation": "🔢 How many แปลว่า มีกี่ตัว หรือ จำนวนเท่าไหร่ ใช้ถามจำนวนสิ่งของจ้า"
+    },
+    {
+      "id": "cmd-look-at-the-toys",
+      "word": "Look at the toys!",
+      "meaning": "มองดูของเล่นสิ!",
+      "media": {
+        "kind": "emoji",
+        "value": "👀"
+      },
+      "type": "command",
+      "explanation": "👀 Look at the toys! แปลว่า มองดูของเล่นสิ! ใช้ชวนเพื่อนๆ มาดูของเล่นด้วยกันจ้า"
+    },
+    {
+      "id": "cmd-they-are-tigers",
+      "word": "They are tigers.",
+      "meaning": "พวกมันคือเสือ",
+      "media": {
+        "kind": "emoji",
+        "value": "🐯"
+      },
+      "type": "command",
+      "explanation": "🐯 They are tigers. แปลว่า พวกมันคือเสือ ใช้บอกว่าสิ่งที่เห็นเป็นเสือหลายตัวจ้า"
+    },
+    {
+      "id": "cmd-how-many-ducks",
+      "word": "How many ducks?",
+      "meaning": "มีเป็ดกี่ตัว?",
+      "media": {
+        "kind": "emoji",
+        "value": "🦆"
+      },
+      "type": "command",
+      "explanation": "🦆 How many ducks? แปลว่า มีเป็ดกี่ตัว? ใช้ถามจำนวนเป็ดที่เราเห็นจ้า"
+    },
+    {
+      "id": "cmd-two-ducks",
+      "word": "Two ducks!",
+      "meaning": "เป็ดสองตัว!",
+      "media": {
+        "kind": "emoji",
+        "value": "🦆"
+      },
+      "type": "command",
+      "explanation": "🦆 Two ducks! แปลว่า เป็ดสองตัว! เป็นคำตอบที่บอกจำนวนเป็ดจ้า"
+    }
+  ]
+}

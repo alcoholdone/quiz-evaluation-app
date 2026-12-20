@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "unit_2",
+  "slug": "unit-02-colors",
+  "order": 2,
+  "term": 1,
+  "title": "Unit 2: Colors and shapes",
+  "code": "Unit 2",
+  "titleEn": "Colors & shapes",
+  "titleTh": "สีและรูปทรง",
+  "icon": "🎨",
+  "accent": "cobalt"
+}

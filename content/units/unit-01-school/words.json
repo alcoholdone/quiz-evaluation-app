@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_1",
+  "words": [
+    {
+      "id": "pen",
+      "word": "Pen",
+      "meaning": "ปากกา",
+      "media": {
+        "kind": "emoji",
+        "value": "🖊️"
+      },
+      "label": "n",
+      "explanation": "🖊️ Pen สะกดว่า P - E - N แปลว่า ปากกา ใช้สำหรับเขียนหนังสือจ้า"
+    },
+    {
+      "id": "pencil",
+      "word": "Pencil",
+      "meaning": "ดินสอ",
+      "media": {
+        "kind": "emoji",
+        "value": "✏️"
+      },
+      "label": "n",
+      "explanation": "✏️ Pencil สะกดว่า P - E - N - C - I - L แปลว่า ดินสอ เอาไว้ให้เด็กๆ วาดเขียนและลบได้ง่ายจ้า"
+    },
+    {
+      "id": "bag",
+      "word": "Bag",
+      "meaning": "กระเป๋า",
+      "media": {
+        "kind": "emoji",
+        "value": "🎒"
+      },
+      "label": "n",
+      "explanation": "🎒 Bag สะกดว่า B - A - G แปลว่า กระเป๋า เอาไว้ใส่หนังสือและดินสอมาโรงเรียนจ้า"
+    },
+    {
+      "id": "book",
+      "word": "Book",
+      "meaning": "หนังสือ",
+      "media": {
+        "kind": "emoji",
+        "value": "📖"
+      },
+      "label": "n",
+      "explanation": "📖 Book สะกดว่า B - O - O - K แปลว่า หนังสือ มีเรื่องราวและรูปภาพแสนสนุกให้เราอ่านจ้า"
+    },
+    {
+      "id": "desk",
+      "word": "Desk",
+      "meaning": "โต๊ะเรียน",
+      "media": {
+        "kind": "svg",
+        "file": "desk.svg"
+      },
+      "label": "n",
+      "explanation": "🏫 Desk สะกดว่า D - E - S - K แปลว่า โต๊ะเรียน เป็นโต๊ะที่มีลิ้นชักสำหรับทำกิจกรรมในห้องเรียนจ้า"
+    },
+    {
+      "id": "chair",
+      "word": "Chair",
+      "meaning": "เก้าอี้",
+      "media": {
+        "kind": "emoji",
+        "value": "🪑"
+      },
+      "label": "n",
+      "explanation": "🪑 Chair สะกดว่า C - H - A - I - R แปลว่า เก้าอี้ เอาไว้ให้นั่งทำการบ้านและเรียนหนังสือจ้า"
+    },
+    {
+      "id": "ruler",
+      "word": "Ruler",
+      "meaning": "ไม้บรรทัด",
+      "media": {
+        "kind": "emoji",
+        "value": "📏"
+      },
+      "label": "n",
+      "explanation": "📏 Ruler สะกดว่า R - U - L - E - R แปลว่า ไม้บรรทัด เอาไว้ขีดเส้นใต้คำตอบให้เป็นระเบียบเรียบร้อยจ้า"
+    },
+    {
+      "id": "eraser",
+      "word": "Eraser",
+      "meaning": "ยางลบ",
+      "media": {
+        "kind": "svg",
+        "file": "eraser.svg"
+      },
+      "label": "n",
+      "explanation": "🧽 Eraser สะกดว่า E - R - A - S - E - R แปลว่า ยางลบ เอาไว้ลบคำผิดจากดินสอให้สะอาดจ้า"
+    },
+    {
+      "id": "map",
+      "word": "Map",
+      "meaning": "แผนที่",
+      "media": {
+        "kind": "emoji",
+        "value": "🗺️"
+      },
+      "label": "n",
+      "explanation": "🗺️ Map สะกดว่า M - A - P แปลว่า แผนที่ เอาไว้ช่วยบอกทางไม่ให้หลงทางจ้า"
+    },
+    {
+      "id": "marker",
+      "word": "Marker",
+      "meaning": "ปากกาเมจิก / ปากกาไวท์บอร์ด",
+      "media": {
+        "kind": "svg",
+        "file": "marker.svg"
+      },
+      "label": "n",
+      "explanation": "🖊️ Marker สะกดว่า M - A - R - K - E - R แปลว่า ปากกาเมจิก / ปากกาไวท์บอร์ด ใช้สำหรับเขียนและวาดรูปจ้า"
+    },
+    {
+      "id": "globe",
+      "word": "Globe",
+      "meaning": "ลูกโลก",
+      "media": {
+        "kind": "emoji",
+        "value": "🌍"
+      },
+      "label": "n",
+      "explanation": "🌍 Globe สะกดว่า G - L - O - B - E แปลว่า ลูกโลก เอาไว้ใช้ดูแผนที่และทวีปต่างๆ รอบโลกจ้า"
+    },
+    {
+      "id": "table",
+      "word": "Table",
+      "meaning": "โต๊ะ",
+      "media": {
+        "kind": "svg",
+        "file": "table.svg"
+      },
+      "label": "n",
+      "explanation": "🪵 Table สะกดว่า T - A - B - L - E แปลว่า โต๊ะ เอาไว้สำหรับวางสิ่งของหรือทานอาหารร่วมกันจ้า"
+    },
+    {
+      "id": "board",
+      "word": "Board",
+      "meaning": "กระดาน",
+      "media": {
+        "kind": "svg",
+        "file": "board.svg"
+      },
+      "label": "n",
+      "explanation": "📋 Board สะกดว่า B - O - A - R - D แปลว่า กระดาน เอาไว้ให้คุณครูเขียนหนังสือให้เด็กๆ ดูจ้า"
+    },
+    {
+      "id": "wastebasket",
+      "word": "Wastebasket",
+      "meaning": "ถังขยะ",
+      "media": {
+        "kind": "svg",
+        "file": "wastebasket.svg"
+      },
+      "label": "n",
+      "explanation": "🗑️ Wastebasket สะกดว่า W - A - S - T - E - B - A - S - K - E - T แปลว่า ถังขยะ เอาไว้ทิ้งเศษขยะให้ห้องเรียนสะอาดจ้า"
+    },
+    {
+      "id": "poster",
+      "word": "Poster",
+      "meaning": "โปสเตอร์",
+      "media": {
+        "kind": "emoji",
+        "value": "🖼️"
+      },
+      "label": "n",
+      "explanation": "🖼️ Poster สะกดว่า P - O - S - T - E - R แปลว่า โปสเตอร์ เป็นแผ่นภาพขนาดใหญ่ใช้สำหรับติดฝาผนังเพื่อตกแต่งหรือให้ความรู้จ้า"
+    },
+    {
+      "id": "crayon",
+      "word": "Crayon",
+      "meaning": "สีเทียน",
+      "media": {
+        "kind": "emoji",
+        "value": "🖍️"
+      },
+      "label": "n",
+      "explanation": "🖍️ Crayon สะกดว่า C - R - A - Y - O - N แปลว่า สีเทียน เอาไว้ใช้ระบายสีรูปภาพให้สวยงามจ้า"
+    },
+    {
+      "id": "listen",
+      "word": "Listen",
+      "meaning": "ฟัง",
+      "media": {
+        "kind": "emoji",
+        "value": "🎧"
+      },
+      "label": "v.i",
+      "explanation": "🎧 Listen สะกดว่า L - I - S - T - E - N แปลว่า ฟัง หรือตั้งใจฟังเสียงต่างๆ จ้า"
+    },
+    {
+      "id": "sing",
+      "word": "Sing",
+      "meaning": "ร้องเพลง",
+      "media": {
+        "kind": "emoji",
+        "value": "🎤"
+      },
+      "label": "v.i",
+      "explanation": "🎤 Sing สะกดว่า S - I - N - G แปลว่า ร้องเพลง ด้วยเสียงอันไพเราะจ้า"
+    },
+    {
+      "id": "act",
+      "word": "Act",
+      "meaning": "แสดงท่าทาง",
+      "media": {
+        "kind": "emoji",
+        "value": "🎭"
+      },
+      "label": "v.i",
+      "explanation": "🎭 Act สะกดว่า A - C - T แปลว่า แสดงท่าทาง หรือทำกิจกรรมจ้า"
+    },
+    {
+      "id": "partner",
+      "word": "Partner",
+      "meaning": "คู่หู",
+      "media": {
+        "kind": "emoji",
+        "value": "👥"
+      },
+      "label": "n",
+      "explanation": "👥 Partner สะกดว่า P - A - R - T - N - E - R แปลว่า คู่หู หรือเพื่อนร่วมงานจ้า"
+    },
+    {
+      "id": "take-out",
+      "word": "Take out",
+      "meaning": "หยิบออกไป",
+      "media": {
+        "kind": "svg",
+        "file": "take-out.svg"
+      },
+      "label": "v.t",
+      "explanation": "📤 Take out สะกดว่า T - A - K - E - O - U - T แปลว่า หยิบออกไป เช่น หยิบหนังสือออกมาจากกระเป๋าจ้า"
+    },
+    {
+      "id": "open",
+      "word": "Open",
+      "meaning": "เปิด",
+      "media": {
+        "kind": "svg",
+        "file": "open.svg"
+      },
+      "label": "v.t",
+      "explanation": "📖 Open สะกดว่า O - P - E - N แปลว่า เปิด เช่น เปิดสมุดหรือเปิดหนังสือจ้า"
+    },
+    {
+      "id": "close",
+      "word": "Close",
+      "meaning": "ปิด",
+      "media": {
+        "kind": "svg",
+        "file": "close.svg"
+      },
+      "label": "v.t",
+      "explanation": "📕 Close สะกดว่า C - L - O - S - E แปลว่า ปิด เช่น ปิดสมุดหรือปิดหนังสือจ้า"
+    },
+    {
+      "id": "put-away",
+      "word": "Put away",
+      "meaning": "เก็บเข้าที่",
+      "media": {
+        "kind": "svg",
+        "file": "put-away.svg"
+      },
+      "label": "v.t",
+      "explanation": "📥 Put away สะกดว่า P - U - T - A - W - A - Y แปลว่า เก็บเข้าที่ เช่น เก็บหนังสือหรือสิ่งของเข้ากระเป๋าจ้า"
+    },
+    {
+      "id": "bird",
+      "word": "Bird",
+      "meaning": "นก",
+      "media": {
+        "kind": "emoji",
+        "value": "🐦"
+      },
+      "label": "n",
+      "explanation": "🐦 Bird สะกดว่า B - I - R - D แปลว่า นก บินไปมาบนท้องฟ้าจ้า"
+    },
+    {
+      "id": "ball",
+      "word": "Ball",
+      "meaning": "ลูกบอล",
+      "media": {
+        "kind": "svg",
+        "file": "ball.svg"
+      },
+      "label": "n",
+      "explanation": "⚽ Ball สะกดว่า B - A - L - L แปลว่า ลูกบอล เอาไว้เตะหรือเล่นกีฬาแสนสนุกจ้า"
+    },
+    {
+      "id": "boy",
+      "word": "Boy",
+      "meaning": "เด็กผู้ชาย",
+      "media": {
+        "kind": "emoji",
+        "value": "👦"
+      },
+      "label": "n",
+      "explanation": "👦 Boy สะกดว่า B - O - Y แปลว่า เด็กผู้ชายจ้า"
+    },
+    {
+      "id": "peach",
+      "word": "Peach",
+      "meaning": "ลูกพีช",
+      "media": {
+        "kind": "emoji",
+        "value": "🍑"
+      },
+      "label": "n",
+      "explanation": "🍑 Peach สะกดว่า P - E - A - C - H แปลว่า ลูกพีช ผลไม้สีชมพูส้มแสนอร่อยจ้า"
+    },
+    {
+      "id": "cmd-open-your-book",
+      "word": "Open your book.",
+      "meaning": "เปิดหนังสือของคุณ",
+      "media": {
+        "kind": "svg",
+        "file": "cmd-open-your-book.svg"
+      },
+      "type": "command",
+      "explanation": "📖 Open your book. แปลว่า เปิดหนังสือของคุณจ้า"
+    },
+    {
+      "id": "cmd-close-your-book",
+      "word": "Close your book.",
+      "meaning": "ปิดหนังสือของคุณ",
+      "media": {
+        "kind": "svg",
+        "file": "cmd-close-your-book.svg"
+      },
+      "type": "command",
+      "explanation": "📕 Close your book. แปลว่า ปิดหนังสือของคุณจ้า"
+    },
+    {
+      "id": "cmd-listen",
+      "word": "Listen.",
+      "meaning": "ฟัง",
+      "media": {
+        "kind": "emoji",
+        "value": "🎧"
+      },
+      "type": "command",
+      "explanation": "🎧 Listen. แปลว่า ฟัง หรือตั้งใจฟังเสียงต่างๆ จ้า"
+    },
+    {
+      "id": "cmd-look",
+      "word": "Look.",
+      "meaning": "มองดู",
+      "media": {
+        "kind": "emoji",
+        "value": "👀"
+      },
+      "type": "command",
+      "explanation": "👀 Look. แปลว่า มองดูจ้า"
+    }
+  ]
+}

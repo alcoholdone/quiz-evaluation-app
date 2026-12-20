@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_2",
+  "words": [
+    {
+      "id": "fine",
+      "word": "Fine",
+      "meaning": "สบายดี",
+      "media": {
+        "kind": "emoji",
+        "value": "😊"
+      },
+      "label": "adj",
+      "explanation": "😊 Fine สะกดว่า F - I - N - E แปลว่า สบายดี หรือ ดีจ้า"
+    },
+    {
+      "id": "great",
+      "word": "Great",
+      "meaning": "ยอดเยี่ยม / ดีมาก",
+      "media": {
+        "kind": "emoji",
+        "value": "👍"
+      },
+      "label": "adj",
+      "explanation": "👍 Great สะกดว่า G - R - E - A - T แปลว่า ยอดเยี่ยม หรือ ดีมากจ้า"
+    },
+    {
+      "id": "color",
+      "word": "Color",
+      "meaning": "สี",
+      "media": {
+        "kind": "emoji",
+        "value": "🎨"
+      },
+      "label": "n",
+      "explanation": "🎨 Color สะกดว่า C - O - L - O - R แปลว่า สี หรือ สีสันจ้า"
+    },
+    {
+      "id": "yellow",
+      "word": "Yellow",
+      "meaning": "สีเหลือง",
+      "media": {
+        "kind": "emoji",
+        "value": "💛"
+      },
+      "label": "n",
+      "explanation": "💛 Yellow สะกดว่า Y - E - L - L - O - W แปลว่า สีเหลืองจ้า",
+      "isColor": true
+    },
+    {
+      "id": "blue",
+      "word": "Blue",
+      "meaning": "สีน้ำเงิน",
+      "media": {
+        "kind": "emoji",
+        "value": "💙"
+      },
+      "label": "n",
+      "explanation": "💙 Blue สะกดว่า B - L - U - E แปลว่า สีน้ำเงินจ้า",
+      "isColor": true
+    },
+    {
+      "id": "red",
+      "word": "Red",
+      "meaning": "สีแดง",
+      "media": {
+        "kind": "emoji",
+        "value": "❤️"
+      },
+      "label": "n",
+      "explanation": "❤️ Red สะกดว่า R - E - D แปลว่า สีแดงจ้า",
+      "isColor": true
+    },
+    {
+      "id": "green",
+      "word": "Green",
+      "meaning": "สีเขียว",
+      "media": {
+        "kind": "emoji",
+        "value": "💚"
+      },
+      "label": "n",
+      "explanation": "💚 Green สะกดว่า G - R - E - E - N แปลว่า สีเขียวจ้า",
+      "isColor": true
+    },
+    {
+      "id": "purple",
+      "word": "Purple",
+      "meaning": "สีม่วง",
+      "media": {
+        "kind": "emoji",
+        "value": "💜"
+      },
+      "label": "n",
+      "explanation": "💜 Purple สะกดว่า P - U - R - P - L - E แปลว่า สีม่วงจ้า",
+      "isColor": true
+    },
+    {
+      "id": "orange",
+      "word": "Orange",
+      "meaning": "สีส้ม",
+      "media": {
+        "kind": "emoji",
+        "value": "🍊"
+      },
+      "label": "n",
+      "explanation": "🍊 Orange สะกดว่า O - R - A - N - G - E แปลว่า สีส้มจ้า",
+      "isColor": true
+    },
+    {
+      "id": "brown",
+      "word": "Brown",
+      "meaning": "สีน้ำตาล",
+      "media": {
+        "kind": "emoji",
+        "value": "🟫"
+      },
+      "label": "n",
+      "explanation": "🤎 Brown สะกดว่า B - R - O - W - N แปลว่า สีน้ำตาลจ้า",
+      "isColor": true
+    },
+    {
+      "id": "pink",
+      "word": "Pink",
+      "meaning": "สีชมพู",
+      "media": {
+        "kind": "emoji",
+        "value": "🌸"
+      },
+      "label": "n",
+      "explanation": "🩷 Pink สะกดว่า P - I - N - K แปลว่า สีชมพูจ้า",
+      "isColor": true
+    },
+    {
+      "id": "black",
+      "word": "Black",
+      "meaning": "สีดำ",
+      "media": {
+        "kind": "emoji",
+        "value": "🎩"
+      },
+      "label": "n",
+      "explanation": "🖤 Black สะกดว่า B - L - A - C - K แปลว่า สีดำจ้า",
+      "isColor": true
+    },
+    {
+      "id": "white",
+      "word": "White",
+      "meaning": "สีขาว",
+      "media": {
+        "kind": "emoji",
+        "value": "☁️"
+      },
+      "label": "n",
+      "explanation": "🤍 White สะกดว่า W - H - I - T - E แปลว่า สีขาวจ้า",
+      "isColor": true
+    },
+    {
+      "id": "shape",
+      "word": "Shape",
+      "meaning": "รูปทรง",
+      "media": {
+        "kind": "svg",
+        "file": "shape.svg"
+      },
+      "label": "n",
+      "explanation": "🔺 Shape สะกดว่า S - H - A - P - E แปลว่า รูปทรง เช่น วงกลม สี่เหลี่ยม และสามเหลี่ยมจ้า"
+    },
+    {
+      "id": "triangle",
+      "word": "Triangle",
+      "meaning": "รูปสามเหลี่ยม",
+      "media": {
+        "kind": "svg",
+        "file": "triangle.svg"
+      },
+      "label": "n",
+      "explanation": "🔺 Triangle สะกดว่า T - R - I - A - N - G - L - E แปลว่า สามเหลี่ยมจ้า",
+      "isShape": true
+    },
+    {
+      "id": "square",
+      "word": "Square",
+      "meaning": "รูปสี่เหลี่ยมจัตุรัส",
+      "media": {
+        "kind": "svg",
+        "file": "square.svg"
+      },
+      "label": "n",
+      "explanation": "🟦 Square สะกดว่า S - Q - U - A - R - E แปลว่า สี่เหลี่ยมจัตุรัสจ้า",
+      "isShape": true
+    },
+    {
+      "id": "circle",
+      "word": "Circle",
+      "meaning": "รูปวงกลม",
+      "media": {
+        "kind": "svg",
+        "file": "circle.svg"
+      },
+      "label": "n",
+      "explanation": "🔴 Circle สะกดว่า C - I - R - C - L - E แปลว่า วงกลมจ้า",
+      "isShape": true
+    },
+    {
+      "id": "star",
+      "word": "Star",
+      "meaning": "รูปดาว",
+      "media": {
+        "kind": "svg",
+        "file": "star.svg"
+      },
+      "label": "n",
+      "explanation": "⭐ Star สะกดว่า S - T - A - R แปลว่า รูปดาวจ้า",
+      "isShape": true
+    },
+    {
+      "id": "diamond",
+      "word": "Diamond",
+      "meaning": "รูปข้าวหลามตัด",
+      "media": {
+        "kind": "svg",
+        "file": "diamond.svg"
+      },
+      "label": "n",
+      "explanation": "🔶 Diamond สะกดว่า D - I - A - M - O - N - D แปลว่า รูปข้าวหลามตัด มีสี่มุมแหลมจ้า",
+      "isShape": true
+    },
+    {
+      "id": "heart",
+      "word": "Heart",
+      "meaning": "รูปหัวใจ",
+      "media": {
+        "kind": "svg",
+        "file": "heart.svg"
+      },
+      "label": "n",
+      "explanation": "💖 Heart สะกดว่า H - E - A - R - T แปลว่า รูปหัวใจจ้า",
+      "isShape": true
+    },
+    {
+      "id": "oval",
+      "word": "Oval",
+      "meaning": "รูปวงรี",
+      "media": {
+        "kind": "svg",
+        "file": "oval.svg"
+      },
+      "label": "n",
+      "explanation": "🥚 Oval สะกดว่า O - V - A - L แปลว่า รูปวงรี มีลักษณะกลมรีเหมือนไข่จ้า",
+      "isShape": true
+    },
+    {
+      "id": "rectangle",
+      "word": "Rectangle",
+      "meaning": "รูปสี่เหลี่ยมผืนผ้า",
+      "media": {
+        "kind": "svg",
+        "file": "rectangle.svg"
+      },
+      "label": "n",
+      "explanation": "🟨 Rectangle สะกดว่า R - E - C - T - A - N - G - L - E แปลว่า สี่เหลี่ยมผืนผ้าจ้า",
+      "isShape": true
+    },
+    {
+      "id": "pick-up",
+      "word": "Pick up",
+      "meaning": "หยิบขึ้น",
+      "media": {
+        "kind": "emoji",
+        "value": "🤲"
+      },
+      "label": "v.t",
+      "explanation": "🤲 Pick up สะกดว่า P - I - C - K - U - P แปลว่า หยิบขึ้น เช่น หยิบดินสอขึ้นมาจ้า"
+    },
+    {
+      "id": "draw",
+      "word": "Draw",
+      "meaning": "วาดรูป",
+      "media": {
+        "kind": "emoji",
+        "value": "🖌️"
+      },
+      "label": "v.t",
+      "explanation": "🖌️ Draw สะกดว่า D - R - A - W แปลว่า วาดรูป ใช้ดินสอหรือสีวาดภาพสวยๆ จ้า"
+    },
+    {
+      "id": "coat",
+      "word": "Coat",
+      "meaning": "เสื้อโค้ท",
+      "media": {
+        "kind": "emoji",
+        "value": "🧥"
+      },
+      "label": "n",
+      "explanation": "🧥 Coat สะกดว่า C - O - A - T แปลว่า เสื้อโค้ท เอาไว้ใส่กันหนาวจ้า",
+      "phonicsLetter": "C"
+    },
+    {
+      "id": "girl",
+      "word": "Girl",
+      "meaning": "เด็กผู้หญิง",
+      "media": {
+        "kind": "emoji",
+        "value": "👧"
+      },
+      "label": "n",
+      "explanation": "👧 Girl สะกดว่า G - I - R - L แปลว่า เด็กผู้หญิงจ้า",
+      "phonicsLetter": "G"
+    },
+    {
+      "id": "gate",
+      "word": "Gate",
+      "meaning": "ประตูรั้ว",
+      "media": {
+        "kind": "svg",
+        "file": "gate.svg"
+      },
+      "label": "n",
+      "explanation": "🚪 Gate สะกดว่า G - A - T - E แปลว่า ประตูรั้ว เอาไว้เปิด-ปิดทางเข้าจ้า",
+      "phonicsLetter": "G"
+    },
+    {
+      "id": "goat",
+      "word": "Goat",
+      "meaning": "แพะ",
+      "media": {
+        "kind": "emoji",
+        "value": "🐐"
+      },
+      "label": "n",
+      "explanation": "🐐 Goat สะกดว่า G - O - A - T แปลว่า แพะ ชอบกินหญ้าและร้องแบ๊ะๆ จ้า",
+      "phonicsLetter": "G"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "midterm_prep",
+  "term": 1,
+  "icon": "🎓",
+  "title": "ติวสอบกลางภาค",
+  "subtitle": "Unit 1–2 + Phonics",
+  "questionCount": 21,
+  "bonusStars": 20,
+  "theme": "midterm",
+  "sections": []
+}
