@@ -8,5 +8,102 @@
   "questionCount": 21,
   "bonusStars": 20,
   "theme": "midterm",
-  "sections": []
+  "sections": [
+    {
+      "kind": "vocab-mix",
+      "count": 10,
+      "units": ["unit_1", "unit_2"],
+      "excludeWords": ["fine", "great", "color", "shape"],
+      "types": [
+        "audio",
+        "audio",
+        "audio",
+        "visual_word",
+        "visual_word",
+        "visual_word",
+        "thai_image",
+        "thai_image",
+        "spelling_scrambled",
+        "spelling_scrambled"
+      ]
+    },
+    {
+      "kind": "phonics-from-units",
+      "count": 4,
+      "units": ["unit_1", "unit_2"],
+      "letters": ["B", "P", "C", "G"],
+      "skill": "Spelling & Phonics"
+    },
+    {
+      "kind": "static-mcq",
+      "count": 2,
+      "skill": "Sentence Q&A",
+      "items": [
+        {
+          "targetWord": {
+            "word": "Name",
+            "meaning": "ชื่อ",
+            "media": { "kind": "emoji", "value": "👦" },
+            "explanation": "👦 เมื่อมีคนถามว่า \"What’s your name?\" (คุณชื่ออะไร?) เราตอบว่า \"My name is ___.\" (ฉันชื่อ ___) จ้า"
+          },
+          "promptEn": "What's your name?",
+          "promptTh": "คุณชื่ออะไรจ๊ะ?",
+          "options": [
+            { "text": "My name is Jenny.", "isCorrect": true, "meaning": "ชื่อ" },
+            { "text": "It’s a pencil.", "isCorrect": false, "meaning": "ดินสอ" },
+            { "text": "I’m fine.", "isCorrect": false, "meaning": "สบายดี" },
+            { "text": "No, it isn't.", "isCorrect": false, "meaning": "ไม่ใช่" }
+          ]
+        },
+        {
+          "targetWord": {
+            "word": "Fine",
+            "meaning": "สบายดี",
+            "media": { "kind": "emoji", "value": "😊" },
+            "explanation": "😊 เมื่อมีคนถามว่า \"How are you?\" (คุณสบายดีไหม?) เราตอบว่า \"I’m fine.\" (ฉันสบายดี) จ้า"
+          },
+          "promptEn": "How are you?",
+          "promptTh": "คุณสบายดีไหมจ๊ะ?",
+          "options": [
+            { "text": "I’m fine.", "isCorrect": true, "meaning": "สบายดี" },
+            { "text": "My name is Bobby.", "isCorrect": false, "meaning": "ชื่อ" },
+            { "text": "It’s red.", "isCorrect": false, "meaning": "สีแดง" },
+            { "text": "Yes, it is.", "isCorrect": false, "meaning": "ใช่แล้ว" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "color-qa",
+      "count": 1,
+      "units": ["unit_1", "unit_2"],
+      "skill": "Sentence Q&A"
+    },
+    {
+      "kind": "shape-color-qa",
+      "count": 1,
+      "units": ["unit_1", "unit_2"],
+      "skill": "Sentence Q&A"
+    },
+    {
+      "kind": "yes-no-noun",
+      "count": 1,
+      "units": ["unit_1", "unit_2"],
+      "expectYes": true,
+      "skill": "Sentence Q&A"
+    },
+    {
+      "kind": "yes-no-noun",
+      "count": 1,
+      "units": ["unit_1", "unit_2"],
+      "expectYes": false,
+      "skill": "Sentence Q&A"
+    },
+    {
+      "kind": "article-whats-this",
+      "count": 1,
+      "units": ["unit_1", "unit_2"],
+      "skill": "Sentence Q&A"
+    }
+  ]
 }

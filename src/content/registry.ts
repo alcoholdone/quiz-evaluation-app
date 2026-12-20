@@ -2,8 +2,10 @@ import type {
   DictationFile,
   ExamBlueprint,
   GrammarFile,
+  PrepositionScenariosFile,
   ReviewFile,
   SentencesFile,
+  SpecialPracticeFile,
   UnitMeta,
   WordsFile,
 } from './schemas';
@@ -19,6 +21,11 @@ const wordsLoaders = import.meta.glob<WordsFile>('/content/units/*/words.json', 
 });
 
 const dictationLoaders = import.meta.glob<DictationFile>('/content/units/*/dictation.json', {
+  eager: false,
+  import: 'default',
+});
+
+const specialLoaders = import.meta.glob<SpecialPracticeFile>('/content/units/*/special.json', {
   eager: false,
   import: 'default',
 });
@@ -39,6 +46,20 @@ const reviewLoaders = import.meta.glob<ReviewFile>('/content/units/*/review.json
 });
 
 const svgAssetUrls = import.meta.glob<string>('/content/units/*/images/*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+const scenarioDataLoaders = import.meta.glob<PrepositionScenariosFile>(
+  '/content/scenarios/prepositions.json',
+  {
+    eager: false,
+    import: 'default',
+  },
+);
+
+const scenarioSvgUrls = import.meta.glob<string>('/content/scenarios/images/*.svg', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -92,6 +113,15 @@ export async function loadUnitDictation(unitId: string): Promise<DictationFile |
   return loader ? loader() : null;
 }
 
+export async function loadUnitSpecial(unitId: string): Promise<SpecialPracticeFile | null> {
+  const slug = resolveUnitSlug(unitId);
+  if (!slug) {
+    return null;
+  }
+  const loader = specialLoaders[`/content/units/${slug}/special.json`];
+  return loader ? loader() : null;
+}
+
 export async function loadUnitGrammar(unitId: string): Promise<GrammarFile | null> {
   const slug = resolveUnitSlug(unitId);
   if (!slug) {
@@ -121,6 +151,18 @@ export async function loadUnitReview(unitId: string): Promise<ReviewFile | null>
 
 export function getWordSvgUrl(unitSlug: string, file: string): string | undefined {
   return svgAssetUrls[`/content/units/${unitSlug}/images/${file}`];
+}
+
+export async function loadPrepositionScenarios(): Promise<PrepositionScenariosFile> {
+  const loader = scenarioDataLoaders['/content/scenarios/prepositions.json'];
+  if (!loader) {
+    throw new Error('Missing content/scenarios/prepositions.json');
+  }
+  return loader();
+}
+
+export function getScenarioSvgUrl(file: string): string | undefined {
+  return scenarioSvgUrls[`/content/scenarios/images/${file}`];
 }
 
 export function listExams(): readonly ExamBlueprint[] {

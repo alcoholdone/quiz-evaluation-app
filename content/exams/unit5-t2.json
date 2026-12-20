@@ -8,5 +8,103 @@
   "questionCount": 20,
   "bonusStars": 20,
   "theme": "unit5",
-  "sections": []
+  "sections": [
+    {
+      "kind": "vocab-mix",
+      "count": 5,
+      "units": ["unit_5"],
+      "includeWords": [
+        "yo-yo",
+        "baseball",
+        "bat",
+        "kite",
+        "doll",
+        "car",
+        "robot",
+        "bicycle",
+        "jump rope",
+        "puzzle"
+      ],
+      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image"]
+    },
+    {
+      "kind": "vocab-mix",
+      "count": 3,
+      "units": ["unit_5"],
+      "includeWords": ["big", "little", "new", "old", "long", "short", "round", "square"],
+      "types": ["visual_word", "thai_image", "audio"],
+      "skillOverride": "Adjectives",
+      "trackUsedKey": "u5_adj_vocab"
+    },
+    {
+      "kind": "opposites-mcq",
+      "count": 2,
+      "units": ["unit_5"],
+      "distractorPool": ["big", "little", "new", "old", "long", "short", "round", "square"],
+      "avoidUsedKey": "u5_adj_vocab",
+      "skill": "Adjectives",
+      "pairs": [
+        { "a": "big", "aTh": "ใหญ่", "b": "little", "bTh": "เล็ก" },
+        { "a": "new", "aTh": "ใหม่", "b": "old", "bTh": "เก่า" },
+        { "a": "long", "aTh": "ยาว", "b": "short", "bTh": "สั้น" },
+        { "a": "round", "aTh": "กลม", "b": "square", "bTh": "สี่เหลี่ยมจัตุรัส" }
+      ]
+    },
+    {
+      "kind": "article-adj-noun",
+      "count": 2,
+      "units": ["unit_5"],
+      "articleMode": "an",
+      "prompts": [
+        "Which sentence uses \"a / an\" correctly?",
+        "Choose the correct sentence."
+      ],
+      "skill": "Grammar: a/an + Adj",
+      "items": [
+        { "adj": "old", "noun": "car", "thai": "รถยนต์ของเล่นเก่า" },
+        { "adj": "old", "noun": "doll", "thai": "ตุ๊กตาเก่า" },
+        { "adj": "old", "noun": "bicycle", "thai": "รถจักรยานเก่า" },
+        { "adj": "old", "noun": "robot", "thai": "หุ่นยนต์เก่า" },
+        { "adj": "old", "noun": "bat", "thai": "ไม้ตีเบสบอลเก่า" }
+      ]
+    },
+    {
+      "kind": "article-adj-noun",
+      "count": 2,
+      "units": ["unit_5"],
+      "articleMode": "a",
+      "prompts": ["Pick the right word order!", "Which sentence is correct?"],
+      "skill": "Grammar: a/an + Adj",
+      "items": [
+        { "adj": "big", "noun": "robot", "thai": "หุ่นยนต์ตัวใหญ่" },
+        { "adj": "new", "noun": "bicycle", "thai": "รถจักรยานใหม่" },
+        { "adj": "little", "noun": "doll", "thai": "ตุ๊กตาตัวเล็ก" },
+        { "adj": "long", "noun": "jump rope", "thai": "เชือกกระโดดเส้นยาว" },
+        { "adj": "short", "noun": "bat", "thai": "ไม้ตีเบสบอลอันสั้น" },
+        { "adj": "round", "noun": "baseball", "thai": "ลูกเบสบอลทรงกลม" },
+        { "adj": "square", "noun": "puzzle", "thai": "ตัวต่อจิ๊กซอว์สี่เหลี่ยม" }
+      ]
+    },
+    {
+      "kind": "describe-object-qa",
+      "count": 6,
+      "units": ["unit_5"],
+      "skill": "Sentence Q&A",
+      "coreScenarios": [
+        { "adj": "big", "opp": "little", "noun": "bag", "altNoun": "robot", "thai": "กระเป๋าใบใหญ่", "fallbackEmoji": "💼" },
+        { "adj": "round", "opp": "square", "noun": "yo-yo", "altNoun": "kite", "thai": "ลูกดิ่งโยโย่ทรงกลม", "fallbackEmoji": "🪀" },
+        { "adj": "old", "opp": "new", "noun": "kite", "altNoun": "doll", "thai": "ว่าวเก่า", "fallbackEmoji": "🪁" }
+      ],
+      "extraScenarios": [
+        { "adj": "big", "opp": "little", "noun": "robot", "altNoun": "car", "thai": "หุ่นยนต์ตัวใหญ่", "fallbackEmoji": "🤖" },
+        { "adj": "long", "opp": "short", "noun": "jump rope", "altNoun": "bat", "thai": "เชือกกระโดดเส้นยาว", "fallbackEmoji": "🪢" },
+        { "adj": "square", "opp": "round", "noun": "puzzle", "altNoun": "baseball", "thai": "ตัวต่อจิ๊กซอว์สี่เหลี่ยม", "fallbackEmoji": "🧩" },
+        { "adj": "new", "opp": "old", "noun": "car", "altNoun": "bicycle", "thai": "รถยนต์ของเล่นใหม่", "fallbackEmoji": "🚗" },
+        { "adj": "little", "opp": "big", "noun": "doll", "altNoun": "yo-yo", "thai": "ตุ๊กตาตัวเล็ก", "fallbackEmoji": "🪆" },
+        { "adj": "short", "opp": "long", "noun": "bat", "altNoun": "jump rope", "thai": "ไม้ตีเบสบอลอันสั้น", "fallbackEmoji": "🏏" },
+        { "adj": "round", "opp": "square", "noun": "baseball", "altNoun": "puzzle", "thai": "ลูกเบสบอลทรงกลม", "fallbackEmoji": "⚾" },
+        { "adj": "new", "opp": "old", "noun": "bicycle", "altNoun": "car", "thai": "รถจักรยานใหม่", "fallbackEmoji": "🚲" }
+      ]
+    }
+  ]
 }

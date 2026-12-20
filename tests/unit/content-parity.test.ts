@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest';
 import {
   DictationFileSchema,
   ExamBlueprintSchema,
+  PrepositionScenariosFileSchema,
+  SpecialPracticeFileSchema,
   UnitMetaSchema,
   WordsFileSchema,
 } from '@/content/schemas';
@@ -27,6 +29,17 @@ interface LegacyUnit {
   term: 1 | 2;
   title: string;
   words: LegacyWord[];
+  specialPractice?: {
+    enabled: boolean;
+    vocabulary: Array<{
+      word: string;
+      plural: string;
+      article: 'a' | 'an';
+      meaning: string;
+      image: string;
+    }>;
+    howManyItems: Array<{ word: string; plural: string; image: string }>;
+  };
 }
 
 interface LegacyUnitMeta {
@@ -225,7 +238,7 @@ describe('content extraction parity with legacy data', () => {
     }
   });
 
-  it('matches all 3 exam catalog entries 1-to-1', async () => {
+  it('matches all 3 exam catalog entries and section counts sum to questionCount', async () => {
     const { unitsMod } = await loadLegacyData();
     const { exams } = await loadExtractedContent();
 
@@ -240,6 +253,39 @@ describe('content extraction parity with legacy data', () => {
       expect(extracted?.questionCount).toBe(legacyExam.count);
       expect(extracted?.bonusStars).toBe(legacyExam.bonusStars);
       expect(extracted?.theme).toBe(legacyExam.theme);
+      const sectionSum = extracted?.sections.reduce((s, sec) => s + sec.count, 0) ?? 0;
+      expect(sectionSum).toBe(legacyExam.count);
+    }
+  });
+
+  it('matches Unit 3 special.json and all 8 preposition scenarios', async () => {
+    const { unitsMod } = await loadLegacyData();
+    const legacyU3 = unitsMod.VOCAB_UNITS.find((u) => u.id === 'unit_3')?.specialPractice;
+    expect(legacyU3).toBeDefined();
+
+    const sp = SpecialPracticeFileSchema.parse(
+      JSON.parse(
+        await fs.readFile(path.join(rootDir, 'content/units/unit-03-friends/special.json'), 'utf8'),
+      ),
+    );
+    expect(sp.vocabulary).toHaveLength(legacyU3?.vocabulary.length ?? 0);
+    expect(sp.vocabulary).toHaveLength(7);
+    expect(sp.howManyItems).toHaveLength(legacyU3?.howManyItems.length ?? 0);
+    expect(sp.howManyItems).toHaveLength(5);
+
+    const prep = PrepositionScenariosFileSchema.parse(
+      JSON.parse(
+        await fs.readFile(path.join(rootDir, 'content/scenarios/prepositions.json'), 'utf8'),
+      ),
+    );
+    expect(prep.scenarios).toHaveLength(8);
+    for (const s of prep.scenarios) {
+      const svg = await fs.readFile(
+        path.join(rootDir, 'content/scenarios/images', s.svgFile),
+        'utf8',
+      );
+      expect(svg.trim().startsWith('<svg')).toBe(true);
+      expect(svg).toMatch(/viewBox=/);
     }
   });
 });

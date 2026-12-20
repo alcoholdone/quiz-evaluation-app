@@ -5,8 +5,10 @@ import { optimize } from 'svgo';
 import {
   type DictationFile,
   DictationFileSchema,
-  type ExamBlueprint,
-  ExamBlueprintSchema,
+  type PrepositionScenariosFile,
+  PrepositionScenariosFileSchema,
+  type SpecialPracticeFile,
+  SpecialPracticeFileSchema,
   type UnitMeta,
   UnitMetaSchema,
   type WordEntry,
@@ -27,11 +29,30 @@ interface LegacyWord {
   phonicsLetter?: string;
 }
 
+interface LegacySpecialVocab {
+  word: string;
+  plural: string;
+  article: 'a' | 'an';
+  image: string;
+  meaning: string;
+}
+
+interface LegacySpecialHowMany {
+  word: string;
+  plural: string;
+  image: string;
+}
+
 interface LegacyUnit {
   id: string;
   term: 1 | 2;
   title: string;
   words: LegacyWord[];
+  specialPractice?: {
+    enabled: boolean;
+    vocabulary: LegacySpecialVocab[];
+    howManyItems: LegacySpecialHowMany[];
+  };
 }
 
 interface LegacyUnitMeta {
@@ -43,17 +64,6 @@ interface LegacyUnitMeta {
   hasSpecial?: boolean;
 }
 
-interface LegacyExam {
-  id: string;
-  term: 1 | 2;
-  icon: string;
-  title: string;
-  subtitle: string;
-  count: number;
-  bonusStars: number;
-  theme: string;
-}
-
 const UNIT_SLUG_MAP: Record<string, { slug: string; order: number }> = {
   unit_1: { slug: 'unit-01-school', order: 1 },
   unit_2: { slug: 'unit-02-colors', order: 2 },
@@ -61,12 +71,6 @@ const UNIT_SLUG_MAP: Record<string, { slug: string; order: number }> = {
   unit_4: { slug: 'unit-04-family', order: 4 },
   unit_5: { slug: 'unit-05-toys', order: 5 },
   unit_6: { slug: 'unit-06-outdoors', order: 6 },
-};
-
-const EXAM_FILE_MAP: Record<string, string> = {
-  midterm_prep: 'midterm-t1.json',
-  final_exam_prep: 'final-t1.json',
-  unit5_exam: 'unit5-t2.json',
 };
 
 function toWordId(word: string, type?: string): string {
@@ -111,6 +115,59 @@ async function writeJson(filePath: string, data: unknown): Promise<void> {
   await fs.writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
 }
 
+interface RawPrepScenario {
+  key: string;
+  prep: 'in' | 'on' | 'under' | 'by';
+  subject: string;
+  landmark: string;
+  question: string;
+  thaiQuestion: string;
+  thaiAnswer: string;
+  svg: string;
+}
+
+async function extractPrepositionScenarios(rootDir: string, contentDir: string): Promise<number> {
+  const quizGenPath = path.join(rootDir, 'legacy/src/features/quiz-generator.js');
+  const source = await fs.readFile(quizGenPath, 'utf8');
+  const match = source.match(/const PREPOSITION_SCENARIOS = (\[[\s\S]*?\n\]);/);
+  if (!match?.[1]) {
+    throw new Error(
+      'Could not locate PREPOSITION_SCENARIOS in legacy/src/features/quiz-generator.js',
+    );
+  }
+
+  // Evaluate pure array literal from trusted repo legacy file
+  const rawScenarios = new Function(`return (${match[1]});`)() as RawPrepScenario[];
+  const scenariosDir = path.join(contentDir, 'scenarios');
+  const imagesDir = path.join(scenariosDir, 'images');
+  await fs.mkdir(imagesDir, { recursive: true });
+
+  const scenarios: PrepositionScenariosFile['scenarios'] = [];
+  for (const s of rawScenarios) {
+    const svgFile = `prep-${s.key}.svg`;
+    const optimized = optimizeSvg(s.svg, `scenario/${s.key}`);
+    await fs.writeFile(path.join(imagesDir, svgFile), optimized, 'utf8');
+    scenarios.push({
+      key: s.key,
+      prep: s.prep,
+      subject: s.subject,
+      landmark: s.landmark,
+      question: s.question,
+      thaiQuestion: s.thaiQuestion,
+      thaiAnswer: s.thaiAnswer,
+      svgFile,
+    });
+  }
+
+  const fileData: PrepositionScenariosFile = {
+    schemaVersion: 1,
+    scenarios,
+  };
+  PrepositionScenariosFileSchema.parse(fileData);
+  await writeJson(path.join(scenariosDir, 'prepositions.json'), fileData);
+  return scenarios.length;
+}
+
 async function main(): Promise<void> {
   const rootDir = process.cwd();
   const contentDir = path.join(rootDir, 'content');
@@ -122,7 +179,6 @@ async function main(): Promise<void> {
   const unitsMod = (await import(unitsModulePath)) as {
     VOCAB_UNITS: LegacyUnit[];
     UNIT_META: Record<string, LegacyUnitMeta>;
-    EXAM_PREP_CATALOG: LegacyExam[];
   };
 
   const dictationMod = (await import(dictationModulePath)) as {
@@ -145,13 +201,15 @@ async function main(): Promise<void> {
     roundsByUnit.set(unitId, existing);
   }
 
-  // Clean content/ before writing so reruns stay deterministic
-  await fs.rm(contentDir, { recursive: true, force: true });
+  // Clean only extracted directories so declarative content/exams/*.json are preserved
+  await fs.rm(path.join(contentDir, 'units'), { recursive: true, force: true });
+  await fs.rm(path.join(contentDir, 'scenarios'), { recursive: true, force: true });
 
   let totalWords = 0;
   let totalSvgs = 0;
   let totalEmojis = 0;
   let totalDictationFiles = 0;
+  let totalSpecialFiles = 0;
 
   for (const legacyUnit of unitsMod.VOCAB_UNITS) {
     const mapping = UNIT_SLUG_MAP[legacyUnit.id];
@@ -235,28 +293,55 @@ async function main(): Promise<void> {
       await writeJson(path.join(unitDir, 'dictation.json'), dictationFile);
       totalDictationFiles += 1;
     }
+
+    if (legacyUnit.specialPractice) {
+      const sp = legacyUnit.specialPractice;
+      const vocabulary: SpecialPracticeFile['vocabulary'] = [];
+      for (const item of sp.vocabulary) {
+        const id = toWordId(item.word);
+        let media: WordEntry['media'];
+        if (item.image.trim().startsWith('<svg')) {
+          const fileName = `sp-${id}.svg`;
+          const optimized = optimizeSvg(item.image, `${legacyUnit.id}/special/${id}`);
+          await fs.mkdir(imagesDir, { recursive: true });
+          await fs.writeFile(path.join(imagesDir, fileName), optimized, 'utf8');
+          media = { kind: 'svg', file: fileName };
+        } else {
+          media = { kind: 'emoji', value: item.image };
+        }
+        vocabulary.push({
+          id,
+          word: item.word,
+          plural: item.plural,
+          article: item.article,
+          meaning: item.meaning,
+          media,
+        });
+      }
+
+      const howManyItems: SpecialPracticeFile['howManyItems'] = sp.howManyItems.map((item) => ({
+        word: item.word,
+        plural: item.plural,
+        media: { kind: 'emoji', value: item.image },
+      }));
+
+      const specialFile: SpecialPracticeFile = {
+        schemaVersion: 1,
+        unitId: legacyUnit.id,
+        enabled: sp.enabled,
+        vocabulary,
+        howManyItems,
+      };
+      SpecialPracticeFileSchema.parse(specialFile);
+      await writeJson(path.join(unitDir, 'special.json'), specialFile);
+      totalSpecialFiles += 1;
+    }
   }
 
-  for (const legacyExam of unitsMod.EXAM_PREP_CATALOG) {
-    const fileName = EXAM_FILE_MAP[legacyExam.id] ?? `${legacyExam.id}.json`;
-    const exam: ExamBlueprint = {
-      schemaVersion: 1,
-      id: legacyExam.id,
-      term: legacyExam.term,
-      icon: legacyExam.icon,
-      title: legacyExam.title,
-      subtitle: legacyExam.subtitle,
-      questionCount: legacyExam.count,
-      bonusStars: legacyExam.bonusStars,
-      theme: legacyExam.theme,
-      sections: [],
-    };
-    ExamBlueprintSchema.parse(exam);
-    await writeJson(path.join(contentDir, 'exams', fileName), exam);
-  }
+  const scenarioCount = await extractPrepositionScenarios(rootDir, contentDir);
 
   console.log(
-    `Extracted ${unitsMod.VOCAB_UNITS.length} units, ${totalWords} words (${totalSvgs} SVGs, ${totalEmojis} emojis), ${totalDictationFiles} dictation files, ${unitsMod.EXAM_PREP_CATALOG.length} exams.`,
+    `Extracted ${unitsMod.VOCAB_UNITS.length} units, ${totalWords} words (${totalSvgs} word SVGs, ${totalEmojis} emojis), ${totalDictationFiles} dictation files, ${totalSpecialFiles} special files, ${scenarioCount} preposition scenarios.`,
   );
 }
 

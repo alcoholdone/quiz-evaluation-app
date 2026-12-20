@@ -5,8 +5,10 @@ import {
   DictationFileSchema,
   ExamBlueprintSchema,
   GrammarFileSchema,
+  PrepositionScenariosFileSchema,
   ReviewFileSchema,
   SentencesFileSchema,
+  SpecialPracticeFileSchema,
   UnitMetaSchema,
   WordsFileSchema,
 } from '../src/content/schemas';
@@ -39,6 +41,25 @@ function formatZodError(filePath: string, error: z.ZodError): string {
   return `${filePath}:\n${issues}`;
 }
 
+async function checkSvgFile(svgPath: string, errors: string[]): Promise<boolean> {
+  if (!(await fileExists(svgPath))) {
+    errors.push(`Missing SVG asset: ${svgPath}`);
+    return false;
+  }
+  const svgContent = await fs.readFile(svgPath, 'utf8');
+  if (!svgContent.trim().startsWith('<svg')) {
+    errors.push(`${svgPath}: does not start with <svg`);
+    return false;
+  }
+  for (const check of UNSAFE_SVG_PATTERNS) {
+    if (check.pattern.test(svgContent)) {
+      errors.push(`${svgPath}: contains unsafe ${check.label}`);
+      return false;
+    }
+  }
+  return true;
+}
+
 async function validateOptionalFile(
   filePath: string,
   schema: z.ZodType,
@@ -64,6 +85,7 @@ async function validateOptionalFile(
 async function main(): Promise<void> {
   const rootDir = process.cwd();
   const unitsDir = path.join(rootDir, 'content', 'units');
+  const scenariosDir = path.join(rootDir, 'content', 'scenarios');
   const examsDir = path.join(rootDir, 'content', 'exams');
 
   const errors: string[] = [];
@@ -76,6 +98,7 @@ async function main(): Promise<void> {
   let wordCount = 0;
   let svgCount = 0;
   let dictationRoundCount = 0;
+  let scenarioCount = 0;
   let examCount = 0;
 
   const unitEntries = (await fs.readdir(unitsDir, { withFileTypes: true }))
@@ -154,18 +177,25 @@ async function main(): Promise<void> {
       if (word.media.kind === 'svg') {
         svgCount += 1;
         referencedSvgs.add(word.media.file);
-        const svgPath = path.join(imagesDir, word.media.file);
-        if (!(await fileExists(svgPath))) {
-          errors.push(`${wordsPath}: missing SVG asset "${svgPath}" for word "${word.id}"`);
-          continue;
+        await checkSvgFile(path.join(imagesDir, word.media.file), errors);
+      }
+    }
+
+    const specialPath = path.join(unitDir, 'special.json');
+    if (await fileExists(specialPath)) {
+      const spParsed = SpecialPracticeFileSchema.safeParse(await readJsonFile(specialPath));
+      if (!spParsed.success) {
+        errors.push(formatZodError(specialPath, spParsed.error));
+      } else {
+        if (spParsed.data.unitId !== meta.id) {
+          errors.push(
+            `${specialPath}: unitId "${spParsed.data.unitId}" does not match unit.json id "${meta.id}"`,
+          );
         }
-        const svgContent = await fs.readFile(svgPath, 'utf8');
-        if (!svgContent.trim().startsWith('<svg')) {
-          errors.push(`${svgPath}: does not start with <svg`);
-        }
-        for (const check of UNSAFE_SVG_PATTERNS) {
-          if (check.pattern.test(svgContent)) {
-            errors.push(`${svgPath}: contains unsafe ${check.label}`);
+        for (const item of [...spParsed.data.vocabulary, ...spParsed.data.howManyItems]) {
+          if (item.media.kind === 'svg') {
+            referencedSvgs.add(item.media.file);
+            await checkSvgFile(path.join(imagesDir, item.media.file), errors);
           }
         }
       }
@@ -175,7 +205,9 @@ async function main(): Promise<void> {
       const imageFiles = await fs.readdir(imagesDir);
       for (const file of imageFiles) {
         if (file.endsWith('.svg') && !referencedSvgs.has(file)) {
-          errors.push(`${path.join(imagesDir, file)}: orphaned SVG not referenced in words.json`);
+          errors.push(
+            `${path.join(imagesDir, file)}: orphaned SVG not referenced in words/special`,
+          );
         }
       }
     }
@@ -230,6 +262,35 @@ async function main(): Promise<void> {
     );
   }
 
+  const prepPath = path.join(scenariosDir, 'prepositions.json');
+  if (await fileExists(prepPath)) {
+    const prepParsed = PrepositionScenariosFileSchema.safeParse(await readJsonFile(prepPath));
+    if (!prepParsed.success) {
+      errors.push(formatZodError(prepPath, prepParsed.error));
+    } else {
+      const imagesDir = path.join(scenariosDir, 'images');
+      const referenced = new Set<string>();
+      const seenKeys = new Set<string>();
+      for (const s of prepParsed.data.scenarios) {
+        scenarioCount += 1;
+        if (seenKeys.has(s.key)) {
+          errors.push(`${prepPath}: duplicate scenario key "${s.key}"`);
+        }
+        seenKeys.add(s.key);
+        referenced.add(s.svgFile);
+        await checkSvgFile(path.join(imagesDir, s.svgFile), errors);
+      }
+      if (await fileExists(imagesDir)) {
+        const files = await fs.readdir(imagesDir);
+        for (const f of files) {
+          if (f.endsWith('.svg') && !referenced.has(f)) {
+            errors.push(`${path.join(imagesDir, f)}: orphaned scenario SVG`);
+          }
+        }
+      }
+    }
+  }
+
   if (await fileExists(examsDir)) {
     const examFiles = (await fs.readdir(examsDir))
       .filter((f) => f.endsWith('.json'))
@@ -243,10 +304,20 @@ async function main(): Promise<void> {
         continue;
       }
       examCount += 1;
-      if (seenExamIds.has(parsed.data.id)) {
-        errors.push(`${examPath}: duplicate exam id "${parsed.data.id}"`);
+      const exam = parsed.data;
+      if (seenExamIds.has(exam.id)) {
+        errors.push(`${examPath}: duplicate exam id "${exam.id}"`);
       }
-      seenExamIds.add(parsed.data.id);
+      seenExamIds.add(exam.id);
+
+      if (exam.sections.length > 0) {
+        const total = exam.sections.reduce((sum, s) => sum + s.count, 0);
+        if (total !== exam.questionCount) {
+          errors.push(
+            `${examPath}: section counts sum to ${total}, expected questionCount ${exam.questionCount}`,
+          );
+        }
+      }
     }
   }
 
@@ -258,7 +329,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `Content validation passed: ${unitCount} units, ${wordCount} words, ${svgCount} SVGs, ${dictationRoundCount} dictation rounds, ${examCount} exams.`,
+    `Content validation passed: ${unitCount} units, ${wordCount} words, ${svgCount} word SVGs, ${dictationRoundCount} dictation rounds, ${scenarioCount} scenarios, ${examCount} exams.`,
   );
 }
 
