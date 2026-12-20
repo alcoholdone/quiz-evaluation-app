@@ -6,6 +6,7 @@ import type {
   ReviewFile,
   SentencesFile,
   SpecialPracticeFile,
+  TermDictationPack,
   UnitMeta,
   WordsFile,
 } from './schemas';
@@ -70,13 +71,35 @@ const examLoaders = import.meta.glob<ExamBlueprint>('/content/exams/*.json', {
   import: 'default',
 });
 
+const unitExamLoaders = import.meta.glob<ExamBlueprint>('/content/units/*/exam.json', {
+  eager: false,
+  import: 'default',
+});
+
+const termDictationLoaders = import.meta.glob<TermDictationPack>(
+  '/content/dictation-packs/*.json',
+  {
+    eager: false,
+    import: 'default',
+  },
+);
+
 const unitsSorted: readonly UnitMeta[] = Object.values(unitMetaModules).sort(
   (a, b) => a.order - b.order,
 );
 
 const unitsById = new Map<string, UnitMeta>(unitsSorted.map((u) => [u.id, u]));
 
-let cachedExams: readonly ExamBlueprint[] | null = null;
+let cachedTermExams: readonly ExamBlueprint[] | null = null;
+let cachedUnitExams: readonly ExamBlueprint[] | null = null;
+let cachedAllExams: readonly ExamBlueprint[] | null = null;
+let cachedTermDictationPacks: readonly TermDictationPack[] | null = null;
+
+function examKindRank(kind?: string): number {
+  if (kind === 'midterm') return 0;
+  if (kind === 'final') return 1;
+  return 2;
+}
 
 function resolveUnitSlug(unitId: string): string | undefined {
   return unitsById.get(unitId)?.slug;
@@ -163,14 +186,47 @@ export function getScenarioSvgUrl(file: string): string | undefined {
   return scenarioSvgUrls[`/content/scenarios/images/${file}`];
 }
 
-export async function loadAllExams(): Promise<readonly ExamBlueprint[]> {
-  if (cachedExams) return cachedExams;
+export async function loadTermExams(): Promise<readonly ExamBlueprint[]> {
+  if (cachedTermExams) return cachedTermExams;
   const loaded = await Promise.all(Object.values(examLoaders).map((loader) => loader()));
-  cachedExams = loaded.sort((a, b) => a.term - b.term || a.id.localeCompare(b.id));
-  return cachedExams;
+  cachedTermExams = loaded.sort(
+    (a, b) =>
+      a.term - b.term ||
+      examKindRank(a.examKind) - examKindRank(b.examKind) ||
+      a.id.localeCompare(b.id),
+  );
+  return cachedTermExams;
+}
+
+export async function loadUnitExams(): Promise<readonly ExamBlueprint[]> {
+  if (cachedUnitExams) return cachedUnitExams;
+  const loaded = await Promise.all(Object.values(unitExamLoaders).map((loader) => loader()));
+  cachedUnitExams = loaded.sort((a, b) => {
+    const orderA = a.unitId ? (unitsById.get(a.unitId)?.order ?? 999) : 999;
+    const orderB = b.unitId ? (unitsById.get(b.unitId)?.order ?? 999) : 999;
+    return orderA - orderB || a.id.localeCompare(b.id);
+  });
+  return cachedUnitExams;
+}
+
+export async function loadAllExams(): Promise<readonly ExamBlueprint[]> {
+  if (cachedAllExams) return cachedAllExams;
+  const [termExams, unitExams] = await Promise.all([loadTermExams(), loadUnitExams()]);
+  cachedAllExams = [...termExams, ...unitExams];
+  return cachedAllExams;
 }
 
 export async function loadExamBlueprint(examId: string): Promise<ExamBlueprint | undefined> {
   const exams = await loadAllExams();
   return exams.find((exam) => exam.id === examId);
+}
+
+export async function loadTermDictationPacks(): Promise<readonly TermDictationPack[]> {
+  if (cachedTermDictationPacks) return cachedTermDictationPacks;
+  const loaded = await Promise.all(Object.values(termDictationLoaders).map((loader) => loader()));
+  cachedTermDictationPacks = loaded.sort(
+    (a, b) =>
+      a.term - b.term || examKindRank(a.kind) - examKindRank(b.kind) || a.id.localeCompare(b.id),
+  );
+  return cachedTermDictationPacks;
 }

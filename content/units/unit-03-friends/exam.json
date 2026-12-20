@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "unit3_exam",
+  "term": 1,
+  "scope": "unit",
+  "examKind": "unit",
+  "unitId": "unit_3",
+  "icon": "🎯",
+  "title": "สอบท้ายบท Unit 3",
+  "subtitle": "Singular/Plural + How many + Q&A",
+  "questionCount": 16,
+  "bonusStars": 15,
+  "theme": "unit3",
+  "sections": [
+    {
+      "kind": "vocab-mix",
+      "count": 4,
+      "units": ["unit_3"],
+      "types": ["audio", "visual_word", "thai_image", "spelling_scrambled"]
+    },
+    {
+      "kind": "singular-plural",
+      "count": 3,
+      "skill": "Grammar: Singular/Plural",
+      "unitSlugForSvg": "unit-03-friends",
+      "items": [
+        { "sg": "a crayon", "pl": "crayons", "meaning": "สีเทียน", "media": { "kind": "emoji", "value": "🖍️" } },
+        { "sg": "a marker", "pl": "markers", "meaning": "ปากกาเมจิก", "media": { "kind": "emoji", "value": "🖊️" } },
+        { "sg": "a notebook", "pl": "notebooks", "meaning": "สมุด", "media": { "kind": "emoji", "value": "📓" } },
+        { "sg": "a pencil case", "pl": "pencil cases", "meaning": "กล่องดินสอ", "media": { "kind": "svg", "file": "pencil-case.svg" } },
+        { "sg": "a CD", "pl": "CDs", "meaning": "แผ่นซีดี", "media": { "kind": "emoji", "value": "💿" } },
+        { "sg": "a video game", "pl": "video games", "meaning": "วีดีโอเกม", "media": { "kind": "emoji", "value": "🎮" } },
+        { "sg": "a cell phone", "pl": "cell phones", "meaning": "โทรศัพท์", "media": { "kind": "emoji", "value": "📱" } }
+      ]
+    },
+    {
+      "kind": "whats-this-items",
+      "count": 3,
+      "skill": "Sentence Q&A: What's this?",
+      "unitSlugForSvg": "unit-03-friends",
+      "items": [
+        { "word": "cell phone", "meaning": "โทรศัพท์", "media": { "kind": "emoji", "value": "📱" } },
+        { "word": "computer", "meaning": "คอมพิวเตอร์", "media": { "kind": "emoji", "value": "💻" } },
+        { "word": "CD", "meaning": "แผ่นซีดี", "media": { "kind": "emoji", "value": "💿" } },
+        { "word": "crayon", "meaning": "สีเทียน", "media": { "kind": "emoji", "value": "🖍️" } },
+        { "word": "notebook", "meaning": "สมุด", "media": { "kind": "emoji", "value": "📓" } }
+      ]
+    },
+    {
+      "kind": "what-are-these-items",
+      "count": 2,
+      "skill": "Sentence Q&A: What are these?",
+      "unitSlugForSvg": "unit-03-friends",
+      "items": [
+        { "sg": "CD", "pl": "CDs", "meaning": "แผ่นซีดี", "media": { "kind": "emoji", "value": "💿" } },
+        { "sg": "video game", "pl": "video games", "meaning": "วีดีโอเกม", "media": { "kind": "emoji", "value": "🎮" } },
+        { "sg": "notebook", "pl": "notebooks", "meaning": "สมุด", "media": { "kind": "emoji", "value": "📓" } },
+        { "sg": "pencil case", "pl": "pencil cases", "meaning": "กล่องดินสอ", "media": { "kind": "svg", "file": "pencil-case.svg" } },
+        { "sg": "cell phone", "pl": "cell phones", "meaning": "โทรศัพท์", "media": { "kind": "emoji", "value": "📱" } }
+      ]
+    },
+    {
+      "kind": "how-many-visual",
+      "count": 2,
+      "skill": "Grammar: How many",
+      "unitSlugForSvg": "unit-03-friends",
+      "countRange": [1, 4],
+      "items": [
+        { "sg": "crayon", "pl": "crayons", "meaning": "สีเทียน", "media": { "kind": "emoji", "value": "🖍️" } },
+        { "sg": "marker", "pl": "markers", "meaning": "ปากกาเมจิก", "media": { "kind": "emoji", "value": "🖊️" } },
+        { "sg": "notebook", "pl": "notebooks", "meaning": "สมุด", "media": { "kind": "emoji", "value": "📓" } },
+        { "sg": "CD", "pl": "CDs", "meaning": "แผ่นซีดี", "media": { "kind": "emoji", "value": "💿" } },
+        { "sg": "pencil case", "pl": "pencil cases", "meaning": "กล่องดินสอ", "media": { "kind": "svg", "file": "pencil-case.svg" } }
+      ]
+    },
+    {
+      "kind": "static-mcq",
+      "count": 2,
+      "skill": "Conversation",
+      "items": [
+        {
+          "targetWord": {
+            "word": "friend",
+            "meaning": "เพื่อน",
+            "media": { "kind": "emoji", "value": "🧑‍🤝‍🧑" }
+          },
+          "promptEn": "Hi, Mom! This is my friend, Sarah.",
+          "promptTh": "สวัสดีแม่! นี่คือเพื่อนของผม ชื่อ Sarah",
+          "options": [
+            { "text": "It's nice to meet you, Sarah.", "isCorrect": true, "meaning": "ยินดีที่ได้รู้จัก" },
+            { "text": "How many crayons?", "isCorrect": false, "meaning": "กี่อัน" },
+            { "text": "They're CDs.", "isCorrect": false, "meaning": "แผ่นซีดี" },
+            { "text": "Yes, he is.", "isCorrect": false, "meaning": "ใช่" }
+          ]
+        },
+        {
+          "targetWord": {
+            "word": "meet",
+            "meaning": "ยินดีที่ได้รู้จัก",
+            "media": { "kind": "emoji", "value": "🤝" }
+          },
+          "promptEn": "It's nice to meet you, Scott.",
+          "promptTh": "ยินดีที่ได้รู้จักคุณ Scott จ้า",
+          "options": [
+            { "text": "It's nice to meet you, too.", "isCorrect": true, "meaning": "เช่นกัน" },
+            { "text": "What's this?", "isCorrect": false, "meaning": "อะไร" },
+            { "text": "She's my sister.", "isCorrect": false, "meaning": "น้องสาว" },
+            { "text": "One crayon.", "isCorrect": false, "meaning": "หนึ่ง" }
+          ]
+        }
+      ]
+    }
+  ]
+}

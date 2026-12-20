@@ -3,20 +3,29 @@ import {
   BookOpen,
   Delete,
   Eye,
+  Pencil,
   Play,
+  Plus,
   RotateCcw,
   Star,
+  Trash2,
   Turtle,
   Volume2,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppStore } from '@/app/store';
-import { listUnits, loadUnitDictation, loadUnitWords } from '@/content/registry';
-import type { DictationRound, WordEntry } from '@/content/schemas';
 import {
+  listUnits,
+  loadTermDictationPacks,
+  loadUnitDictation,
+  loadUnitWords,
+} from '@/content/registry';
+import type { DictationRound, TermDictationPack, WordEntry } from '@/content/schemas';
+import {
+  type CrossUnitDictationWord,
   checkDictationAnswer,
+  createCrossUnitDictationSession,
   createDefaultRng,
-  createDictationSession,
   type DictationCheckResult,
   type DictationItem,
   isSeparatorChar,
@@ -30,15 +39,23 @@ import {
   spellAndSpeak,
   stopAllSpeech,
 } from '@/services/speech';
+import type { CustomDictationSet, CustomDictationWordRef } from '@/services/storage';
 import { cn } from '@/shared/lib/cn';
+import { ParentalLockDialog } from '@/shared/ui/ParentalLockDialog';
 import { WordMediaView } from '@/shared/ui/WordMediaView';
+import {
+  CustomDictationBuilderDialog,
+  type SelectableDictationWord,
+} from './CustomDictationBuilderDialog';
 
-interface LoadedRound {
+type ScopeTab = 'unit' | 'term' | 'custom';
+
+interface LoadedUnitRound {
   round: DictationRound;
   unitId: string;
   unitSlug: string;
   unitCode: string;
-  words: WordEntry[];
+  entries: CrossUnitDictationWord[];
 }
 
 interface SessionResultRow {
@@ -53,6 +70,19 @@ interface Tile {
   char: string;
   used: boolean;
 }
+
+interface ActiveSelectionMeta {
+  roundId: string;
+  unitOrScopeId: string;
+  label: string;
+  subtitle: string;
+  entries: CrossUnitDictationWord[];
+}
+
+type LockAction =
+  | { kind: 'create' }
+  | { kind: 'edit'; set: CustomDictationSet }
+  | { kind: 'delete'; set: CustomDictationSet };
 
 function makeTiles(wordText: string, seedKey: string): Tile[] {
   const letters = wordText
@@ -126,7 +156,7 @@ function StudyWordCard({ word, unitSlug }: { word: WordEntry; unitSlug: string }
         <button
           type="button"
           onClick={() => spellAndSpeak(word, { rate: 0.8, onStateChange: setSpeechState })}
-          className="wb-btn inline-flex min-h-9 items-center justify-center gap-1 rounded bg-sage px-2 py-1.5 text-xs font-semibold text-paper"
+          className="wb-btn inline-flex min-h-10 items-center justify-center gap-1 rounded bg-sage px-2 py-1.5 text-xs font-semibold text-paper"
         >
           <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
           ฟัง+สะกด
@@ -134,7 +164,7 @@ function StudyWordCard({ word, unitSlug }: { word: WordEntry; unitSlug: string }
         <button
           type="button"
           onClick={() => spellAndSpeak(word, { rate: 0.4, onStateChange: setSpeechState })}
-          className="wb-btn inline-flex min-h-9 items-center justify-center gap-1 rounded bg-desk px-2 py-1.5 text-xs font-semibold text-ink-strong"
+          className="wb-btn inline-flex min-h-10 items-center justify-center gap-1 rounded bg-desk px-2 py-1.5 text-xs font-semibold text-ink-strong"
         >
           <Turtle className="h-3.5 w-3.5" aria-hidden="true" />
           ช้าๆ
@@ -146,14 +176,36 @@ function StudyWordCard({ word, unitSlug }: { word: WordEntry; unitSlug: string }
 
 export function DictationPage() {
   const recordDictation = useAppStore((s) => s.recordDictation);
-  const [rounds, setRounds] = useState<LoadedRound[]>([]);
+  const customVocabByUnit = useAppStore((s) => s.customVocabByUnit);
+  const weakWords = useAppStore((s) => s.weakWords);
+  const customDictationSets = useAppStore((s) => s.customDictationSets);
+  const saveCustomDictationSet = useAppStore((s) => s.saveCustomDictationSet);
+  const deleteCustomDictationSet = useAppStore((s) => s.deleteCustomDictationSet);
+  const pushToast = useAppStore((s) => s.pushToast);
+
+  const [rounds, setRounds] = useState<LoadedUnitRound[]>([]);
+  const [termPacks, setTermPacks] = useState<readonly TermDictationPack[]>([]);
+  const [baseUnitWords, setBaseUnitWords] = useState<
+    Record<string, { slug: string; code: string; words: WordEntry[] }>
+  >({});
   const [loading, setLoading] = useState(true);
+
+  const [scopeTab, setScopeTab] = useState<ScopeTab>('unit');
   const [termFilter, setTermFilter] = useState<'all' | '1' | '2'>('all');
   const [selectedRoundId, setSelectedRoundId] = useState<string>('');
+  const [selectedPackId, setSelectedPackId] = useState<string>('');
+  const [selectedCustomId, setSelectedCustomId] = useState<string>('');
+  const [sessionLimit, setSessionLimit] = useState<'all' | 10>('all');
   const [mode, setMode] = useState<'study' | 'test' | 'result'>('study');
+
+  // Parental lock & custom builder modal state
+  const [pendingLock, setPendingLock] = useState<LockAction | null>(null);
+  const [builderOpen, setBuilderOpen] = useState(false);
+  const [editingSet, setEditingSet] = useState<CustomDictationSet | null>(null);
 
   // Test session state
   const [items, setItems] = useState<DictationItem[]>([]);
+  const [activeSessionMeta, setActiveSessionMeta] = useState<ActiveSelectionMeta | null>(null);
   const [index, setIndex] = useState(0);
   const [tiles, setTiles] = useState<Tile[]>([]);
   const [pickedIds, setPickedIds] = useState<string[]>([]);
@@ -167,35 +219,62 @@ export function DictationPage() {
     async function loadAll() {
       setLoading(true);
       const units = listUnits();
-      const collected: LoadedRound[] = [];
-      for (const unit of units) {
-        const dict = await loadUnitDictation(unit.id);
+      const [packs, unitResults] = await Promise.all([
+        loadTermDictationPacks(),
+        Promise.all(
+          units.map(async (unit) => {
+            const [dict, wordsFile] = await Promise.all([
+              loadUnitDictation(unit.id),
+              loadUnitWords(unit.id),
+            ]);
+            return { unit, dict, wordsFile };
+          }),
+        ),
+      ]);
+
+      const collectedRounds: LoadedUnitRound[] = [];
+      const wordsMapByUnit: Record<string, { slug: string; code: string; words: WordEntry[] }> = {};
+
+      for (const { unit, dict, wordsFile } of unitResults) {
+        wordsMapByUnit[unit.id] = {
+          slug: unit.slug,
+          code: unit.code,
+          words: wordsFile.words,
+        };
         if (!dict) continue;
-        const wordsFile = await loadUnitWords(unit.id);
-        const wordMap = new Map(wordsFile.words.map((w) => [w.word.toLowerCase(), w]));
+        const byWordLower = new Map(wordsFile.words.map((w) => [w.word.trim().toLowerCase(), w]));
         for (const round of dict.rounds) {
-          const resolvedWords: WordEntry[] = [];
+          const entries: CrossUnitDictationWord[] = [];
           for (const name of round.words) {
-            const found = wordMap.get(name.toLowerCase());
-            if (found) resolvedWords.push(found);
+            const found = byWordLower.get(name.trim().toLowerCase());
+            if (found) entries.push({ word: found, unitSlug: unit.slug });
           }
-          collected.push({
+          collectedRounds.push({
             round,
             unitId: unit.id,
             unitSlug: unit.slug,
             unitCode: unit.code,
-            words: resolvedWords,
+            entries,
           });
         }
       }
-      collected.sort((a, b) => {
+
+      const unitOrderById = new Map(units.map((u) => [u.id, u.order]));
+      collectedRounds.sort((a, b) => {
+        const orderA = unitOrderById.get(a.unitId) ?? 999;
+        const orderB = unitOrderById.get(b.unitId) ?? 999;
+        if (orderA !== orderB) return orderA - orderB;
         const numA = Number.parseInt(a.round.id.slice(1), 10);
         const numB = Number.parseInt(b.round.id.slice(1), 10);
         return numA - numB;
       });
+
       if (active) {
-        setRounds(collected);
-        setSelectedRoundId(collected.at(-1)?.round.id ?? '');
+        setBaseUnitWords(wordsMapByUnit);
+        setRounds(collectedRounds);
+        setTermPacks(packs);
+        setSelectedRoundId(collectedRounds.at(-1)?.round.id ?? '');
+        setSelectedPackId(packs[0]?.id ?? '');
         setLoading(false);
       }
     }
@@ -206,16 +285,112 @@ export function DictationPage() {
     };
   }, []);
 
+  const allSelectableWords = useMemo<SelectableDictationWord[]>(() => {
+    const out: SelectableDictationWord[] = [];
+    for (const unit of listUnits()) {
+      const base = baseUnitWords[unit.id];
+      const baseList = base?.words ?? [];
+      const customList = customVocabByUnit[unit.id] ?? [];
+      for (const word of [...baseList, ...customList]) {
+        out.push({
+          unitId: unit.id,
+          unitCode: unit.code,
+          unitSlug: unit.slug,
+          word,
+        });
+      }
+    }
+    return out;
+  }, [baseUnitWords, customVocabByUnit]);
+
+  const wordLookupById = useMemo(() => {
+    const map = new Map<string, CrossUnitDictationWord>();
+    for (const item of allSelectableWords) {
+      map.set(`${item.unitId}::${item.word.id}`, { word: item.word, unitSlug: item.unitSlug });
+    }
+    return map;
+  }, [allSelectableWords]);
+
+  const wordLookupByName = useMemo(() => {
+    const map = new Map<string, CrossUnitDictationWord>();
+    for (const item of allSelectableWords) {
+      map.set(`${item.unitId}::${item.word.word.trim().toLowerCase()}`, {
+        word: item.word,
+        unitSlug: item.unitSlug,
+      });
+    }
+    return map;
+  }, [allSelectableWords]);
+
   const visibleRounds = useMemo(
     () =>
       termFilter === 'all' ? rounds : rounds.filter((r) => String(r.round.term) === termFilter),
     [rounds, termFilter],
   );
 
+  const visiblePacks = useMemo(
+    () =>
+      termFilter === 'all' ? termPacks : termPacks.filter((p) => String(p.term) === termFilter),
+    [termPacks, termFilter],
+  );
+
   const selectedRound = useMemo(
     () => visibleRounds.find((r) => r.round.id === selectedRoundId) ?? visibleRounds[0],
     [visibleRounds, selectedRoundId],
   );
+
+  const selectedPack = useMemo(
+    () => visiblePacks.find((p) => p.id === selectedPackId) ?? visiblePacks[0],
+    [visiblePacks, selectedPackId],
+  );
+
+  const selectedCustomSet = useMemo(
+    () => customDictationSets.find((s) => s.id === selectedCustomId) ?? customDictationSets[0],
+    [customDictationSets, selectedCustomId],
+  );
+
+  const currentSelection = useMemo<ActiveSelectionMeta | null>(() => {
+    if (scopeTab === 'unit') {
+      if (!selectedRound) return null;
+      return {
+        roundId: selectedRound.round.id,
+        unitOrScopeId: selectedRound.unitId,
+        label: `${selectedRound.round.label} (${selectedRound.unitCode})`,
+        subtitle: `ทบทวนคำศัพท์ ${selectedRound.entries.length} คำก่อนเริ่มทดสอบ`,
+        entries: selectedRound.entries,
+      };
+    }
+
+    if (scopeTab === 'term') {
+      if (!selectedPack) return null;
+      const entries: CrossUnitDictationWord[] = [];
+      for (const ref of selectedPack.words) {
+        const found = wordLookupByName.get(`${ref.unitId}::${ref.word.trim().toLowerCase()}`);
+        if (found) entries.push(found);
+      }
+      return {
+        roundId: selectedPack.id,
+        unitOrScopeId: selectedPack.id,
+        label: selectedPack.label,
+        subtitle: `${selectedPack.subtitle} · รวม ${entries.length} คำข้ามบท`,
+        entries,
+      };
+    }
+
+    if (!selectedCustomSet) return null;
+    const entries: CrossUnitDictationWord[] = [];
+    for (const ref of selectedCustomSet.wordRefs) {
+      const found = wordLookupById.get(`${ref.unitId}::${ref.wordId}`);
+      if (found) entries.push(found);
+    }
+    return {
+      roundId: selectedCustomSet.id,
+      unitOrScopeId: 'custom_dictation',
+      label: selectedCustomSet.name,
+      subtitle: `ชุดที่ผู้ปกครองสร้างเอง · ${entries.length} คำ`,
+      entries,
+    };
+  }, [scopeTab, selectedRound, selectedPack, selectedCustomSet, wordLookupById, wordLookupByName]);
 
   const currentItem = items[index];
 
@@ -231,14 +406,16 @@ export function DictationPage() {
   }, []);
 
   const startTest = () => {
-    if (!selectedRound) return;
+    const meta = currentSelection;
+    if (!meta || meta.entries.length === 0) return;
     stopAllSpeech();
-    const session = createDictationSession({
-      round: selectedRound.round,
-      unitWords: selectedRound.words,
-      unitSlug: selectedRound.unitSlug,
+    const limit = sessionLimit === 10 && meta.entries.length > 10 ? 10 : undefined;
+    const session = createCrossUnitDictationSession({
+      entries: meta.entries,
+      limit,
       rng: createDefaultRng(),
     });
+    setActiveSessionMeta(meta);
     setItems(session);
     setResults([]);
     setIndex(0);
@@ -292,14 +469,52 @@ export function DictationPage() {
     stopAllSpeech();
     if (index + 1 >= items.length) {
       const totalScore = results.filter((r) => r.check.isCorrect).length;
-      if (selectedRound) {
-        recordDictation(selectedRound.round.id, selectedRound.unitId, totalScore, items.length);
+      if (activeSessionMeta) {
+        recordDictation(
+          activeSessionMeta.roundId,
+          activeSessionMeta.unitOrScopeId,
+          totalScore,
+          items.length,
+        );
       }
       setMode('result');
     } else {
       const nextIdx = index + 1;
       setIndex(nextIdx);
       setupQuestion(items[nextIdx], nextIdx);
+    }
+  };
+
+  const handleLockApproved = () => {
+    if (!pendingLock) return;
+    const action = pendingLock;
+    setPendingLock(null);
+    if (action.kind === 'create') {
+      setEditingSet(null);
+      setBuilderOpen(true);
+    } else if (action.kind === 'edit') {
+      setEditingSet(action.set);
+      setBuilderOpen(true);
+    } else {
+      deleteCustomDictationSet(action.set.id);
+      pushToast(`ลบชุด "${action.set.name}" เรียบร้อยแล้ว`, 'info');
+      if (selectedCustomId === action.set.id) {
+        setSelectedCustomId('');
+      }
+    }
+  };
+
+  const handleSaveCustomSet = (input: {
+    id?: string;
+    name: string;
+    wordRefs: CustomDictationWordRef[];
+  }) => {
+    const savedId = saveCustomDictationSet(input);
+    if (savedId) {
+      setSelectedCustomId(savedId);
+      setScopeTab('custom');
+      setMode('study');
+      pushToast(input.id ? `อัปเดตชุด "${input.name}" แล้ว` : `สร้างชุด "${input.name}" แล้ว`, 'ok');
     }
   };
 
@@ -319,16 +534,16 @@ export function DictationPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-dashed border-[#CBBFA9] pb-3">
         <div>
-          <p className="text-xs text-ink-muted">เขียนตามคำบอก · Dictation ({rounds.length} รอบ)</p>
+          <p className="text-xs text-ink-muted">
+            เขียนตามคำบอก · Dictation ({rounds.length} รอบรายบท · {termPacks.length} ชุดรวมสอบ)
+          </p>
           <h1 className="mt-0.5 text-xl font-bold text-ink-strong">
-            {selectedRound
-              ? `${selectedRound.round.label} (${selectedRound.unitCode})`
-              : 'เลือกชุดเขียนตามคำบอก'}
+            {currentSelection ? currentSelection.label : 'เลือกชุดเขียนตามคำบอก'}
           </h1>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <div className="inline-flex rounded-md border border-ink bg-card p-0.5 font-medium">
+        {scopeTab !== 'custom' && (
+          <div className="inline-flex rounded-md border border-ink bg-card p-0.5 text-xs font-medium">
             {(
               [
                 ['all', 'ทั้งหมด'],
@@ -345,7 +560,7 @@ export function DictationPage() {
                   setMode('study');
                 }}
                 className={cn(
-                  'rounded px-2 py-1',
+                  'inline-flex min-h-10 items-center rounded px-3 py-1.5',
                   termFilter === k ? 'bg-ink text-paper' : 'text-[#6A5C51]',
                 )}
               >
@@ -353,60 +568,225 @@ export function DictationPage() {
               </button>
             ))}
           </div>
-        </div>
+        )}
       </div>
 
-      {/* Round selector strip */}
-      <fieldset
-        aria-label="เลือกรอบเขียนตามคำบอก"
-        className="flex gap-1.5 overflow-x-auto pb-1 whitespace-nowrap"
-      >
-        {visibleRounds.map((r) => {
-          const active = r.round.id === selectedRound?.round.id;
+      {/* 3-tier scope switcher */}
+      <fieldset aria-label="ประเภทชุดเขียนตามคำบอก" className="flex flex-wrap gap-1.5">
+        {(
+          [
+            ['unit', `รายบท (${rounds.length})`],
+            ['term', `กลางภาค / ปลายภาค (${termPacks.length})`],
+            ['custom', `ชุดของฉัน (${customDictationSets.length})`],
+          ] as const
+        ).map(([tab, label]) => {
+          const active = scopeTab === tab;
           return (
             <button
-              key={r.round.id}
+              key={tab}
               type="button"
               aria-pressed={active}
               onClick={() => {
                 stopAllSpeech();
-                setSelectedRoundId(r.round.id);
+                setScopeTab(tab);
+                setSessionLimit('all');
                 setMode('study');
               }}
               className={cn(
-                'inline-flex min-h-9 items-center gap-1.5 rounded-md border px-3 py-1 text-xs font-semibold transition-colors',
+                'inline-flex min-h-10 items-center rounded-md border-[1.5px] px-3 py-1.5 text-xs font-semibold transition-colors',
                 active
-                  ? 'border-ink bg-sage text-paper'
-                  : 'border-[#C6B89E] bg-card text-[#5C4F45] hover:border-ink',
+                  ? 'border-ink bg-ink text-paper'
+                  : 'border-rule bg-card text-[#5C4F45] hover:border-ink',
               )}
             >
-              <span>{r.round.label}</span>
-              <span className="opacity-75">({r.round.words.length})</span>
+              {label}
             </button>
           );
         })}
       </fieldset>
 
-      {mode === 'study' && selectedRound && (
+      {/* Selector chips per scope */}
+      {scopeTab === 'unit' && (
+        <fieldset aria-label="เลือกรอบเขียนตามคำบอกรายบท" className="flex flex-wrap gap-1.5">
+          {visibleRounds.map((r) => {
+            const active = r.round.id === selectedRound?.round.id;
+            return (
+              <button
+                key={r.round.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  stopAllSpeech();
+                  setSelectedRoundId(r.round.id);
+                  setSessionLimit('all');
+                  setMode('study');
+                }}
+                className={cn(
+                  'inline-flex min-h-10 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors',
+                  active
+                    ? 'border-ink bg-sage text-paper'
+                    : 'border-[#C6B89E] bg-card text-[#5C4F45] hover:border-ink',
+                )}
+              >
+                <span>{r.round.label}</span>
+                <span className="opacity-75">({r.entries.length})</span>
+              </button>
+            );
+          })}
+        </fieldset>
+      )}
+
+      {scopeTab === 'term' && (
+        <fieldset aria-label="เลือกชุดเขียนตามคำบอกรวมสอบ" className="flex flex-wrap gap-1.5">
+          {visiblePacks.map((pack) => {
+            const active = pack.id === selectedPack?.id;
+            return (
+              <button
+                key={pack.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => {
+                  stopAllSpeech();
+                  setSelectedPackId(pack.id);
+                  setSessionLimit('all');
+                  setMode('study');
+                }}
+                className={cn(
+                  'inline-flex min-h-10 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors',
+                  active
+                    ? 'border-ink bg-sage text-paper'
+                    : 'border-[#C6B89E] bg-card text-[#5C4F45] hover:border-ink',
+                )}
+              >
+                <span>{pack.label}</span>
+                <span className="opacity-75">({pack.words.length})</span>
+              </button>
+            );
+          })}
+        </fieldset>
+      )}
+
+      {scopeTab === 'custom' && (
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPendingLock({ kind: 'create' })}
+              className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md bg-sage px-3.5 py-2 text-xs font-semibold text-paper"
+            >
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              สร้างชุดใหม่
+            </button>
+
+            {selectedCustomSet && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setPendingLock({ kind: 'edit', set: selectedCustomSet })}
+                  className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md bg-card px-3 py-2 text-xs font-semibold text-ink-strong"
+                >
+                  <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                  แก้ไขชุดนี้
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPendingLock({ kind: 'delete', set: selectedCustomSet })}
+                  className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md border-stamp-err bg-stamp-err-bg px-3 py-2 text-xs font-semibold text-stamp-err"
+                >
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  ลบชุดนี้
+                </button>
+              </>
+            )}
+          </div>
+
+          {customDictationSets.length > 0 ? (
+            <fieldset aria-label="เลือกชุดเขียนตามคำบอกของฉัน" className="flex flex-wrap gap-1.5">
+              {customDictationSets.map((setItem) => {
+                const active = setItem.id === selectedCustomSet?.id;
+                return (
+                  <button
+                    key={setItem.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      stopAllSpeech();
+                      setSelectedCustomId(setItem.id);
+                      setSessionLimit('all');
+                      setMode('study');
+                    }}
+                    className={cn(
+                      'inline-flex min-h-10 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors',
+                      active
+                        ? 'border-ink bg-sage text-paper'
+                        : 'border-[#C6B89E] bg-card text-[#5C4F45] hover:border-ink',
+                    )}
+                  >
+                    <span>{setItem.name}</span>
+                    <span className="opacity-75">({setItem.wordRefs.length})</span>
+                  </button>
+                );
+              })}
+            </fieldset>
+          ) : (
+            <div className="wb-card-flat rounded-md p-6 text-center text-xs text-ink-muted">
+              ยังไม่มีชุดที่ผู้ปกครองสร้างเอง — กดปุ่ม <strong>“สร้างชุดใหม่”</strong>{' '}
+              เพื่อเลือกคำศัพท์จากทุกบทให้ลูกฝึกได้เลย (มีการล็อกด้วยโจทย์เลขผู้ปกครอง)
+            </div>
+          )}
+        </div>
+      )}
+
+      {mode === 'study' && currentSelection && currentSelection.entries.length > 0 && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-rule bg-desk px-4 py-3">
             <div className="flex items-center gap-2 text-xs text-ink">
-              <BookOpen className="h-4 w-4 text-sage" aria-hidden="true" />
-              <span>ทบทวนคำศัพท์ {selectedRound.words.length} คำก่อนเริ่มทดสอบ</span>
+              <BookOpen className="h-4 w-4 shrink-0 text-sage" aria-hidden="true" />
+              <span>{currentSelection.subtitle}</span>
             </div>
-            <button
-              type="button"
-              onClick={startTest}
-              className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md bg-sage px-4 py-2 text-xs font-semibold text-paper"
-            >
-              <Play className="h-3.5 w-3.5" aria-hidden="true" />
-              เริ่มทดสอบเขียนตามคำบอก
-            </button>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {currentSelection.entries.length > 10 && (
+                <div className="inline-flex rounded-md border border-ink bg-card p-0.5 text-xs font-semibold">
+                  <button
+                    type="button"
+                    aria-pressed={sessionLimit === 'all'}
+                    onClick={() => setSessionLimit('all')}
+                    className={cn(
+                      'inline-flex min-h-10 items-center rounded px-2.5 py-1',
+                      sessionLimit === 'all' ? 'bg-ink text-paper' : 'text-[#6A5C51]',
+                    )}
+                  >
+                    ทั้งหมด ({currentSelection.entries.length})
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={sessionLimit === 10}
+                    onClick={() => setSessionLimit(10)}
+                    className={cn(
+                      'inline-flex min-h-10 items-center rounded px-2.5 py-1',
+                      sessionLimit === 10 ? 'bg-ink text-paper' : 'text-[#6A5C51]',
+                    )}
+                  >
+                    สุ่ม 10 คำ
+                  </button>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={startTest}
+                className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md bg-sage px-4 py-2 text-xs font-semibold text-paper"
+              >
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                เริ่มทดสอบเขียนตามคำบอก
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {selectedRound.words.map((word) => (
-              <StudyWordCard key={word.id} word={word} unitSlug={selectedRound.unitSlug} />
+            {currentSelection.entries.map(({ word, unitSlug }) => (
+              <StudyWordCard key={`${unitSlug}-${word.id}`} word={word} unitSlug={unitSlug} />
             ))}
           </div>
         </div>
@@ -685,7 +1065,7 @@ export function DictationPage() {
             >
               {results.map((r) => (
                 <Star
-                  key={r.word.id}
+                  key={`${r.unitSlug}-${r.word.id}`}
                   className={cn(
                     'h-5 w-5',
                     r.check.isCorrect ? 'fill-marigold text-marigold' : 'text-rule',
@@ -698,7 +1078,10 @@ export function DictationPage() {
 
           <ul className="divide-y divide-dashed divide-[#D5C9B4] text-sm">
             {results.map((r) => (
-              <li key={r.word.id} className="flex items-center justify-between gap-2 py-2">
+              <li
+                key={`${r.unitSlug}-${r.word.id}`}
+                className="flex items-center justify-between gap-2 py-2"
+              >
                 <div>
                   <span lang="en" className="font-display font-bold text-ink-strong">
                     {r.word.word}
@@ -738,6 +1121,33 @@ export function DictationPage() {
           </div>
         </div>
       )}
+
+      <ParentalLockDialog
+        open={pendingLock !== null}
+        reason={
+          pendingLock?.kind === 'create'
+            ? 'สร้างชุดเขียนตามคำบอกใหม่'
+            : pendingLock?.kind === 'edit'
+              ? `แก้ไขชุดเขียนตามคำบอก “${pendingLock.set.name}”`
+              : pendingLock?.kind === 'delete'
+                ? `ลบชุดเขียนตามคำบอก “${pendingLock.set.name}”`
+                : ''
+        }
+        onApproved={handleLockApproved}
+        onClose={() => setPendingLock(null)}
+      />
+
+      <CustomDictationBuilderDialog
+        open={builderOpen}
+        initialSet={editingSet}
+        allWords={allSelectableWords}
+        weakWords={weakWords}
+        onSave={handleSaveCustomSet}
+        onClose={() => {
+          setBuilderOpen(false);
+          setEditingSet(null);
+        }}
+      />
     </div>
   );
 }

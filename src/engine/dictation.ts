@@ -72,6 +72,35 @@ export function createDictationSession({
   return rng ? rng.shuffle(items) : items;
 }
 
+export interface CrossUnitDictationWord {
+  word: WordEntry;
+  unitSlug: string;
+}
+
+export interface CreateCrossUnitDictationSessionInput {
+  entries: readonly CrossUnitDictationWord[];
+  limit?: number;
+  rng?: Rng;
+}
+
+export function createCrossUnitDictationSession({
+  entries,
+  limit,
+  rng,
+}: CreateCrossUnitDictationSessionInput): DictationItem[] {
+  const mapped: DictationItem[] = entries.map((entry) => ({
+    word: entry.word,
+    unitSlug: entry.unitSlug,
+    slots: buildDictationSlots(entry.word.word),
+  }));
+
+  const ordered = rng ? rng.shuffle(mapped) : mapped;
+  if (limit !== undefined && limit > 0 && limit < ordered.length) {
+    return ordered.slice(0, limit);
+  }
+  return ordered;
+}
+
 export function checkDictationAnswer(targetWord: string, input: string): DictationCheckResult {
   const normalizedExpected = normalizeDictationText(targetWord);
   const normalizedInput = normalizeDictationText(input);

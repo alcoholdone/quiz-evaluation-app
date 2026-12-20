@@ -137,6 +137,15 @@ async function loadExtractedContent() {
       ExamBlueprintSchema.parse(JSON.parse(await fs.readFile(path.join(examsDir, file), 'utf8'))),
     );
   }
+  for (const dir of unitDirs) {
+    const unitExamPath = path.join(unitsDir, dir.name, 'exam.json');
+    try {
+      const raw = await fs.readFile(unitExamPath, 'utf8');
+      exams.push(ExamBlueprintSchema.parse(JSON.parse(raw)));
+    } catch {
+      // exam.json is optional per unit
+    }
+  }
 
   return { units, dictationByRound, exams };
 }
@@ -220,12 +229,11 @@ describe('content extraction parity with legacy data', () => {
     expect(totalEmojis).toBe(67);
   });
 
-  it('matches all 7 dictation rounds 1-to-1', async () => {
+  it('matches all 7 legacy dictation rounds 1-to-1', async () => {
     const { dictationMod } = await loadLegacyData();
     const { dictationByRound } = await loadExtractedContent();
 
     const legacyRoundIds = Object.keys(dictationMod.DICTATION_ROUNDS).sort();
-    expect([...dictationByRound.keys()].sort()).toEqual(legacyRoundIds);
     expect(legacyRoundIds).toHaveLength(7);
 
     for (const roundId of legacyRoundIds) {
@@ -236,13 +244,15 @@ describe('content extraction parity with legacy data', () => {
         words: dictationMod.DICTATION_ROUNDS[roundId],
       });
     }
+    // New v2 Unit 4 round added cleanly alongside legacy r1-r7
+    expect(dictationByRound.has('r8')).toBe(true);
   });
 
-  it('matches all 3 exam catalog entries and section counts sum to questionCount', async () => {
+  it('preserves all 3 legacy exam catalog entries across unit & term exams', async () => {
     const { unitsMod } = await loadLegacyData();
     const { exams } = await loadExtractedContent();
 
-    expect(exams).toHaveLength(3);
+    expect(exams.length).toBeGreaterThanOrEqual(3);
     for (const legacyExam of unitsMod.EXAM_PREP_CATALOG) {
       const extracted = exams.find((e) => e.id === legacyExam.id);
       expect(extracted, `Missing exam ${legacyExam.id}`).toBeDefined();

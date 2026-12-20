@@ -50,6 +50,19 @@ export interface SpecialScoreEntry {
   timestamp: number;
 }
 
+export interface CustomDictationWordRef {
+  unitId: string;
+  wordId: string;
+}
+
+export interface CustomDictationSet {
+  id: string;
+  name: string;
+  wordRefs: CustomDictationWordRef[];
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface ReviewSnapshot {
   unitOrExamId: string;
   questions: Question[];
@@ -67,6 +80,7 @@ export interface ProfileProgressData {
   dictationHistory: DictationHistoryEntry[];
   redeemLog: RedeemLogEntry[];
   specialScores: Record<string, SpecialScoreEntry>;
+  customDictationSets: CustomDictationSet[];
 }
 
 export interface ChildProfile {
@@ -98,6 +112,7 @@ export const DEFAULT_PERSISTED_STATE: ProfileProgressData = {
   dictationHistory: [],
   redeemLog: [],
   specialScores: {},
+  customDictationSets: [],
 };
 
 export function createDefaultProfile(overrides?: Partial<ChildProfile>): ChildProfile {
@@ -124,6 +139,43 @@ export function createDefaultMultiProfileState(): MultiProfilePersistedState {
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+export function sanitizeCustomDictationSets(raw: unknown): CustomDictationSet[] {
+  if (!Array.isArray(raw)) return [];
+  const result: CustomDictationSet[] = [];
+  for (const item of raw) {
+    if (!isRecord(item)) continue;
+    const id = typeof item.id === 'string' && item.id.trim().length > 0 ? item.id.trim() : '';
+    const name = typeof item.name === 'string' ? item.name.trim().slice(0, 60) : '';
+    if (!id || !name) continue;
+    const wordRefs: CustomDictationWordRef[] = [];
+    if (Array.isArray(item.wordRefs)) {
+      for (const ref of item.wordRefs) {
+        if (!isRecord(ref)) continue;
+        const unitId =
+          typeof ref.unitId === 'string' && ref.unitId.trim().length > 0 ? ref.unitId.trim() : '';
+        const wordId =
+          typeof ref.wordId === 'string' && ref.wordId.trim().length > 0 ? ref.wordId.trim() : '';
+        if (unitId && wordId) {
+          wordRefs.push({ unitId, wordId });
+        }
+        if (wordRefs.length >= 100) break;
+      }
+    }
+    if (wordRefs.length === 0) continue;
+    const createdAt =
+      typeof item.createdAt === 'number' && Number.isFinite(item.createdAt) && item.createdAt >= 0
+        ? item.createdAt
+        : 0;
+    const updatedAt =
+      typeof item.updatedAt === 'number' && Number.isFinite(item.updatedAt) && item.updatedAt >= 0
+        ? item.updatedAt
+        : createdAt;
+    result.push({ id, name, wordRefs, createdAt, updatedAt });
+    if (result.length >= 50) break;
+  }
+  return result;
 }
 
 export function sanitizeProfileData(raw: unknown): ProfileProgressData {
@@ -159,6 +211,7 @@ export function sanitizeProfileData(raw: unknown): ProfileProgressData {
     specialScores: isRecord(raw.specialScores)
       ? (raw.specialScores as Record<string, SpecialScoreEntry>)
       : {},
+    customDictationSets: sanitizeCustomDictationSets(raw.customDictationSets),
   };
 }
 

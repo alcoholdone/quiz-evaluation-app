@@ -70,6 +70,15 @@ export async function loadTestContent(): Promise<{
     );
     exams[blueprint.id] = blueprint;
   }
+  for (const dir of unitDirs) {
+    try {
+      const raw = await fs.readFile(path.join(unitsDir, dir.name, 'exam.json'), 'utf8');
+      const blueprint = ExamBlueprintSchema.parse(JSON.parse(raw));
+      exams[blueprint.id] = blueprint;
+    } catch {
+      // optional
+    }
+  }
 
   return {
     ctx: { units, prepositionScenarios: prepFile.scenarios },

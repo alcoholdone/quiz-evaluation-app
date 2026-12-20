@@ -99,4 +99,39 @@ describe('exam blueprints', () => {
       }
     }
   });
+
+  it('generates all 6 unit exams and midterm_t2_prep deterministically with valid questions', async () => {
+    const { ctx, exams } = await loadTestContent();
+    const expectedIds = [
+      'unit1_exam',
+      'unit2_exam',
+      'unit3_exam',
+      'unit4_exam',
+      'unit5_exam',
+      'unit6_exam',
+      'midterm_t2_prep',
+    ];
+
+    for (const examId of expectedIds) {
+      const bp = exams[examId];
+      expect(bp, `Missing exam blueprint ${examId}`).toBeDefined();
+      if (!bp) continue;
+
+      const first = generateExamFromBlueprint(bp, ctx, createRng(`${examId}-s1`));
+      const replay = generateExamFromBlueprint(bp, ctx, createRng(`${examId}-s1`));
+      expect(first).toEqual(replay);
+
+      for (const seed of ['x1', 'x2', 'x3']) {
+        const qs = generateExamFromBlueprint(bp, ctx, createRng(`${examId}-${seed}`));
+        expect(qs).toHaveLength(bp.questionCount);
+        for (const q of qs) {
+          expect(JSON.stringify(q.visual)).not.toContain('<svg');
+          expect(JSON.stringify(q.visual)).not.toContain('<div');
+          if (q.type !== 'spelling_scrambled') {
+            expect(q.options.filter((o) => o.isCorrect)).toHaveLength(1);
+          }
+        }
+      }
+    }
+  });
 });

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "unit4_exam",
+  "term": 1,
+  "scope": "unit",
+  "examKind": "unit",
+  "unitId": "unit_4",
+  "icon": "🎯",
+  "title": "สอบท้ายบท Unit 4",
+  "subtitle": "Family + Who's he/she + Adjectives",
+  "questionCount": 15,
+  "bonusStars": 15,
+  "theme": "unit4",
+  "sections": [
+    {
+      "kind": "vocab-mix",
+      "count": 5,
+      "units": ["unit_4"],
+      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image"]
+    },
+    {
+      "kind": "family-whos",
+      "count": 4,
+      "skill": "Sentence Q&A: Who's she/he?",
+      "members": [
+        { "word": "grandmother", "meaning": "คุณยาย/คุณย่า", "gender": "she", "media": { "kind": "emoji", "value": "👵" } },
+        { "word": "grandfather", "meaning": "คุณตา/คุณปู่", "gender": "he", "media": { "kind": "emoji", "value": "👴" } },
+        { "word": "mother", "meaning": "แม่", "gender": "she", "media": { "kind": "emoji", "value": "👩" } },
+        { "word": "father", "meaning": "พ่อ", "gender": "he", "media": { "kind": "emoji", "value": "👨" } },
+        { "word": "sister", "meaning": "พี่สาว/น้องสาว", "gender": "she", "media": { "kind": "emoji", "value": "👧" } },
+        { "word": "brother", "meaning": "พี่ชาย/น้องชาย", "gender": "he", "media": { "kind": "emoji", "value": "👦" } },
+        { "word": "baby sister", "meaning": "น้องสาวคนเล็ก", "gender": "she", "media": { "kind": "emoji", "value": "👶" } },
+        { "word": "baby brother", "meaning": "น้องชายคนเล็ก", "gender": "he", "media": { "kind": "emoji", "value": "👶" } }
+      ]
+    },
+    {
+      "kind": "person-yes-no",
+      "count": 4,
+      "units": ["unit_4"],
+      "skill": "Yes/No Question",
+      "scenarios": [
+        { "imgWordKey": "Tall", "adjective": "tall", "person": "he", "isYes": true, "thaiAdj": "สูง" },
+        { "imgWordKey": "Short", "adjective": "short", "person": "she", "isYes": true, "thaiAdj": "เตี้ย" },
+        { "imgWordKey": "Young", "adjective": "old", "person": "he", "isYes": false, "thaiAdj": "อายุมาก" },
+        { "imgWordKey": "Old", "adjective": "young", "person": "she", "isYes": false, "thaiAdj": "อายุน้อย" },
+        { "imgWordKey": "Pretty", "adjective": "pretty", "person": "she", "isYes": true, "thaiAdj": "สวย" },
+        { "imgWordKey": "Handsome", "adjective": "handsome", "person": "he", "isYes": true, "thaiAdj": "หล่อ" }
+      ]
+    },
+    {
+      "kind": "unit-sentence-qa",
+      "count": 2,
+      "units": ["unit_4"],
+      "includeWords": ["say", "read", "write", "ask", "answer"],
+      "skill": "Sentence Q&A"
+    }
+  ]
+}

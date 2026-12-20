@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_4",
+  "rounds": [
+    {
+      "id": "r8",
+      "term": 1,
+      "label": "ยูนิต 4",
+      "words": [
+        "mother",
+        "father",
+        "sister",
+        "brother",
+        "tall",
+        "short",
+        "young",
+        "old"
+      ]
+    }
+  ]
+}

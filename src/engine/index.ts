@@ -1,7 +1,9 @@
 export { generateExamFromBlueprint } from './blueprint';
 export {
   buildDictationSlots,
+  type CrossUnitDictationWord,
   checkDictationAnswer,
+  createCrossUnitDictationSession,
   createDictationSession,
   type DictationCheckResult,
   type DictationItem,

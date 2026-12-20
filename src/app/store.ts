@@ -4,6 +4,8 @@ import type { Question, QuizAttemptScore, UserAnswer } from '@/engine';
 import { migrateLegacyLocalStorageIfNeeded } from '@/services/migrator';
 import {
   type ChildProfile,
+  type CustomDictationSet,
+  type CustomDictationWordRef,
   createDefaultProfile,
   DEFAULT_PERSISTED_STATE,
   formatThaiShortDate,
@@ -55,6 +57,12 @@ export interface AppStore extends ProfileProgressData {
   addCustomWord: (unitId: string, entry: WordEntry) => void;
   deleteCustomWord: (unitId: string, wordId: string) => void;
   recordDictation: (roundId: string, unitId: string, score: number, total: number) => void;
+  saveCustomDictationSet: (input: {
+    id?: string;
+    name: string;
+    wordRefs: CustomDictationWordRef[];
+  }) => string;
+  deleteCustomDictationSet: (setId: string) => void;
   recordSpecialScore: (activity: 1 | 2 | 3 | 4, score: number, total: number) => void;
   setExchangeRate: (rate: number) => void;
   redeemStars: (stars: number, item: string) => boolean;
@@ -106,6 +114,7 @@ function mirrorActiveData(data: ProfileProgressData): ProfileProgressData {
     dictationHistory: data.dictationHistory,
     redeemLog: data.redeemLog,
     specialScores: data.specialScores,
+    customDictationSets: data.customDictationSets,
   };
 }
 
@@ -292,6 +301,64 @@ export const useAppStore = create<AppStore>((set, get) => {
           ...d.specialScores,
           [String(activity)]: { activity, score, total, timestamp: Date.now() },
         },
+      }));
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite((m, u) => m.pushProfileDoc(u, updated), uid);
+      }
+    },
+
+    saveCustomDictationSet: ({ id, name, wordRefs }) => {
+      const trimmedName = name.trim().slice(0, 60);
+      const dedupedRefs: CustomDictationWordRef[] = [];
+      const seenKeys = new Set<string>();
+      for (const ref of wordRefs) {
+        const key = `${ref.unitId}::${ref.wordId}`;
+        if (!ref.unitId || !ref.wordId || seenKeys.has(key)) continue;
+        seenKeys.add(key);
+        dedupedRefs.push({ unitId: ref.unitId, wordId: ref.wordId });
+        if (dedupedRefs.length >= 100) break;
+      }
+      if (!trimmedName || dedupedRefs.length === 0) return '';
+
+      const now = Date.now();
+      const targetId = id && id.trim().length > 0 ? id.trim() : makeId('dset');
+      const updated = updateActiveProfile((d) => {
+        const existingIdx = d.customDictationSets.findIndex((s) => s.id === targetId);
+        let nextSets: CustomDictationSet[];
+        if (existingIdx >= 0) {
+          const prev = d.customDictationSets[existingIdx];
+          const nextEntry: CustomDictationSet = {
+            id: targetId,
+            name: trimmedName,
+            wordRefs: dedupedRefs,
+            createdAt: prev?.createdAt ?? now,
+            updatedAt: now,
+          };
+          nextSets = d.customDictationSets.map((s) => (s.id === targetId ? nextEntry : s));
+        } else {
+          const nextEntry: CustomDictationSet = {
+            id: targetId,
+            name: trimmedName,
+            wordRefs: dedupedRefs,
+            createdAt: now,
+            updatedAt: now,
+          };
+          nextSets = [nextEntry, ...d.customDictationSets].slice(0, 50);
+        }
+        return { ...d, customDictationSets: nextSets };
+      });
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite((m, u) => m.pushProfileDoc(u, updated), uid);
+      }
+      return targetId;
+    },
+
+    deleteCustomDictationSet: (setId) => {
+      const updated = updateActiveProfile((d) => ({
+        ...d,
+        customDictationSets: d.customDictationSets.filter((s) => s.id !== setId),
       }));
       const uid = get().authUser?.uid;
       if (updated && uid) {

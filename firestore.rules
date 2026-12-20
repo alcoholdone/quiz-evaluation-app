@@ -32,6 +32,7 @@ rules_version = '2';
 //     - customVocabByUnit: map (size <= 200)
 //     - specialScores: map (size <= 500)
 //     - activeUnitId: string (<= 40 chars)
+//     - customDictationSets: list (optional, size <= 50)
 //     - createdAt: int (>= 0, immutable on update; Unix ms)
 //     - updatedAt: int (>= 0; Unix ms)
 //
@@ -165,6 +166,7 @@ service cloud.firestore {
           'customVocabByUnit',
           'specialScores',
           'activeUnitId',
+          'customDictationSets',
           'createdAt',
           'updatedAt'
         ])
@@ -177,6 +179,7 @@ service cloud.firestore {
         && data.customVocabByUnit is map && data.customVocabByUnit.size() <= 200
         && data.specialScores is map && data.specialScores.size() <= 500
         && data.activeUnitId is string && data.activeUnitId.size() <= 40
+        && (!('customDictationSets' in data) || (data.customDictationSets is list && data.customDictationSets.size() <= 50))
         && isValidEpochMs(data.createdAt)
         && isValidEpochMs(data.updatedAt);
     }

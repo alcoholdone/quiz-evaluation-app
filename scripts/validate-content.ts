@@ -9,6 +9,7 @@ import {
   ReviewFileSchema,
   SentencesFileSchema,
   SpecialPracticeFileSchema,
+  TermDictationPackSchema,
   UnitMetaSchema,
   WordsFileSchema,
 } from '../src/content/schemas';
@@ -87,19 +88,24 @@ async function main(): Promise<void> {
   const unitsDir = path.join(rootDir, 'content', 'units');
   const scenariosDir = path.join(rootDir, 'content', 'scenarios');
   const examsDir = path.join(rootDir, 'content', 'exams');
+  const dictationPacksDir = path.join(rootDir, 'content', 'dictation-packs');
 
   const errors: string[] = [];
   const seenUnitIds = new Set<string>();
   const seenUnitOrders = new Set<number>();
   const seenRoundIds = new Set<string>();
   const seenExamIds = new Set<string>();
+  const seenPackIds = new Set<string>();
+  const wordsByUnit = new Map<string, Set<string>>();
 
   let unitCount = 0;
   let wordCount = 0;
   let svgCount = 0;
   let dictationRoundCount = 0;
+  let dictationPackCount = 0;
   let scenarioCount = 0;
   let examCount = 0;
+  let unitExamCount = 0;
 
   const unitEntries = (await fs.readdir(unitsDir, { withFileTypes: true }))
     .filter((entry) => entry.isDirectory())
@@ -180,6 +186,7 @@ async function main(): Promise<void> {
         await checkSvgFile(path.join(imagesDir, word.media.file), errors);
       }
     }
+    wordsByUnit.set(meta.id, lowerWords);
 
     const specialPath = path.join(unitDir, 'special.json');
     if (await fileExists(specialPath)) {
@@ -260,6 +267,37 @@ async function main(): Promise<void> {
       meta.id,
       errors,
     );
+
+    const unitExamPath = path.join(unitDir, 'exam.json');
+    if (await fileExists(unitExamPath)) {
+      const parsed = ExamBlueprintSchema.safeParse(await readJsonFile(unitExamPath));
+      if (!parsed.success) {
+        errors.push(formatZodError(unitExamPath, parsed.error));
+      } else {
+        unitExamCount += 1;
+        const exam = parsed.data;
+        if (exam.scope !== 'unit') {
+          errors.push(`${unitExamPath}: unit exam must declare scope "unit"`);
+        }
+        if (exam.unitId !== meta.id) {
+          errors.push(
+            `${unitExamPath}: unitId "${exam.unitId}" does not match unit.json id "${meta.id}"`,
+          );
+        }
+        if (seenExamIds.has(exam.id)) {
+          errors.push(`${unitExamPath}: duplicate exam id "${exam.id}"`);
+        }
+        seenExamIds.add(exam.id);
+        if (exam.sections.length > 0) {
+          const total = exam.sections.reduce((sum, s) => sum + s.count, 0);
+          if (total !== exam.questionCount) {
+            errors.push(
+              `${unitExamPath}: section counts sum to ${total}, expected questionCount ${exam.questionCount}`,
+            );
+          }
+        }
+      }
+    }
   }
 
   const prepPath = path.join(scenariosDir, 'prepositions.json');
@@ -321,6 +359,35 @@ async function main(): Promise<void> {
     }
   }
 
+  if (await fileExists(dictationPacksDir)) {
+    const packFiles = (await fs.readdir(dictationPacksDir))
+      .filter((f) => f.endsWith('.json'))
+      .sort((a, b) => a.localeCompare(b));
+
+    for (const file of packFiles) {
+      const packPath = path.join(dictationPacksDir, file);
+      const parsed = TermDictationPackSchema.safeParse(await readJsonFile(packPath));
+      if (!parsed.success) {
+        errors.push(formatZodError(packPath, parsed.error));
+        continue;
+      }
+      dictationPackCount += 1;
+      const pack = parsed.data;
+      if (seenPackIds.has(pack.id)) {
+        errors.push(`${packPath}: duplicate dictation pack id "${pack.id}"`);
+      }
+      seenPackIds.add(pack.id);
+      for (const ref of pack.words) {
+        const unitWords = wordsByUnit.get(ref.unitId);
+        if (!unitWords) {
+          errors.push(`${packPath}: unknown unitId "${ref.unitId}"`);
+        } else if (!unitWords.has(ref.word.trim().toLowerCase())) {
+          errors.push(`${packPath}: word "${ref.word}" not found in ${ref.unitId}/words.json`);
+        }
+      }
+    }
+  }
+
   if (errors.length > 0) {
     console.error(
       `Content validation failed with ${errors.length} error(s):\n${errors.join('\n')}`,
@@ -329,7 +396,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `Content validation passed: ${unitCount} units, ${wordCount} words, ${svgCount} word SVGs, ${dictationRoundCount} dictation rounds, ${scenarioCount} scenarios, ${examCount} exams.`,
+    `Content validation passed: ${unitCount} units, ${wordCount} words, ${svgCount} word SVGs, ${dictationRoundCount} dictation rounds, ${dictationPackCount} dictation packs, ${scenarioCount} scenarios, ${unitExamCount} unit exams, ${examCount} term exams.`,
   );
 }
 

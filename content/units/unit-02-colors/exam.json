@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "unit2_exam",
+  "term": 1,
+  "scope": "unit",
+  "examKind": "unit",
+  "unitId": "unit_2",
+  "icon": "🎯",
+  "title": "สอบท้ายบท Unit 2",
+  "subtitle": "Colors & Shapes + Q&A",
+  "questionCount": 15,
+  "bonusStars": 15,
+  "theme": "unit2",
+  "sections": [
+    {
+      "kind": "vocab-mix",
+      "count": 6,
+      "units": ["unit_2"],
+      "excludeWords": ["color", "shape"],
+      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image", "thai_image"]
+    },
+    {
+      "kind": "phonics-from-units",
+      "count": 2,
+      "units": ["unit_2"],
+      "letters": ["C", "G"],
+      "skill": "Spelling & Phonics"
+    },
+    {
+      "kind": "color-qa",
+      "count": 3,
+      "units": ["unit_2"],
+      "skill": "Sentence Q&A: Colors"
+    },
+    {
+      "kind": "shape-color-qa",
+      "count": 2,
+      "units": ["unit_2"],
+      "skill": "Sentence Q&A: Shapes"
+    },
+    {
+      "kind": "yes-no-noun",
+      "count": 1,
+      "units": ["unit_2"],
+      "expectYes": true,
+      "skill": "Yes/No Question"
+    },
+    {
+      "kind": "yes-no-noun",
+      "count": 1,
+      "units": ["unit_2"],
+      "expectYes": false,
+      "skill": "Yes/No Question"
+    }
+  ]
+}

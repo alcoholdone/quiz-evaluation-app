@@ -1,8 +1,8 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { BookOpen, PencilLine, Sparkles } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { BookOpen, ClipboardCheck, PencilLine, Sparkles } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { useAppStore } from '@/app/store';
-import { listUnits, loadAllExams } from '@/content/registry';
+import { listUnits, loadTermExams, loadUnitExams } from '@/content/registry';
 import type { ExamBlueprint } from '@/content/schemas';
 import { cn } from '@/shared/lib/cn';
 import { ACCENT_STYLES } from '@/shared/ui/unit-accent';
@@ -11,18 +11,31 @@ type TermFilter = 'all' | '1' | '2';
 
 export function LessonShelfPage() {
   const [term, setTerm] = useState<TermFilter>('all');
-  const [exams, setExams] = useState<readonly ExamBlueprint[]>([]);
+  const [unitExams, setUnitExams] = useState<readonly ExamBlueprint[]>([]);
+  const [termExams, setTermExams] = useState<readonly ExamBlueprint[]>([]);
   const activeUnitId = useAppStore((s) => s.activeUnitId);
   const setActiveUnit = useAppStore((s) => s.setActiveUnit);
   const navigate = useNavigate();
 
   const units = listUnits();
   const visibleUnits = term === 'all' ? units : units.filter((u) => String(u.term) === term);
+  const visibleTermExams =
+    term === 'all' ? termExams : termExams.filter((e) => String(e.term) === term);
+
+  const unitExamByUnitId = useMemo(() => {
+    const map = new Map<string, ExamBlueprint>();
+    for (const exam of unitExams) {
+      if (exam.unitId) map.set(exam.unitId, exam);
+    }
+    return map;
+  }, [unitExams]);
 
   useEffect(() => {
     let active = true;
-    void loadAllExams().then((loaded) => {
-      if (active) setExams(loaded);
+    void Promise.all([loadUnitExams(), loadTermExams()]).then(([uExams, tExams]) => {
+      if (!active) return;
+      setUnitExams(uExams);
+      setTermExams(tExams);
     });
     return () => {
       active = false;
@@ -76,6 +89,7 @@ export function LessonShelfPage() {
         {visibleUnits.map((unit) => {
           const accent = ACCENT_STYLES[unit.accent];
           const isCurrent = unit.id === activeUnitId;
+          const unitExam = unitExamByUnitId.get(unit.id);
 
           return (
             <li
@@ -130,6 +144,17 @@ export function LessonShelfPage() {
                     <PencilLine className="h-3.5 w-3.5" aria-hidden="true" />
                     แบบฝึกหัด
                   </button>
+                  {unitExam && (
+                    <Link
+                      to="/exam/$examId"
+                      params={{ examId: unitExam.id }}
+                      onClick={() => setActiveUnit(unit.id)}
+                      className="wb-btn inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded border-marigold bg-marigold-tint px-2.5 py-1.5 text-xs font-semibold text-[#7A5616]"
+                    >
+                      <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      สอบท้ายบท ({unitExam.questionCount} ข้อ)
+                    </Link>
+                  )}
                   {unit.hasSpecial && (
                     <button
                       type="button"
@@ -152,12 +177,14 @@ export function LessonShelfPage() {
 
       <section className="space-y-2.5 border-t border-dashed border-[#CBBFA9] pt-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-ink-strong">แบบทดสอบรวมบท (โบนัสดาวพิเศษ)</h2>
-          <span className="text-xs text-ink-muted">{exams.length} ชุด</span>
+          <h2 className="text-sm font-bold text-ink-strong">
+            แบบทดสอบรวมประจำเทอม (กลางภาค / ปลายภาค)
+          </h2>
+          <span className="text-xs text-ink-muted">{visibleTermExams.length} ชุด</span>
         </div>
 
         <ul className="wb-card-flat divide-y divide-dashed divide-[#D5C9B4] rounded-lg">
-          {exams.map((exam) => (
+          {visibleTermExams.map((exam) => (
             <li key={exam.id}>
               <Link
                 to="/exam/$examId"
@@ -165,8 +192,18 @@ export function LessonShelfPage() {
                 className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F7F1E2]"
               >
                 <div className="min-w-0">
-                  <div className="text-sm font-bold text-ink-strong">
-                    {exam.title}{' '}
+                  <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-ink-strong">
+                    <span>{exam.title}</span>
+                    <span
+                      className={cn(
+                        'rounded border px-1.5 py-0.5 text-[11px] font-semibold',
+                        exam.examKind === 'final'
+                          ? 'border-plum bg-plum-tint text-plum'
+                          : 'border-cobalt bg-cobalt-tint text-cobalt',
+                      )}
+                    >
+                      {exam.examKind === 'final' ? 'ปลายภาค' : 'กลางภาค'}
+                    </span>
                     <span className="text-xs font-normal text-ink-muted">· เทอม {exam.term}</span>
                   </div>
                   <div className="text-xs text-ink-muted">

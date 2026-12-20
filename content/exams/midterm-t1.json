@@ -2,6 +2,8 @@
   "schemaVersion": 1,
   "id": "midterm_prep",
   "term": 1,
+  "scope": "term",
+  "examKind": "midterm",
   "icon": "🎓",
   "title": "ติวสอบกลางภาค",
   "subtitle": "Unit 1–2 + Phonics",

@@ -431,12 +431,32 @@ export const ExamSectionSchema = z.discriminatedUnion('kind', [
       }),
     ),
   }),
+  z.object({
+    kind: z.literal('preposition-scenarios'),
+    count: z.number().int().positive(),
+    units: z.array(z.string().min(1)).min(1),
+    skill: z.string().min(1).optional(),
+  }),
+  z.object({
+    kind: z.literal('unit-sentence-qa'),
+    count: z.number().int().positive(),
+    units: z.array(z.string().min(1)).min(1),
+    includeWords: z.array(z.string().min(1)).optional(),
+    excludeWords: z.array(z.string().min(1)).optional(),
+    skill: z.string().min(1).optional(),
+  }),
 ]);
 
 export const ExamBlueprintSchema = z.object({
   schemaVersion: z.literal(1),
   id: z.string().min(1),
   term: z.union([z.literal(1), z.literal(2)]),
+  scope: z.enum(['unit', 'term']).optional(),
+  examKind: z.enum(['unit', 'midterm', 'final']).optional(),
+  unitId: z
+    .string()
+    .regex(/^unit_\d+$/)
+    .optional(),
   icon: z.string().min(1),
   title: z.string().min(1),
   subtitle: z.string().min(1),
@@ -444,6 +464,24 @@ export const ExamBlueprintSchema = z.object({
   bonusStars: z.number().int().nonnegative(),
   theme: z.string().min(1),
   sections: z.array(ExamSectionSchema),
+});
+
+export const TermDictationPackSchema = z.object({
+  schemaVersion: z.literal(1),
+  id: z.string().regex(/^[a-z0-9_-]+$/),
+  term: z.union([z.literal(1), z.literal(2)]),
+  kind: z.enum(['midterm', 'final']),
+  label: z.string().min(1),
+  subtitle: z.string().min(1),
+  unitIds: z.array(z.string().regex(/^unit_\d+$/)).min(1),
+  words: z
+    .array(
+      z.object({
+        unitId: z.string().regex(/^unit_\d+$/),
+        word: z.string().min(1),
+      }),
+    )
+    .min(1),
 });
 
 export type BookRef = z.infer<typeof BookRefSchema>;
@@ -467,3 +505,4 @@ export type SentencesFile = z.infer<typeof SentencesFileSchema>;
 export type ReviewFile = z.infer<typeof ReviewFileSchema>;
 export type ExamSection = z.infer<typeof ExamSectionSchema>;
 export type ExamBlueprint = z.infer<typeof ExamBlueprintSchema>;
+export type TermDictationPack = z.infer<typeof TermDictationPackSchema>;

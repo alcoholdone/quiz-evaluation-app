@@ -2,6 +2,7 @@ import type { User } from 'firebase/auth';
 import { mergeLegacyIntoProfile, parseLegacyKeyValueMap } from '@/services/migrator';
 import {
   type ChildProfile,
+  type CustomDictationSet,
   createDefaultProfile,
   DEFAULT_PERSISTED_STATE,
   type DictationHistoryEntry,
@@ -9,6 +10,7 @@ import {
   type QuizHistoryEntry,
   type RedeemLogEntry,
   STORAGE_KEYS,
+  sanitizeCustomDictationSets,
 } from '@/services/storage';
 import { getFirebaseClient } from './client';
 
@@ -93,6 +95,7 @@ function buildProfilePayload(profile: ChildProfile) {
     weakWords: profile.data.weakWords.slice(0, 500),
     customVocabByUnit: profile.data.customVocabByUnit,
     specialScores: profile.data.specialScores,
+    customDictationSets: profile.data.customDictationSets.slice(0, 50),
     activeUnitId: profile.data.activeUnitId.slice(0, 40),
     createdAt: profile.createdAt || now,
     updatedAt: now,
@@ -326,6 +329,20 @@ export async function pullAndSyncFamily(
     const remoteWeak = Array.isArray(raw.weakWords)
       ? raw.weakWords.filter((w): w is string => typeof w === 'string')
       : [];
+    const remoteSets = sanitizeCustomDictationSets(raw.customDictationSets);
+    const mergedSetsMap = new Map<string, CustomDictationSet>();
+    for (const s of baseData.customDictationSets) {
+      mergedSetsMap.set(s.id, s);
+    }
+    for (const s of remoteSets) {
+      const existing = mergedSetsMap.get(s.id);
+      if (!existing || s.updatedAt > existing.updatedAt) {
+        mergedSetsMap.set(s.id, s);
+      }
+    }
+    const mergedDictationSets = [...mergedSetsMap.values()]
+      .sort((a, b) => b.updatedAt - a.updatedAt)
+      .slice(0, 50);
 
     nextProfiles[pDoc.id] = {
       id: pDoc.id,
@@ -350,6 +367,7 @@ export async function pullAndSyncFamily(
         historyByTarget,
         dictationHistory,
         redeemLog,
+        customDictationSets: mergedDictationSets,
       },
     };
   }

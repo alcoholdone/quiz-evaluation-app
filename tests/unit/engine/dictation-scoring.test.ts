@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   calculateStarsEarned,
   checkDictationAnswer,
+  createCrossUnitDictationSession,
   createDictationSession,
   createRng,
   scoreQuizAttempt,
@@ -37,6 +38,33 @@ describe('dictation engine', () => {
     const bad = checkDictationAnswer('Jump rope', 'jump rop');
     expect(bad.isCorrect).toBe(false);
     expect(bad.letterFeedback.at(-1)?.status).toBe('missing');
+  });
+
+  it('builds cross-unit dictation sessions preserving unitSlug and optional limit', async () => {
+    const { ctx } = await loadTestContent();
+    const u1 = ctx.units.unit_1;
+    const u6 = ctx.units.unit_6;
+    expect(u1 && u6).toBeTruthy();
+    if (!u1 || !u6) return;
+
+    const u1Words = u1.words.slice(0, 6).map((word) => ({ word, unitSlug: u1.meta.slug }));
+    const u6Words = u6.words.slice(0, 6).map((word) => ({ word, unitSlug: u6.meta.slug }));
+    const mixed = [...u1Words, ...u6Words];
+
+    const fullSession = createCrossUnitDictationSession({
+      entries: mixed,
+      rng: createRng('cross-1'),
+    });
+    expect(fullSession).toHaveLength(12);
+    expect(fullSession.some((i) => i.unitSlug === u1.meta.slug)).toBe(true);
+    expect(fullSession.some((i) => i.unitSlug === u6.meta.slug)).toBe(true);
+
+    const limitedSession = createCrossUnitDictationSession({
+      entries: mixed,
+      limit: 10,
+      rng: createRng('cross-2'),
+    });
+    expect(limitedSession).toHaveLength(10);
   });
 });
 

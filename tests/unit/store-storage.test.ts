@@ -118,5 +118,54 @@ describe('storage sanitizer & app store', () => {
 
     useAppStore.getState().recordSpecialScore(1, 6, 7);
     expect(useAppStore.getState().specialScores['1']?.score).toBe(6);
+
+    const setId = useAppStore.getState().saveCustomDictationSet({
+      name: 'ติวก่อนสอบวันศุกร์',
+      wordRefs: [
+        { unitId: 'unit_1', wordId: 'bag' },
+        { unitId: 'unit_6', wordId: 'sunny' },
+        { unitId: 'unit_1', wordId: 'bag' }, // duplicate should be deduped
+      ],
+    });
+    expect(setId).toBeTruthy();
+    expect(useAppStore.getState().customDictationSets).toHaveLength(1);
+    expect(useAppStore.getState().customDictationSets[0]?.wordRefs).toHaveLength(2);
+
+    useAppStore.getState().saveCustomDictationSet({
+      id: setId,
+      name: 'ติวก่อนสอบ (แก้แล้ว)',
+      wordRefs: [{ unitId: 'unit_6', wordId: 'weather' }],
+    });
+    expect(useAppStore.getState().customDictationSets[0]?.name).toBe('ติวก่อนสอบ (แก้แล้ว)');
+    expect(useAppStore.getState().customDictationSets[0]?.wordRefs).toHaveLength(1);
+
+    useAppStore.getState().deleteCustomDictationSet(setId);
+    expect(useAppStore.getState().customDictationSets).toHaveLength(0);
+  });
+
+  it('sanitizes invalid customDictationSets entries from localStorage', () => {
+    window.localStorage.setItem(
+      STORAGE_KEYS.STATE,
+      JSON.stringify({
+        customDictationSets: [
+          { id: '', name: 'missing-id', wordRefs: [{ unitId: 'unit_1', wordId: 'bag' }] },
+          { id: 'empty-words', name: 'No Words', wordRefs: [] },
+          {
+            id: 'ok-1',
+            name: 'Valid Set',
+            wordRefs: [
+              { unitId: 'unit_1', wordId: 'bag' },
+              { unitId: 123, wordId: 'bad' },
+            ],
+            createdAt: 100,
+            updatedAt: 200,
+          },
+        ],
+      }),
+    );
+    const loaded = loadPersistedState();
+    expect(loaded.customDictationSets).toHaveLength(1);
+    expect(loaded.customDictationSets[0]?.id).toBe('ok-1');
+    expect(loaded.customDictationSets[0]?.wordRefs).toEqual([{ unitId: 'unit_1', wordId: 'bag' }]);
   });
 });

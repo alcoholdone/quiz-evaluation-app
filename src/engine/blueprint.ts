@@ -1,5 +1,11 @@
 import type { ExamBlueprint, ExamSection, WordEntry, WordMedia } from '@/content/schemas';
-import { buildVocabQuestion, makeOptions, type WordWithSlug } from './question-types/builders';
+import {
+  buildPrepositionQuestion,
+  buildSentenceQAQuestion,
+  buildVocabQuestion,
+  makeOptions,
+  type WordWithSlug,
+} from './question-types/builders';
 import type { Rng } from './rng';
 import type { EngineDataContext, Question } from './types';
 import { articleFor, isConcreteNoun, SHAPE_COLOR_MAP } from './word-helpers';
@@ -9,6 +15,7 @@ interface BlueprintState {
   trackedWordSets: Map<string, Set<string>>;
   usedSentenceKeys: Set<string>;
   usedPart3Nouns: Set<string>;
+  usedScenarioKeys: Set<string>;
   questions: Question[];
 }
 
@@ -1016,6 +1023,89 @@ function runDescribeObjectQA(
   }
 }
 
+function runPrepositionScenarios(
+  section: Extract<ExamSection, { kind: 'preposition-scenarios' }>,
+  ctx: EngineDataContext,
+  rng: Rng,
+  state: BlueprintState,
+): void {
+  const scenarios = ctx.prepositionScenarios;
+  if (scenarios.length === 0) return;
+
+  const unitWords = collectUnitWords(ctx, section.units);
+  const shuffled = rng.shuffle(scenarios);
+
+  for (let i = 0; i < section.count; i += 1) {
+    const unused = shuffled.filter((s) => !state.usedScenarioKeys.has(s.key));
+    const chosen = unused[0] ?? shuffled[i % shuffled.length];
+    if (!chosen) continue;
+
+    const matchingWord = unitWords.find((w) => w.entry.word.trim().toLowerCase() === chosen.prep)
+      ?.entry ?? {
+      id: `prep-${chosen.prep}`,
+      word: chosen.prep.charAt(0).toUpperCase() + chosen.prep.slice(1),
+      meaning: chosen.thaiAnswer,
+      label: 'prep' as const,
+      media: { kind: 'emoji' as const, value: '📍' },
+    };
+
+    const q = buildPrepositionQuestion({
+      id: state.nextId++,
+      targetWord: matchingWord,
+      scenarios: [chosen],
+      usedScenarioKeys: state.usedScenarioKeys,
+      rng,
+    });
+    if (section.skill) {
+      q.skill = section.skill;
+    }
+    state.questions.push(q);
+  }
+}
+
+function runUnitSentenceQA(
+  section: Extract<ExamSection, { kind: 'unit-sentence-qa' }>,
+  ctx: EngineDataContext,
+  rng: Rng,
+  state: BlueprintState,
+): void {
+  const allWords = collectUnitWords(ctx, section.units);
+  const excludeSet = new Set((section.excludeWords ?? []).map((w) => w.toLowerCase()));
+  const includeList = section.includeWords?.map((w) => w.toLowerCase());
+
+  let candidates: WordWithSlug[];
+  if (includeList) {
+    candidates = [];
+    for (const name of includeList) {
+      const found = findWordByName(allWords, name);
+      if (found) candidates.push(found);
+    }
+  } else {
+    candidates = allWords.filter(
+      (w) => w.entry.type !== 'command' && !excludeSet.has(w.entry.word.toLowerCase()),
+    );
+  }
+
+  const pool =
+    candidates.length > 0 ? candidates : allWords.filter((w) => w.entry.type !== 'command');
+  const shuffled = rng.shuffle(pool);
+
+  for (let i = 0; i < section.count; i += 1) {
+    const target = shuffled[i % shuffled.length];
+    if (!target) continue;
+    const q = buildSentenceQAQuestion({
+      id: state.nextId++,
+      target,
+      unitWords: allWords.filter((w) => w.entry.type !== 'command'),
+      rng,
+    });
+    if (section.skill) {
+      q.skill = section.skill;
+    }
+    state.questions.push(q);
+  }
+}
+
 export function generateExamFromBlueprint(
   blueprint: ExamBlueprint,
   ctx: EngineDataContext,
@@ -1026,6 +1116,7 @@ export function generateExamFromBlueprint(
     trackedWordSets: new Map(),
     usedSentenceKeys: new Set(),
     usedPart3Nouns: new Set(),
+    usedScenarioKeys: new Set(),
     questions: [],
   };
 
@@ -1081,6 +1172,12 @@ export function generateExamFromBlueprint(
         break;
       case 'describe-object-qa':
         runDescribeObjectQA(section, ctx, rng, state);
+        break;
+      case 'preposition-scenarios':
+        runPrepositionScenarios(section, ctx, rng, state);
+        break;
+      case 'unit-sentence-qa':
+        runUnitSentenceQA(section, ctx, rng, state);
         break;
     }
   }
