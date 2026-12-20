@@ -17,6 +17,8 @@
     "extract:legacy": "tsx scripts/extract-legacy-content.ts"
   },
   "dependencies": {
+    "@fontsource/fredoka": "^5.3.1",
+    "@fontsource/ibm-plex-sans-thai": "^5.3.1",
     "@tanstack/react-router": "^1.132.0",
     "chart.js": "^4.4.8",
     "clsx": "^2.1.1",
