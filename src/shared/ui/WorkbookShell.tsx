@@ -6,6 +6,7 @@ import { cn } from '@/shared/lib/cn';
 export interface NavItem {
   to: string;
   label: string;
+  matchPrefixes?: readonly string[];
 }
 
 export interface ShellToast {
@@ -110,19 +111,21 @@ export function WorkbookShell({
 
         <nav
           aria-label="เมนูหลัก"
-          className="wb-scroll-strip flex gap-0.5 overflow-x-auto overflow-y-hidden bg-tab px-2.5 pt-2 whitespace-nowrap shadow-[inset_0_-1.5px_0_var(--color-ink)] lg:gap-1 lg:px-4"
+          className="wb-scroll-strip flex gap-0.5 overflow-x-auto overflow-y-hidden bg-tab px-1.5 pt-2 whitespace-nowrap shadow-[inset_0_-1.5px_0_var(--color-ink)] sm:gap-1.5 sm:px-4"
         >
           {navItems.map((item) => {
-            const isActive =
-              item.to === '/'
+            const isActive = item.matchPrefixes
+              ? item.matchPrefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+              : item.to === '/'
                 ? pathname === '/'
                 : pathname === item.to || pathname.startsWith(`${item.to}/`);
             return (
               <Link
                 key={item.to}
                 to={item.to}
+                aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'inline-flex min-h-10 shrink-0 items-center rounded-t-md border-[1.5px] border-b-0 px-2.5 py-2 text-xs font-semibold transition-colors lg:px-3.5',
+                  'inline-flex min-h-10 shrink-0 items-center rounded-t-md border-[1.5px] border-b-0 px-2 py-2 text-[11px] font-semibold transition-colors sm:px-4 sm:text-xs',
                   isActive
                     ? 'border-ink bg-paper text-ink-strong'
                     : 'border-transparent text-[#6A5C51] hover:text-ink-strong',

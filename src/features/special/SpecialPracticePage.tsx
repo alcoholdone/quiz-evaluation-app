@@ -1,4 +1,5 @@
-import { ArrowRight, RotateCcw, Volume2 } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import { ArrowRight, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useAppStore } from '@/app/store';
 import { getUnitMeta, loadUnitSpecial } from '@/content/registry';
@@ -13,6 +14,7 @@ import {
 import { makeUtterance, playFeedbackSounds, speakEN, stopAllSpeech } from '@/services/speech';
 import { cn } from '@/shared/lib/cn';
 import { QuestionVisualView } from '@/shared/ui/QuestionVisualView';
+import { TestsSubNav } from '@/shared/ui/TestsSubNav';
 
 const ACTIVITIES: ReadonlyArray<{ id: SpecialActivityId; title: string; subtitle: string }> = [
   { id: 1, title: "1. What's this?", subtitle: 'เอกพจน์ 7 ข้อ' },
@@ -116,6 +118,21 @@ export function SpecialPracticePage() {
 
   return (
     <div className="space-y-5">
+      <TestsSubNav active="practice" />
+
+      <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-rule bg-desk px-3.5 py-2 text-xs">
+        <Link
+          to="/game"
+          className="wb-btn inline-flex min-h-9 items-center rounded bg-card px-2.5 py-1 font-semibold text-ink-strong"
+        >
+          แบบฝึกหัดสุ่ม
+        </Link>
+        <span className="inline-flex min-h-9 items-center gap-1 rounded border border-plum bg-plum-tint px-2.5 py-1 font-semibold text-plum">
+          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          แบบฝึกพิเศษ (4 กิจกรรม)
+        </span>
+      </div>
+
       <div className="border-b border-dashed border-[#CBBFA9] pb-3">
         <p className="text-xs text-plum">แบบฝึกพิเศษ · {unitMeta?.code ?? 'Unit 3'}</p>
         <h1 className="mt-0.5 text-xl font-bold text-ink-strong">

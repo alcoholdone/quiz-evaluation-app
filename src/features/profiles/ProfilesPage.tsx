@@ -13,6 +13,7 @@ import { useAppStore } from '@/app/store';
 import { exportBackupJson } from '@/services/storage';
 import { cn } from '@/shared/lib/cn';
 import { ParentalLockDialog } from '@/shared/ui/ParentalLockDialog';
+import { ParentSubNav } from '@/shared/ui/ParentSubNav';
 
 const AVATARS = ['🎒', '🐻', '🦊', '🐱', '🚀', '🌻', '🦖', '⭐'] as const;
 
@@ -124,6 +125,7 @@ export function ProfilesPage() {
 
   return (
     <div className="space-y-5">
+      <ParentSubNav active="profiles" />
       <div className="border-b border-dashed border-[#CBBFA9] pb-3">
         <p className="text-xs text-ink-muted">โปรไฟล์ครอบครัว &amp; ซิงค์ข้อมูล · Family Sync</p>
         <h1 className="mt-0.5 text-xl font-bold text-ink-strong">จัดการโปรไฟล์และการสำรองข้อมูล</h1>

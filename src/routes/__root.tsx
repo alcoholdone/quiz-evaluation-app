@@ -11,13 +11,17 @@ import { WorkbookShell } from '@/shared/ui/WorkbookShell';
 const NAV_ITEMS = [
   { to: '/', label: 'สารบัญ' },
   { to: '/learn', label: 'บัตรคำ' },
-  { to: '/game', label: 'แบบฝึกหัด' },
   { to: '/dictation', label: 'เขียนตามคำบอก' },
-  { to: '/special', label: 'แบบฝึกพิเศษ' },
-  { to: '/dashboard', label: 'รายงานผล' },
-  { to: '/rewards', label: 'แลกรางวัล' },
-  { to: '/vocab', label: 'เพิ่มคำศัพท์' },
-  { to: '/profiles', label: 'โปรไฟล์' },
+  {
+    to: '/tests',
+    label: 'แบบทดสอบ',
+    matchPrefixes: ['/tests', '/game', '/special', '/exam'],
+  },
+  {
+    to: '/parent',
+    label: 'ผู้ปกครอง',
+    matchPrefixes: ['/parent', '/dashboard', '/rewards', '/vocab', '/profiles'],
+  },
 ] as const;
 
 export const Route = createRootRoute({

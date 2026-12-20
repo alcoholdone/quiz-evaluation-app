@@ -1,8 +1,8 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { BookOpen, ClipboardCheck, PencilLine, Sparkles } from 'lucide-react';
+import { BookOpen, ClipboardCheck, GraduationCap, PencilLine, Sparkles } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useAppStore } from '@/app/store';
-import { listUnits, loadTermExams, loadUnitExams } from '@/content/registry';
+import { listUnits, loadUnitExams } from '@/content/registry';
 import type { ExamBlueprint } from '@/content/schemas';
 import { cn } from '@/shared/lib/cn';
 import { ACCENT_STYLES } from '@/shared/ui/unit-accent';
@@ -12,15 +12,13 @@ type TermFilter = 'all' | '1' | '2';
 export function LessonShelfPage() {
   const [term, setTerm] = useState<TermFilter>('all');
   const [unitExams, setUnitExams] = useState<readonly ExamBlueprint[]>([]);
-  const [termExams, setTermExams] = useState<readonly ExamBlueprint[]>([]);
   const activeUnitId = useAppStore((s) => s.activeUnitId);
+  const historyByTarget = useAppStore((s) => s.historyByTarget);
   const setActiveUnit = useAppStore((s) => s.setActiveUnit);
   const navigate = useNavigate();
 
   const units = listUnits();
   const visibleUnits = term === 'all' ? units : units.filter((u) => String(u.term) === term);
-  const visibleTermExams =
-    term === 'all' ? termExams : termExams.filter((e) => String(e.term) === term);
 
   const unitExamByUnitId = useMemo(() => {
     const map = new Map<string, ExamBlueprint>();
@@ -32,10 +30,8 @@ export function LessonShelfPage() {
 
   useEffect(() => {
     let active = true;
-    void Promise.all([loadUnitExams(), loadTermExams()]).then(([uExams, tExams]) => {
-      if (!active) return;
-      setUnitExams(uExams);
-      setTermExams(tExams);
+    void loadUnitExams().then((uExams) => {
+      if (active) setUnitExams(uExams);
     });
     return () => {
       active = false;
@@ -90,6 +86,11 @@ export function LessonShelfPage() {
           const accent = ACCENT_STYLES[unit.accent];
           const isCurrent = unit.id === activeUnitId;
           const unitExam = unitExamByUnitId.get(unit.id);
+          const examHistory = unitExam ? historyByTarget[unitExam.id] : undefined;
+          const bestExamScore =
+            examHistory && examHistory.length > 0
+              ? examHistory.reduce((max, item) => Math.max(max, item.score), 0)
+              : null;
 
           return (
             <li
@@ -124,10 +125,25 @@ export function LessonShelfPage() {
                       {unit.titleEn}
                     </h2>
                     <p className="text-xs text-ink-muted">{unit.titleTh}</p>
+                    {(bestExamScore !== null || unit.hasSpecial) && (
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {bestExamScore !== null && (
+                          <span className="rounded border border-rule bg-desk px-1.5 py-0.5 text-[11px] font-medium text-ink-muted">
+                            สอบท้ายบทสูงสุด {bestExamScore}/500
+                          </span>
+                        )}
+                        {unit.hasSpecial && (
+                          <span className="inline-flex items-center gap-1 rounded border border-plum bg-plum-tint px-1.5 py-0.5 text-[11px] font-semibold text-plum">
+                            <Sparkles className="h-3 w-3" aria-hidden="true" />
+                            มีแบบฝึกพิเศษ
+                          </span>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 border-t border-dashed border-[#E2D8C7] pt-2.5">
+                <div className="flex gap-2 border-t border-dashed border-[#E2D8C7] pt-2.5">
                   <button
                     type="button"
                     onClick={() => openUnit(unit.id, '/learn')}
@@ -142,32 +158,8 @@ export function LessonShelfPage() {
                     className="wb-btn inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded bg-desk px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
                   >
                     <PencilLine className="h-3.5 w-3.5" aria-hidden="true" />
-                    แบบฝึกหัด
+                    ฝึก / สอบ
                   </button>
-                  {unitExam && (
-                    <Link
-                      to="/exam/$examId"
-                      params={{ examId: unitExam.id }}
-                      onClick={() => setActiveUnit(unit.id)}
-                      className="wb-btn inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded border-marigold bg-marigold-tint px-2.5 py-1.5 text-xs font-semibold text-[#7A5616]"
-                    >
-                      <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                      สอบท้ายบท ({unitExam.questionCount} ข้อ)
-                    </Link>
-                  )}
-                  {unit.hasSpecial && (
-                    <button
-                      type="button"
-                      onClick={() => openUnit(unit.id, '/special')}
-                      className={cn(
-                        'wb-btn inline-flex min-h-10 w-full items-center justify-center gap-1 rounded px-2.5 py-1 text-xs font-semibold',
-                        accent.badgeClass,
-                      )}
-                    >
-                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                      แบบฝึกพิเศษ
-                    </button>
-                  )}
                 </div>
               </div>
             </li>
@@ -175,48 +167,31 @@ export function LessonShelfPage() {
         })}
       </ul>
 
-      <section className="space-y-2.5 border-t border-dashed border-[#CBBFA9] pt-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-ink-strong">
-            แบบทดสอบรวมประจำเทอม (กลางภาค / ปลายภาค)
-          </h2>
-          <span className="text-xs text-ink-muted">{visibleTermExams.length} ชุด</span>
+      <section className="wb-card-flat flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-3.5">
+        <div>
+          <h2 className="text-sm font-bold text-ink-strong">พร้อมวัดผลแล้วหรือยัง?</h2>
+          <p className="text-xs text-ink-muted">
+            สอบท้ายบท Unit 1–6 (Q&amp;A · Grammar) และติวสอบกลางภาค / ปลายภาค
+          </p>
         </div>
-
-        <ul className="wb-card-flat divide-y divide-dashed divide-[#D5C9B4] rounded-lg">
-          {visibleTermExams.map((exam) => (
-            <li key={exam.id}>
-              <Link
-                to="/exam/$examId"
-                params={{ examId: exam.id }}
-                className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[#F7F1E2]"
-              >
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-ink-strong">
-                    <span>{exam.title}</span>
-                    <span
-                      className={cn(
-                        'rounded border px-1.5 py-0.5 text-[11px] font-semibold',
-                        exam.examKind === 'final'
-                          ? 'border-plum bg-plum-tint text-plum'
-                          : 'border-cobalt bg-cobalt-tint text-cobalt',
-                      )}
-                    >
-                      {exam.examKind === 'final' ? 'ปลายภาค' : 'กลางภาค'}
-                    </span>
-                    <span className="text-xs font-normal text-ink-muted">· เทอม {exam.term}</span>
-                  </div>
-                  <div className="text-xs text-ink-muted">
-                    {exam.subtitle} · {exam.questionCount} ข้อ
-                  </div>
-                </div>
-                <span className="shrink-0 rounded border border-marigold bg-marigold-tint px-2 py-0.5 text-xs font-semibold text-[#7A5616]">
-                  +{exam.bonusStars} ดาว
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            to="/tests"
+            search={{ tab: 'unit' }}
+            className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md border-marigold bg-marigold-tint px-3.5 py-2 text-xs font-semibold text-[#7A5616]"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            สอบท้ายบท
+          </Link>
+          <Link
+            to="/tests"
+            search={{ tab: 'term' }}
+            className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md bg-sage px-3.5 py-2 text-xs font-semibold text-paper"
+          >
+            <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+            ติวกลางภาค / ปลายภาค
+          </Link>
+        </div>
       </section>
     </div>
   );

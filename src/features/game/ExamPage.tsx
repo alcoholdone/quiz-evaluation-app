@@ -102,10 +102,11 @@ export function ExamPage({ examId }: ExamPageProps) {
       onRestart={() => setSeedTick((n) => n + 1)}
       toolbar={
         <Link
-          to="/"
-          className="wb-btn inline-flex min-h-8 items-center rounded-md bg-card px-2.5 py-1 text-xs font-semibold text-ink"
+          to="/tests"
+          search={{ tab: blueprint.scope === 'unit' ? 'unit' : 'term' }}
+          className="wb-btn inline-flex min-h-10 items-center rounded-md bg-card px-3 py-1.5 text-xs font-semibold text-ink"
         >
-          ← สารบัญ
+          ← กลับหน้าแบบทดสอบ
         </Link>
       }
     />

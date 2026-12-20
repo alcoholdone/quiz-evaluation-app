@@ -10,6 +10,7 @@ import { renderScoreTrendChart, renderSkillBarChart } from '@/services/charts';
 import { loadReviewSnapshot } from '@/services/storage';
 import { cn } from '@/shared/lib/cn';
 import { ParentalLockDialog } from '@/shared/ui/ParentalLockDialog';
+import { ParentSubNav } from '@/shared/ui/ParentSubNav';
 import { QuestionVisualView } from '@/shared/ui/QuestionVisualView';
 
 type SubTab = 'overview' | 'review' | 'dictation';
@@ -131,6 +132,7 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-5">
+      <ParentSubNav active="dashboard" />
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-dashed border-[#CBBFA9] pb-3">
         <div>
           <p className="text-xs text-ink-muted">สมุดพกคะแนน · Parent Dashboard</p>
@@ -161,10 +163,7 @@ export function DashboardPage() {
         </select>
       </div>
 
-      <fieldset
-        aria-label="หัวข้อรายงาน"
-        className="flex gap-1.5 overflow-x-auto pb-1 whitespace-nowrap"
-      >
+      <fieldset aria-label="หัวข้อรายงาน" className="flex flex-wrap gap-1.5">
         {(
           [
             ['overview', 'ภาพรวม & กราฟ'],
@@ -178,7 +177,7 @@ export function DashboardPage() {
             aria-pressed={subTab === key}
             onClick={() => setSubTab(key)}
             className={cn(
-              'min-h-9 rounded-md border px-3 py-1.5 text-xs font-semibold',
+              'min-h-10 rounded-md border px-3 py-1.5 text-xs font-semibold',
               subTab === key
                 ? 'border-ink bg-ink text-paper'
                 : 'border-[#C6B89E] bg-card text-[#5C4F45]',

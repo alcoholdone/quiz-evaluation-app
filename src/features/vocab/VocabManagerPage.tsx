@@ -5,6 +5,7 @@ import { listUnits, loadUnitWords } from '@/content/registry';
 import type { WordEntry, WordLabel } from '@/content/schemas';
 import { speakEN } from '@/services/speech';
 import { ModalDialog } from '@/shared/ui/ModalDialog';
+import { ParentSubNav } from '@/shared/ui/ParentSubNav';
 import { WordMediaView } from '@/shared/ui/WordMediaView';
 
 export function VocabManagerPage() {
@@ -92,6 +93,7 @@ export function VocabManagerPage() {
 
   return (
     <div className="space-y-5">
+      <ParentSubNav active="vocab" />
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-dashed border-[#CBBFA9] pb-3">
         <div>
           <p className="text-xs text-ink-muted">คลังคำศัพท์เพิ่มเติม · Custom Vocab</p>

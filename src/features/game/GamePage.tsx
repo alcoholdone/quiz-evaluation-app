@@ -1,8 +1,17 @@
+import { Link } from '@tanstack/react-router';
+import { ClipboardCheck, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useAppStore } from '@/app/store';
-import { listUnits, loadPrepositionScenarios, loadUnitWords } from '@/content/registry';
+import {
+  listUnits,
+  loadPrepositionScenarios,
+  loadUnitExams,
+  loadUnitWords,
+} from '@/content/registry';
+import type { ExamBlueprint } from '@/content/schemas';
 import { createDefaultRng, generateUnitQuiz, type Question, type UnitQuizMode } from '@/engine';
 import { cn } from '@/shared/lib/cn';
+import { TestsSubNav } from '@/shared/ui/TestsSubNav';
 import { QuizArena } from './QuizArena';
 
 export function GamePage() {
@@ -16,9 +25,21 @@ export function GamePage() {
   const [questionCount, setQuestionCount] = useState<number>(10);
   const [seedTick, setSeedTick] = useState(0);
   const [questions, setQuestions] = useState<Question[]>([]);
+  const [unitExams, setUnitExams] = useState<readonly ExamBlueprint[]>([]);
   const [loading, setLoading] = useState(true);
 
   const unitMeta = units.find((u) => u.id === activeUnitId) ?? units[0];
+  const activeUnitExam = unitExams.find((e) => e.unitId === unitMeta?.id);
+
+  useEffect(() => {
+    let active = true;
+    void loadUnitExams().then((exams) => {
+      if (active) setUnitExams(exams);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const loadQuiz = useCallback(async () => {
     if (!unitMeta) return;
@@ -99,23 +120,62 @@ export function GamePage() {
     </div>
   );
 
+  const contextBar =
+    unitMeta?.hasSpecial || activeUnitExam ? (
+      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-2 rounded-md border border-rule bg-desk px-3.5 py-2 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {unitMeta?.hasSpecial && (
+            <>
+              <span className="inline-flex min-h-9 items-center rounded border border-ink bg-card px-2.5 py-1 font-semibold text-ink-strong">
+                แบบฝึกหัดสุ่ม
+              </span>
+              <Link
+                to="/special"
+                className="wb-btn inline-flex min-h-9 items-center gap-1 rounded border-plum bg-plum-tint px-2.5 py-1 font-semibold text-plum"
+              >
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                แบบฝึกพิเศษ (4 กิจกรรม)
+              </Link>
+            </>
+          )}
+        </div>
+        {activeUnitExam && (
+          <Link
+            to="/exam/$examId"
+            params={{ examId: activeUnitExam.id }}
+            className="wb-btn inline-flex min-h-9 items-center gap-1 rounded border-marigold bg-marigold-tint px-2.5 py-1 font-semibold text-[#7A5616]"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            สอบท้ายบท {unitMeta?.code} ({activeUnitExam.questionCount} ข้อ) →
+          </Link>
+        )}
+      </div>
+    ) : null;
+
   if (loading && questions.length === 0) {
     return (
-      <div className="wb-card-flat rounded-md p-8 text-center text-sm text-ink-muted">
-        กำลังสร้างแบบฝึกหัด...
+      <div className="space-y-4">
+        <TestsSubNav active="practice" />
+        <div className="wb-card-flat rounded-md p-8 text-center text-sm text-ink-muted">
+          กำลังสร้างแบบฝึกหัด...
+        </div>
       </div>
     );
   }
 
   return (
-    <QuizArena
-      title={`แบบฝึกหัด ${unitMeta?.code ?? ''}: ${unitMeta?.titleEn ?? ''}`}
-      subtitle={unitMeta?.titleTh}
-      unitOrExamId={activeUnitId}
-      mode={mode}
-      questions={questions}
-      onRestart={() => setSeedTick((n) => n + 1)}
-      toolbar={toolbar}
-    />
+    <div className="space-y-4">
+      <TestsSubNav active="practice" />
+      {contextBar}
+      <QuizArena
+        title={`แบบฝึกหัด ${unitMeta?.code ?? ''}: ${unitMeta?.titleEn ?? ''}`}
+        subtitle={unitMeta?.titleTh}
+        unitOrExamId={activeUnitId}
+        mode={mode}
+        questions={questions}
+        onRestart={() => setSeedTick((n) => n + 1)}
+        toolbar={toolbar}
+      />
+    </div>
   );
 }
