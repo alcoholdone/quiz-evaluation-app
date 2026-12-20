@@ -1,6 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { useAppStore } from '@/app/store';
-import { DEFAULT_PERSISTED_STATE, loadPersistedState, STORAGE_KEYS } from '@/services/storage';
+import {
+  createDefaultMultiProfileState,
+  DEFAULT_PERSISTED_STATE,
+  loadPersistedState,
+  STORAGE_KEYS,
+} from '@/services/storage';
 
 class MemoryStorage implements Storage {
   private map = new Map<string, string>();
@@ -31,7 +36,15 @@ describe('storage sanitizer & app store', () => {
       value: { localStorage: storage },
       configurable: true,
     });
-    useAppStore.setState({ ...DEFAULT_PERSISTED_STATE, toasts: [] });
+    const fresh = createDefaultMultiProfileState();
+    useAppStore.setState({
+      ...DEFAULT_PERSISTED_STATE,
+      activeProfileId: fresh.activeProfileId,
+      profiles: fresh.profiles,
+      authUser: null,
+      syncStatus: 'offline',
+      toasts: [],
+    });
   });
 
   afterEach(() => {

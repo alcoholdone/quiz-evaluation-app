@@ -48,6 +48,7 @@ function buildRecommendations(skills: Readonly<Record<string, SkillScore>>): str
 export function DashboardPage() {
   const units = listUnits();
   const activeUnitId = useAppStore((s) => s.activeUnitId);
+  const activeProfileId = useAppStore((s) => s.activeProfileId);
   const historyByTarget = useAppStore((s) => s.historyByTarget);
   const weakWords = useAppStore((s) => s.weakWords);
   const dictationHistory = useAppStore((s) => s.dictationHistory);
@@ -73,7 +74,10 @@ export function DashboardPage() {
   }, []);
 
   const entries = useMemo(() => historyByTarget[targetId] ?? [], [historyByTarget, targetId]);
-  const snapshot = useMemo(() => loadReviewSnapshot(targetId), [targetId]);
+  const snapshot = useMemo(
+    () => loadReviewSnapshot(targetId, activeProfileId),
+    [targetId, activeProfileId],
+  );
   const latestScore = useMemo(() => {
     if (!snapshot) return null;
     return scoreQuizAttempt({

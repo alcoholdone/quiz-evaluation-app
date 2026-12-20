@@ -5,6 +5,7 @@ export const STORAGE_PREFIX = 'quiz_v2_';
 
 export const STORAGE_KEYS = {
   STATE: `${STORAGE_PREFIX}state`,
+  AUTH_HINT: `${STORAGE_PREFIX}auth_hint`,
 } as const;
 
 export interface QuizHistoryEntry {
@@ -56,7 +57,7 @@ export interface ReviewSnapshot {
   timestamp: number;
 }
 
-export interface PersistedAppState {
+export interface ProfileProgressData {
   activeUnitId: string;
   totalStars: number;
   exchangeRate: number;
@@ -68,7 +69,26 @@ export interface PersistedAppState {
   specialScores: Record<string, SpecialScoreEntry>;
 }
 
-export const DEFAULT_PERSISTED_STATE: PersistedAppState = {
+export interface ChildProfile {
+  id: string;
+  name: string;
+  avatar: string;
+  grade: string;
+  createdAt: number;
+  data: ProfileProgressData;
+}
+
+export interface MultiProfilePersistedState {
+  schemaVersion: 2;
+  activeProfileId: string;
+  profiles: Record<string, ChildProfile>;
+  legacyMigratedAt?: number;
+}
+
+/** @deprecated Kept for Phase 3 test compatibility */
+export type PersistedAppState = ProfileProgressData;
+
+export const DEFAULT_PERSISTED_STATE: ProfileProgressData = {
   activeUnitId: 'unit_6',
   totalStars: 0,
   exchangeRate: 1,
@@ -80,12 +100,34 @@ export const DEFAULT_PERSISTED_STATE: PersistedAppState = {
   specialScores: {},
 };
 
+export function createDefaultProfile(overrides?: Partial<ChildProfile>): ChildProfile {
+  return {
+    id: 'default',
+    name: 'น้องนักเรียน',
+    avatar: '🎒',
+    grade: 'ป.1',
+    createdAt: Date.now(),
+    data: { ...DEFAULT_PERSISTED_STATE },
+    ...overrides,
+  };
+}
+
+export function createDefaultMultiProfileState(): MultiProfilePersistedState {
+  return {
+    schemaVersion: 2,
+    activeProfileId: 'default',
+    profiles: {
+      default: createDefaultProfile({ createdAt: 0 }),
+    },
+  };
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function sanitizePersistedState(raw: unknown): PersistedAppState {
-  if (!isRecord(raw)) return DEFAULT_PERSISTED_STATE;
+export function sanitizeProfileData(raw: unknown): ProfileProgressData {
+  if (!isRecord(raw)) return { ...DEFAULT_PERSISTED_STATE };
   return {
     activeUnitId:
       typeof raw.activeUnitId === 'string' && raw.activeUnitId.length > 0
@@ -120,18 +162,82 @@ function sanitizePersistedState(raw: unknown): PersistedAppState {
   };
 }
 
-export function loadPersistedState(): PersistedAppState {
-  if (typeof window === 'undefined') return DEFAULT_PERSISTED_STATE;
+export function loadPersistedState(): ProfileProgressData {
+  if (typeof window === 'undefined') return { ...DEFAULT_PERSISTED_STATE };
   try {
     const raw = window.localStorage.getItem(STORAGE_KEYS.STATE);
-    if (!raw) return DEFAULT_PERSISTED_STATE;
-    return sanitizePersistedState(JSON.parse(raw) as unknown);
+    if (!raw) return { ...DEFAULT_PERSISTED_STATE };
+    const parsed = JSON.parse(raw) as unknown;
+    if (isRecord(parsed) && parsed.schemaVersion === 2 && isRecord(parsed.profiles)) {
+      const activeId =
+        typeof parsed.activeProfileId === 'string' ? parsed.activeProfileId : 'default';
+      const active = parsed.profiles[activeId];
+      if (isRecord(active) && active.data) {
+        return sanitizeProfileData(active.data);
+      }
+    }
+    return sanitizeProfileData(parsed);
   } catch {
-    return DEFAULT_PERSISTED_STATE;
+    return { ...DEFAULT_PERSISTED_STATE };
   }
 }
 
-export function savePersistedState(data: PersistedAppState): void {
+export function loadMultiProfileState(): MultiProfilePersistedState {
+  if (typeof window === 'undefined') return createDefaultMultiProfileState();
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.STATE);
+    if (!raw) return createDefaultMultiProfileState();
+    const parsed = JSON.parse(raw) as unknown;
+    if (!isRecord(parsed)) return createDefaultMultiProfileState();
+
+    // Schema v2 multi-profile payload
+    if (parsed.schemaVersion === 2 && isRecord(parsed.profiles)) {
+      const profiles: Record<string, ChildProfile> = {};
+      for (const [id, value] of Object.entries(parsed.profiles)) {
+        if (!isRecord(value)) continue;
+        profiles[id] = {
+          id,
+          name: typeof value.name === 'string' && value.name.trim() ? value.name.trim() : 'นักเรียน',
+          avatar:
+            typeof value.avatar === 'string' && value.avatar.trim() ? value.avatar.trim() : '🎒',
+          grade: typeof value.grade === 'string' ? value.grade.trim() : 'ป.1',
+          createdAt: typeof value.createdAt === 'number' ? value.createdAt : 0,
+          data: sanitizeProfileData(value.data),
+        };
+      }
+      if (!profiles.default) {
+        profiles.default = createDefaultProfile({ createdAt: 0 });
+      }
+      const requestedActive =
+        typeof parsed.activeProfileId === 'string' ? parsed.activeProfileId : 'default';
+      const activeProfileId = profiles[requestedActive] ? requestedActive : 'default';
+      return {
+        schemaVersion: 2,
+        activeProfileId,
+        profiles,
+        ...(typeof parsed.legacyMigratedAt === 'number'
+          ? { legacyMigratedAt: parsed.legacyMigratedAt }
+          : {}),
+      };
+    }
+
+    // Upgrade Phase 3 single-profile state transparently into profiles.default
+    return {
+      schemaVersion: 2,
+      activeProfileId: 'default',
+      profiles: {
+        default: createDefaultProfile({
+          createdAt: 0,
+          data: sanitizeProfileData(parsed),
+        }),
+      },
+    };
+  } catch {
+    return createDefaultMultiProfileState();
+  }
+}
+
+export function saveMultiProfileState(data: MultiProfilePersistedState): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(data));
@@ -140,23 +246,29 @@ export function savePersistedState(data: PersistedAppState): void {
   }
 }
 
-function reviewKey(targetId: string): string {
-  return `${STORAGE_PREFIX}review_${targetId}`;
+function reviewKey(targetId: string, profileId?: string): string {
+  if (!profileId || profileId === 'default') {
+    return `${STORAGE_PREFIX}review_${targetId}`;
+  }
+  return `${STORAGE_PREFIX}review_${profileId}_${targetId}`;
 }
 
-export function saveReviewSnapshot(snapshot: ReviewSnapshot): void {
+export function saveReviewSnapshot(snapshot: ReviewSnapshot, profileId?: string): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(reviewKey(snapshot.unitOrExamId), JSON.stringify(snapshot));
+    window.localStorage.setItem(
+      reviewKey(snapshot.unitOrExamId, profileId),
+      JSON.stringify(snapshot),
+    );
   } catch {
     // Ignore storage quota failures.
   }
 }
 
-export function loadReviewSnapshot(targetId: string): ReviewSnapshot | null {
+export function loadReviewSnapshot(targetId: string, profileId?: string): ReviewSnapshot | null {
   if (typeof window === 'undefined') return null;
   try {
-    const raw = window.localStorage.getItem(reviewKey(targetId));
+    const raw = window.localStorage.getItem(reviewKey(targetId, profileId));
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<ReviewSnapshot>;
     if (
@@ -173,13 +285,25 @@ export function loadReviewSnapshot(targetId: string): ReviewSnapshot | null {
   }
 }
 
-export function removeReviewSnapshot(targetId: string): void {
+export function removeReviewSnapshot(targetId: string, profileId?: string): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.removeItem(reviewKey(targetId));
+    window.localStorage.removeItem(reviewKey(targetId, profileId));
   } catch {
     // Ignore storage errors.
   }
+}
+
+export function exportBackupJson(state: MultiProfilePersistedState): string {
+  return JSON.stringify(
+    {
+      exportedAt: new Date().toISOString(),
+      app: 'quiz-evaluation-app-v2',
+      state,
+    },
+    null,
+    2,
+  );
 }
 
 export function formatThaiShortDate(timestamp = Date.now()): string {

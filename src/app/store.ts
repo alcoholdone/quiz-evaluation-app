@@ -1,12 +1,19 @@
 import { create } from 'zustand';
 import type { WordEntry } from '@/content/schemas';
 import type { Question, QuizAttemptScore, UserAnswer } from '@/engine';
+import { migrateLegacyLocalStorageIfNeeded } from '@/services/migrator';
 import {
+  type ChildProfile,
+  createDefaultProfile,
+  DEFAULT_PERSISTED_STATE,
   formatThaiShortDate,
-  loadPersistedState,
-  type PersistedAppState,
+  loadMultiProfileState,
+  type MultiProfilePersistedState,
+  type ProfileProgressData,
+  type QuizHistoryEntry,
+  type RedeemLogEntry,
   removeReviewSnapshot,
-  savePersistedState,
+  saveMultiProfileState,
   saveReviewSnapshot,
 } from '@/services/storage';
 
@@ -15,6 +22,14 @@ export interface ToastMessage {
   message: string;
   tone: 'info' | 'ok' | 'warn';
 }
+
+export interface AuthUserInfo {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+}
+
+export type SyncStatus = 'offline' | 'connecting' | 'syncing' | 'synced' | 'error';
 
 export interface RecordQuizAttemptInput {
   unitOrExamId: string;
@@ -25,8 +40,15 @@ export interface RecordQuizAttemptInput {
   answers: UserAnswer[];
 }
 
-export interface AppStore extends PersistedAppState {
+export interface AppStore extends ProfileProgressData {
+  activeProfileId: string;
+  profiles: Record<string, ChildProfile>;
+  legacyMigratedAt?: number;
+  authUser: AuthUserInfo | null;
+  syncStatus: SyncStatus;
   toasts: ToastMessage[];
+
+  // Progress actions (operating on active profile)
   setActiveUnit: (unitId: string) => void;
   recordQuizAttempt: (input: RecordQuizAttemptInput) => void;
   addCustomWord: (unitId: string, entry: WordEntry) => void;
@@ -37,6 +59,23 @@ export interface AppStore extends PersistedAppState {
   redeemStars: (stars: number, item: string) => boolean;
   toggleRedeemPaid: (id: string) => void;
   clearTargetHistory: (targetId: string) => void;
+
+  // Multi-profile actions
+  switchProfile: (profileId: string) => void;
+  createProfile: (input: { name: string; avatar: string; grade: string }) => string;
+  renameProfile: (
+    profileId: string,
+    input: { name: string; avatar: string; grade: string },
+  ) => void;
+  deleteProfile: (profileId: string) => boolean;
+
+  // Auth & cloud sync actions
+  setAuthUser: (user: AuthUserInfo | null) => void;
+  setSyncStatus: (status: SyncStatus) => void;
+  applyRemoteFamilySnapshot: (snapshot: MultiProfilePersistedState) => void;
+  getPersistedSnapshot: () => MultiProfilePersistedState;
+
+  // UI toast actions
   pushToast: (message: string, tone?: ToastMessage['tone']) => void;
   dismissToast: (id: string) => void;
 }
@@ -45,42 +84,99 @@ function makeId(prefix: string): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
-function extractPersisted(state: AppStore): PersistedAppState {
+function toPersisted(state: AppStore): MultiProfilePersistedState {
   return {
-    activeUnitId: state.activeUnitId,
-    totalStars: state.totalStars,
-    exchangeRate: state.exchangeRate,
-    weakWords: state.weakWords,
-    historyByTarget: state.historyByTarget,
-    customVocabByUnit: state.customVocabByUnit,
-    dictationHistory: state.dictationHistory,
-    redeemLog: state.redeemLog,
-    specialScores: state.specialScores,
+    schemaVersion: 2,
+    activeProfileId: state.activeProfileId,
+    profiles: state.profiles,
+    ...(state.legacyMigratedAt !== undefined ? { legacyMigratedAt: state.legacyMigratedAt } : {}),
   };
 }
 
-const initial = loadPersistedState();
+function mirrorActiveData(data: ProfileProgressData): ProfileProgressData {
+  return {
+    activeUnitId: data.activeUnitId,
+    totalStars: data.totalStars,
+    exchangeRate: data.exchangeRate,
+    weakWords: data.weakWords,
+    historyByTarget: data.historyByTarget,
+    customVocabByUnit: data.customVocabByUnit,
+    dictationHistory: data.dictationHistory,
+    redeemLog: data.redeemLog,
+    specialScores: data.specialScores,
+  };
+}
+
+function bootInitialState(): MultiProfilePersistedState {
+  const loaded = loadMultiProfileState();
+  const migration = migrateLegacyLocalStorageIfNeeded(loaded);
+  if (migration.migrated) {
+    saveMultiProfileState(migration.state);
+  }
+  return migration.state;
+}
+
+function scheduleCloudWrite(
+  fn: (syncMod: typeof import('@/services/firebase/sync'), uid: string) => Promise<void>,
+  uid: string | undefined,
+): void {
+  if (!uid) return;
+  void import('@/services/firebase/sync')
+    .then((mod) => fn(mod, uid))
+    .catch(() => {
+      // Offline writes are handled inside Firestore persistentLocalCache when initialized.
+    });
+}
+
+const initialMulti = bootInitialState();
+const initialProfileData =
+  initialMulti.profiles[initialMulti.activeProfileId]?.data ?? DEFAULT_PERSISTED_STATE;
 
 export const useAppStore = create<AppStore>((set, get) => {
-  const persistAfter = (updater: (s: AppStore) => Partial<AppStore>) => {
+  const updateActiveProfile = (
+    updater: (data: ProfileProgressData) => ProfileProgressData,
+  ): ChildProfile | null => {
+    let updatedProfile: ChildProfile | null = null;
     set((prev) => {
-      const next = { ...prev, ...updater(prev) };
-      savePersistedState(extractPersisted(next));
-      return next;
+      const currentProfile = prev.profiles[prev.activeProfileId] ?? createDefaultProfile();
+      const nextData = updater(currentProfile.data);
+      const nextProfile: ChildProfile = { ...currentProfile, data: nextData };
+      updatedProfile = nextProfile;
+      const nextProfiles = { ...prev.profiles, [nextProfile.id]: nextProfile };
+      const nextState: AppStore = {
+        ...prev,
+        ...mirrorActiveData(nextData),
+        profiles: nextProfiles,
+      };
+      saveMultiProfileState(toPersisted(nextState));
+      return nextState;
     });
+    return updatedProfile;
   };
 
   return {
-    ...initial,
+    ...mirrorActiveData(initialProfileData),
+    activeProfileId: initialMulti.activeProfileId,
+    profiles: initialMulti.profiles,
+    ...(initialMulti.legacyMigratedAt !== undefined
+      ? { legacyMigratedAt: initialMulti.legacyMigratedAt }
+      : {}),
+    authUser: null,
+    syncStatus: 'offline',
     toasts: [],
 
     setActiveUnit: (unitId) => {
-      persistAfter(() => ({ activeUnitId: unitId }));
+      const updated = updateActiveProfile((d) => ({ ...d, activeUnitId: unitId }));
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite((m, u) => m.pushProfileDoc(u, updated), uid);
+      }
     },
 
     recordQuizAttempt: ({ unitOrExamId, mode, durationSec, score, questions, answers }) => {
       const timestamp = Date.now();
-      const entry = {
+      const profileId = get().activeProfileId;
+      const entry: QuizHistoryEntry = {
         id: makeId('quiz'),
         unitOrExamId,
         mode,
@@ -94,74 +190,118 @@ export const useAppStore = create<AppStore>((set, get) => {
         timestamp,
       };
 
-      saveReviewSnapshot({ unitOrExamId, questions, answers, timestamp });
+      saveReviewSnapshot({ unitOrExamId, questions, answers, timestamp }, profileId);
 
-      persistAfter((prev) => {
-        const list = prev.historyByTarget[unitOrExamId] ?? [];
+      const updated = updateActiveProfile((d) => {
+        const list = d.historyByTarget[unitOrExamId] ?? [];
         return {
-          totalStars: prev.totalStars + score.totalStars,
+          ...d,
+          totalStars: d.totalStars + score.totalStars,
           weakWords: score.updatedWeakWords,
           historyByTarget: {
-            ...prev.historyByTarget,
+            ...d.historyByTarget,
             [unitOrExamId]: [...list, entry],
           },
         };
       });
+
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite(async (m, u) => {
+          await m.pushProfileDoc(u, updated);
+          await m.pushAttemptDoc(u, updated.id, { kind: 'quiz', ...entry });
+        }, uid);
+      }
     },
 
     addCustomWord: (unitId, word) => {
-      persistAfter((prev) => {
-        const existing = prev.customVocabByUnit[unitId] ?? [];
+      const updated = updateActiveProfile((d) => {
+        const existing = d.customVocabByUnit[unitId] ?? [];
         return {
+          ...d,
           customVocabByUnit: {
-            ...prev.customVocabByUnit,
+            ...d.customVocabByUnit,
             [unitId]: [...existing, word],
           },
         };
       });
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite((m, u) => m.pushProfileDoc(u, updated), uid);
+      }
     },
 
     deleteCustomWord: (unitId, wordId) => {
-      persistAfter((prev) => {
-        const existing = prev.customVocabByUnit[unitId] ?? [];
+      const updated = updateActiveProfile((d) => {
+        const existing = d.customVocabByUnit[unitId] ?? [];
         return {
+          ...d,
           customVocabByUnit: {
-            ...prev.customVocabByUnit,
+            ...d.customVocabByUnit,
             [unitId]: existing.filter((w) => w.id !== wordId),
           },
         };
       });
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite((m, u) => m.pushProfileDoc(u, updated), uid);
+      }
     },
 
     recordDictation: (roundId, unitId, score, total) => {
       const timestamp = Date.now();
-      persistAfter((prev) => ({
-        dictationHistory: [
-          {
-            id: makeId('dict'),
-            roundId,
-            unitId,
-            score,
-            total,
-            dateLabel: formatThaiShortDate(timestamp),
-            timestamp,
-          },
-          ...prev.dictationHistory,
-        ].slice(0, 50),
+      const entry = {
+        id: makeId('dict'),
+        roundId,
+        unitId,
+        score,
+        total,
+        dateLabel: formatThaiShortDate(timestamp),
+        timestamp,
+      };
+      const updated = updateActiveProfile((d) => ({
+        ...d,
+        dictationHistory: [entry, ...d.dictationHistory].slice(0, 50),
       }));
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite(
+          (m, u) =>
+            m.pushAttemptDoc(u, updated.id, {
+              kind: 'dictation',
+              id: entry.id,
+              unitOrExamId: unitId,
+              roundId,
+              score,
+              total,
+              dateLabel: entry.dateLabel,
+              timestamp,
+            }),
+          uid,
+        );
+      }
     },
 
     recordSpecialScore: (activity, score, total) => {
-      persistAfter((prev) => ({
+      const updated = updateActiveProfile((d) => ({
+        ...d,
         specialScores: {
-          ...prev.specialScores,
+          ...d.specialScores,
           [String(activity)]: { activity, score, total, timestamp: Date.now() },
         },
       }));
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite((m, u) => m.pushProfileDoc(u, updated), uid);
+      }
     },
 
     setExchangeRate: (rate) => {
-      persistAfter(() => ({ exchangeRate: rate }));
+      const updated = updateActiveProfile((d) => ({ ...d, exchangeRate: rate }));
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite((m, u) => m.pushProfileDoc(u, updated), uid);
+      }
     },
 
     redeemStars: (stars, item) => {
@@ -170,41 +310,177 @@ export const useAppStore = create<AppStore>((set, get) => {
         return false;
       }
       const timestamp = Date.now();
-      persistAfter((prev) => ({
-        totalStars: prev.totalStars - stars,
-        redeemLog: [
-          {
-            id: makeId('redeem'),
-            stars,
-            baht: stars * prev.exchangeRate,
-            rate: prev.exchangeRate,
-            item,
-            paid: false,
-            dateLabel: formatThaiShortDate(timestamp),
-            timestamp,
-          },
-          ...prev.redeemLog,
-        ],
+      const logEntry: RedeemLogEntry = {
+        id: makeId('redeem'),
+        stars,
+        baht: stars * current.exchangeRate,
+        rate: current.exchangeRate,
+        item,
+        paid: false,
+        dateLabel: formatThaiShortDate(timestamp),
+        timestamp,
+      };
+      const updated = updateActiveProfile((d) => ({
+        ...d,
+        totalStars: d.totalStars - stars,
+        redeemLog: [logEntry, ...d.redeemLog],
       }));
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite(async (m, u) => {
+          await m.pushProfileDoc(u, updated);
+          await m.pushRedeemDoc(u, updated.id, logEntry);
+        }, uid);
+      }
       return true;
     },
 
     toggleRedeemPaid: (id) => {
-      persistAfter((prev) => ({
-        redeemLog: prev.redeemLog.map((entry) =>
-          entry.id === id ? { ...entry, paid: !entry.paid } : entry,
-        ),
+      let nextPaid = false;
+      const updated = updateActiveProfile((d) => ({
+        ...d,
+        redeemLog: d.redeemLog.map((entry) => {
+          if (entry.id !== id) return entry;
+          nextPaid = !entry.paid;
+          return { ...entry, paid: nextPaid };
+        }),
       }));
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite((m, u) => m.updateRedeemPaidDoc(u, updated.id, id, nextPaid), uid);
+      }
     },
 
     clearTargetHistory: (targetId) => {
-      removeReviewSnapshot(targetId);
-      persistAfter((prev) => {
-        const nextHistory = { ...prev.historyByTarget };
+      removeReviewSnapshot(targetId, get().activeProfileId);
+      updateActiveProfile((d) => {
+        const nextHistory = { ...d.historyByTarget };
         delete nextHistory[targetId];
-        return { historyByTarget: nextHistory };
+        return { ...d, historyByTarget: nextHistory };
       });
     },
+
+    switchProfile: (profileId) => {
+      set((prev) => {
+        const target = prev.profiles[profileId];
+        if (!target) return prev;
+        const nextState: AppStore = {
+          ...prev,
+          activeProfileId: profileId,
+          ...mirrorActiveData(target.data),
+        };
+        saveMultiProfileState(toPersisted(nextState));
+        return nextState;
+      });
+    },
+
+    createProfile: ({ name, avatar, grade }) => {
+      const id = makeId('child');
+      const profile: ChildProfile = {
+        id,
+        name: name.trim() || 'น้องนักเรียน',
+        avatar: avatar.trim() || '🎒',
+        grade: grade.trim() || 'ป.1',
+        createdAt: Date.now(),
+        data: { ...DEFAULT_PERSISTED_STATE },
+      };
+      set((prev) => {
+        const nextProfiles = { ...prev.profiles, [id]: profile };
+        const nextState: AppStore = {
+          ...prev,
+          activeProfileId: id,
+          profiles: nextProfiles,
+          ...mirrorActiveData(profile.data),
+        };
+        saveMultiProfileState(toPersisted(nextState));
+        return nextState;
+      });
+      const uid = get().authUser?.uid;
+      if (uid) {
+        scheduleCloudWrite((m, u) => m.pushProfileDoc(u, profile), uid);
+      }
+      return id;
+    },
+
+    renameProfile: (profileId, { name, avatar, grade }) => {
+      let updated: ChildProfile | null = null;
+      set((prev) => {
+        const existing = prev.profiles[profileId];
+        if (!existing) return prev;
+        const next: ChildProfile = {
+          ...existing,
+          name: name.trim() || existing.name,
+          avatar: avatar.trim() || existing.avatar,
+          grade: grade.trim() || existing.grade,
+        };
+        updated = next;
+        const nextState: AppStore = {
+          ...prev,
+          profiles: { ...prev.profiles, [profileId]: next },
+        };
+        saveMultiProfileState(toPersisted(nextState));
+        return nextState;
+      });
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        const p = updated;
+        scheduleCloudWrite((m, u) => m.pushProfileDoc(u, p), uid);
+      }
+    },
+
+    deleteProfile: (profileId) => {
+      const prev = get();
+      if (
+        profileId === 'default' ||
+        Object.keys(prev.profiles).length <= 1 ||
+        !prev.profiles[profileId]
+      ) {
+        return false;
+      }
+      set((state) => {
+        const nextProfiles = { ...state.profiles };
+        delete nextProfiles[profileId];
+        const nextActiveId =
+          state.activeProfileId === profileId ? 'default' : state.activeProfileId;
+        const activeData = nextProfiles[nextActiveId]?.data ?? DEFAULT_PERSISTED_STATE;
+        const nextState: AppStore = {
+          ...state,
+          activeProfileId: nextActiveId,
+          profiles: nextProfiles,
+          ...mirrorActiveData(activeData),
+        };
+        saveMultiProfileState(toPersisted(nextState));
+        return nextState;
+      });
+      const uid = get().authUser?.uid;
+      if (uid) {
+        scheduleCloudWrite((m, u) => m.deleteProfileDoc(u, profileId), uid);
+      }
+      return true;
+    },
+
+    setAuthUser: (user) => set({ authUser: user }),
+    setSyncStatus: (status) => set({ syncStatus: status }),
+
+    applyRemoteFamilySnapshot: (snapshot) => {
+      const activeData =
+        snapshot.profiles[snapshot.activeProfileId]?.data ?? DEFAULT_PERSISTED_STATE;
+      set((prev) => {
+        const nextState: AppStore = {
+          ...prev,
+          ...mirrorActiveData(activeData),
+          activeProfileId: snapshot.activeProfileId,
+          profiles: snapshot.profiles,
+          ...(snapshot.legacyMigratedAt !== undefined
+            ? { legacyMigratedAt: snapshot.legacyMigratedAt }
+            : {}),
+        };
+        saveMultiProfileState(toPersisted(nextState));
+        return nextState;
+      });
+    },
+
+    getPersistedSnapshot: () => toPersisted(get()),
 
     pushToast: (message, tone = 'info') => {
       const id = makeId('toast');

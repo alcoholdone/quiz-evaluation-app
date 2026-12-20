@@ -1,30 +1,319 @@
-// Firestore Security Rules — วางใน Firebase Console → Firestore Database → Rules → Publish
-//
-// แบบ Allowlist: อนุญาตเฉพาะอีเมลในรายชื่อด้านล่างเท่านั้น และแต่ละคนเข้าได้แค่
-// เอกสารของตัวเอง  คนนอกลิสต์ (แม้ล็อกอิน Google สำเร็จ) จะอ่าน/เขียนไม่ได้เลย
-
 rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — Quiz Evaluation App (v2 Multi-Profile Family Schema)
+// ===============================================================
+//
+// Collection: allowlist/{email}
+//   Document ID: verified email address matching request.auth.token.email
+//   Access: self-read only (verified email); write denied (Firebase Console only)
+//
+// Collection: users/{userId}  [LEGACY — strangler migration until Phase 6 cutover]
+//   Access: allowlisted owner only (request.auth.uid == userId)
+//
+// Collection: families/{familyId}
+//   Document ID: owner Firebase Auth UID (familyId == request.auth.uid on create)
+//   Fields:
+//     - ownerUid: string (required, immutable, == familyId / creator uid, 1..128 chars)
+//     - memberUids: list<string> (required, size 1..10, must include ownerUid; only owner may modify)
+//     - activeProfileId: string (optional on create, required on update, <= 40 chars)
+//     - createdAt: int (optional, >= 0, immutable on update if previously set; Unix ms)
+//     - updatedAt: int (optional, >= 0; Unix ms)
+//
+// Subcollection: families/{familyId}/profiles/{profileId}
+//   Document ID: profile identifier ('default' cannot be deleted)
+//   Fields (all required on create and update):
+//     - name: string (1..40 chars)
+//     - avatar: string (1..16 chars)
+//     - grade: string (<= 20 chars)
+//     - stars: int (0..1000000)
+//     - exchangeRate: number (> 0 && <= 100)
+//     - weakWords: list (size <= 500)
+//     - customVocabByUnit: map (size <= 200)
+//     - specialScores: map (size <= 500)
+//     - activeUnitId: string (<= 40 chars)
+//     - createdAt: int (>= 0, immutable on update; Unix ms)
+//     - updatedAt: int (>= 0; Unix ms)
+//
+// Subcollection: families/{familyId}/profiles/{profileId}/attempts/{attemptId}  [append-only]
+//   Fields:
+//     - kind: string (required, enum: 'quiz' | 'dictation')
+//     - score: int (required, 0..100000)
+//     - total: int (required, 1..100000)
+//     - timestamp: int (required, >= 0; Unix ms)
+//     - unitOrExamId: string (optional, <= 64 chars)
+//     - roundId: string (optional, <= 64 chars)
+//     - mode: string (optional, <= 40 chars)
+//     - correctCount: int (optional, 0..100000)
+//     - durationSec: number (optional, 0..86400)
+//     - starsEarned: int (optional, 0..100000)
+//     - isFinalTest: bool (optional)
+//     - dateLabel: string (optional, <= 64 chars)
+//
+// Subcollection: families/{familyId}/profiles/{profileId}/redeemLog/{redeemId}
+//   Fields:
+//     - stars: int (required, 1..1000000)
+//     - baht: number (required, 0..10000000)
+//     - rate: number (required, > 0 && <= 100)
+//     - item: string (required, 1..100 chars)
+//     - paid: bool (required; ONLY field mutable on update)
+//     - dateLabel: string (optional, <= 64 chars)
+//     - timestamp: int (required, >= 0; Unix ms)
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // 👉 แก้รายชื่ออีเมลที่อนุญาตตรงนี้ (เพิ่ม/ลบได้ คั่นด้วยจุลภาค)
-    //    แล้วกด Publish ใหม่ทุกครั้งที่แก้
-    function allowedEmails() {
-      return [
-        'amata.utama1@lotuss.com'
-        // , 'someone-else@gmail.com'   // ← เพิ่มอีเมลคนอื่นแบบนี้
-      ];
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isVerifiedAuth() {
+      return isAuthenticated() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
     }
 
     function isAllowedUser() {
-      return request.auth != null
-        && request.auth.token.email_verified == true        // Google sign-in = verified อยู่แล้ว
-        && request.auth.token.email in allowedEmails();
+      return isVerifiedAuth()
+        && (
+          request.auth.token.email == 'amata.utama1@lotuss.com'
+          || exists(/databases/$(database)/documents/allowlist/$(request.auth.token.email))
+        );
     }
 
+    function isFamilyMember(familyId) {
+      return isAllowedUser()
+        && (
+          familyId == request.auth.uid
+          || (
+            exists(/databases/$(database)/documents/families/$(familyId))
+            && request.auth.uid in get(/databases/$(database)/documents/families/$(familyId)).data.memberUids
+          )
+        );
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data)
+        || (
+          data[field] is string
+          && data[field].size() >= minLen
+          && data[field].size() <= maxLen
+        );
+    }
+
+    function isValidOptionalInt(data, field, minVal, maxVal) {
+      return !(field in data)
+        || (data[field] is int && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isValidOptionalNumber(data, field, minVal, maxVal) {
+      return !(field in data)
+        || (data[field] is number && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidEpochMs(val) {
+      return val is int && val >= 0;
+    }
+
+    // ===============================================================
+    // Domain Validators (called on both create and update)
+    // ===============================================================
+
+    function isValidFamily(data) {
+      return hasOnlyAllowedFields(data, [
+          'ownerUid',
+          'memberUids',
+          'activeProfileId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerUid is string
+        && data.ownerUid.size() >= 1
+        && data.ownerUid.size() <= 128
+        && data.memberUids is list
+        && data.memberUids.size() >= 1
+        && data.memberUids.size() <= 10
+        && isValidOptionalString(data, 'activeProfileId', 0, 40)
+        && (!('createdAt' in data) || isValidEpochMs(data.createdAt))
+        && (!('updatedAt' in data) || isValidEpochMs(data.updatedAt));
+    }
+
+    function isValidProfile(data) {
+      return hasOnlyAllowedFields(data, [
+          'name',
+          'avatar',
+          'grade',
+          'stars',
+          'exchangeRate',
+          'weakWords',
+          'customVocabByUnit',
+          'specialScores',
+          'activeUnitId',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 40
+        && data.avatar is string && data.avatar.size() >= 1 && data.avatar.size() <= 16
+        && data.grade is string && data.grade.size() <= 20
+        && data.stars is int && data.stars >= 0 && data.stars <= 1000000
+        && data.exchangeRate is number && data.exchangeRate > 0 && data.exchangeRate <= 100
+        && data.weakWords is list && data.weakWords.size() <= 500
+        && data.customVocabByUnit is map && data.customVocabByUnit.size() <= 200
+        && data.specialScores is map && data.specialScores.size() <= 500
+        && data.activeUnitId is string && data.activeUnitId.size() <= 40
+        && isValidEpochMs(data.createdAt)
+        && isValidEpochMs(data.updatedAt);
+    }
+
+    function isValidAttempt(data) {
+      return hasOnlyAllowedFields(data, [
+          'kind',
+          'unitOrExamId',
+          'roundId',
+          'mode',
+          'score',
+          'correctCount',
+          'total',
+          'durationSec',
+          'starsEarned',
+          'isFinalTest',
+          'dateLabel',
+          'timestamp'
+        ])
+        && data.kind in ['quiz', 'dictation']
+        && data.score is int && data.score >= 0 && data.score <= 100000
+        && data.total is int && data.total > 0 && data.total <= 100000
+        && isValidEpochMs(data.timestamp)
+        && isValidOptionalString(data, 'unitOrExamId', 0, 64)
+        && isValidOptionalString(data, 'roundId', 0, 64)
+        && isValidOptionalString(data, 'mode', 0, 40)
+        && isValidOptionalInt(data, 'correctCount', 0, 100000)
+        && isValidOptionalNumber(data, 'durationSec', 0, 86400)
+        && isValidOptionalInt(data, 'starsEarned', 0, 100000)
+        && isValidOptionalBool(data, 'isFinalTest')
+        && isValidOptionalString(data, 'dateLabel', 0, 64);
+    }
+
+    function isValidRedeem(data) {
+      return hasOnlyAllowedFields(data, [
+          'stars',
+          'baht',
+          'rate',
+          'item',
+          'paid',
+          'dateLabel',
+          'timestamp'
+        ])
+        && data.stars is int && data.stars > 0 && data.stars <= 1000000
+        && data.baht is number && data.baht >= 0 && data.baht <= 10000000
+        && data.rate is number && data.rate > 0 && data.rate <= 100
+        && data.item is string && data.item.size() >= 1 && data.item.size() <= 100
+        && data.paid is bool
+        && isValidOptionalString(data, 'dateLabel', 0, 64)
+        && isValidEpochMs(data.timestamp);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Email allowlist — managed strictly via Firebase Console
+    match /allowlist/{email} {
+      allow read: if isVerifiedAuth() && request.auth.token.email == email;
+      allow write: if false;
+    }
+
+    // Legacy compatibility path (remove/lock down at Phase 6 cutover)
     match /users/{userId} {
-      // ต้องอยู่ใน allowlist และเป็นเจ้าของเอกสารของตัวเอง
-      allow read, write: if isAllowedUser() && request.auth.uid == userId;
+      allow read, write: if isAllowedUser() && isOwner(userId);
+    }
+
+    // v2 Multi-Profile Family Schema
+    match /families/{familyId} {
+      allow create: if isAllowedUser()
+        && familyId == request.auth.uid
+        && isValidFamily(request.resource.data)
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.auth.uid in request.resource.data.memberUids;
+
+      allow read: if isAllowedUser()
+        && (
+          familyId == request.auth.uid
+          || (resource != null && request.auth.uid in resource.data.memberUids)
+        );
+
+      allow update: if isAllowedUser()
+        && request.auth.uid in resource.data.memberUids
+        && isValidFamily(request.resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.activeProfileId is string
+        && (!('createdAt' in resource.data) || request.resource.data.createdAt == resource.data.createdAt)
+        && (
+          request.resource.data.memberUids == resource.data.memberUids
+          || request.auth.uid == resource.data.ownerUid
+        )
+        && resource.data.ownerUid in request.resource.data.memberUids;
+
+      allow delete: if false;
+
+      match /profiles/{profileId} {
+        allow read: if isFamilyMember(familyId);
+
+        allow create: if isFamilyMember(familyId)
+          && isValidProfile(request.resource.data);
+
+        allow update: if isFamilyMember(familyId)
+          && isValidProfile(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+
+        allow delete: if isFamilyMember(familyId) && profileId != 'default';
+
+        // Append-only attempt history
+        match /attempts/{attemptId} {
+          allow read: if isFamilyMember(familyId);
+
+          allow create: if isFamilyMember(familyId)
+            && isValidAttempt(request.resource.data);
+
+          allow update, delete: if false;
+        }
+
+        // Redemption ledger — only `paid` may be updated after creation
+        match /redeemLog/{redeemId} {
+          allow read: if isFamilyMember(familyId);
+
+          allow create: if isFamilyMember(familyId)
+            && isValidRedeem(request.resource.data);
+
+          allow update: if isFamilyMember(familyId)
+            && isValidRedeem(request.resource.data)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['paid'])
+            && request.resource.data.paid is bool;
+
+          allow delete: if false;
+        }
+      }
+    }
+
+    // Default deny-all fallback
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

@@ -16,6 +16,8 @@ export interface ShellToast {
 
 export interface WorkbookShellProps {
   activeUnitLabel: string;
+  activeProfileLabel: string;
+  syncStatus: 'offline' | 'connecting' | 'syncing' | 'synced' | 'error';
   totalStars: number;
   navItems: readonly NavItem[];
   toasts: readonly ShellToast[];
@@ -26,6 +28,8 @@ export interface WorkbookShellProps {
 
 export function WorkbookShell({
   activeUnitLabel,
+  activeProfileLabel,
+  syncStatus,
   totalStars,
   navItems,
   toasts,
@@ -57,6 +61,27 @@ export function WorkbookShell({
           </Link>
 
           <div className="flex items-center gap-2">
+            <Link
+              to="/profiles"
+              className="wb-btn inline-flex min-h-9 items-center gap-1.5 rounded-md bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
+              aria-label="จัดการโปรไฟล์และการซิงค์ข้อมูล"
+            >
+              <span>{activeProfileLabel}</span>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'h-2 w-2 rounded-full',
+                  syncStatus === 'synced'
+                    ? 'bg-stamp-ok'
+                    : syncStatus === 'error'
+                      ? 'bg-stamp-err'
+                      : syncStatus === 'syncing' || syncStatus === 'connecting'
+                        ? 'bg-marigold'
+                        : 'bg-rule',
+                )}
+              />
+            </Link>
+
             <button
               type="button"
               onClick={onTestVoice}
