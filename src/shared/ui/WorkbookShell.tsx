@@ -1,5 +1,5 @@
 import { Link, useRouterState } from '@tanstack/react-router';
-import { Star, Volume2, X } from 'lucide-react';
+import { RefreshCw, Star, Volume2, WifiOff, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 
@@ -18,10 +18,13 @@ export interface WorkbookShellProps {
   activeUnitLabel: string;
   activeProfileLabel: string;
   syncStatus: 'offline' | 'connecting' | 'syncing' | 'synced' | 'error';
+  isOnline: boolean;
+  pwaUpdateReady: boolean;
   totalStars: number;
   navItems: readonly NavItem[];
   toasts: readonly ShellToast[];
   onTestVoice: () => void;
+  onApplyPwaUpdate: () => void;
   onDismissToast: (id: string) => void;
   children: ReactNode;
 }
@@ -30,10 +33,13 @@ export function WorkbookShell({
   activeUnitLabel,
   activeProfileLabel,
   syncStatus,
+  isOnline,
+  pwaUpdateReady,
   totalStars,
   navItems,
   toasts,
   onTestVoice,
+  onApplyPwaUpdate,
   onDismissToast,
   children,
 }: WorkbookShellProps) {
@@ -127,6 +133,35 @@ export function WorkbookShell({
             );
           })}
         </nav>
+
+        {!isOnline && (
+          <div
+            role="status"
+            className="flex items-center gap-2 border-b border-rule bg-marigold-tint px-4 py-2 text-xs font-medium text-[#7A5616]"
+          >
+            <WifiOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>โหมดออฟไลน์ — เล่นและฝึกได้ตามปกติ ข้อมูลเก็บในเครื่องและจะซิงค์เมื่อต่อเน็ต</span>
+          </div>
+        )}
+
+        {pwaUpdateReady && (
+          <div
+            role="status"
+            className="flex flex-wrap items-center justify-between gap-2 border-b border-sage bg-sage-tint px-4 py-2 text-xs font-semibold text-sage"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              มีเวอร์ชันใหม่พร้อมใช้งาน
+            </span>
+            <button
+              type="button"
+              onClick={onApplyPwaUpdate}
+              className="wb-btn rounded bg-sage px-3 py-1 text-xs font-semibold text-paper"
+            >
+              อัปเดตตอนนี้
+            </button>
+          </div>
+        )}
 
         <main id="main-content" className="p-4 sm:ml-5 sm:p-6 sm:pl-9 wb-margin-rule">
           {children}

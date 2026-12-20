@@ -14,6 +14,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "validate:content": "tsx scripts/validate-content.ts",
+    "check:budget": "tsx scripts/check-bundle-budget.ts",
     "extract:legacy": "tsx scripts/extract-legacy-content.ts"
   },
   "dependencies": {

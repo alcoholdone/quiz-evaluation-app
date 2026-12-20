@@ -46,6 +46,7 @@ export interface AppStore extends ProfileProgressData {
   legacyMigratedAt?: number;
   authUser: AuthUserInfo | null;
   syncStatus: SyncStatus;
+  pwaUpdateReady: boolean;
   toasts: ToastMessage[];
 
   // Progress actions (operating on active profile)
@@ -72,6 +73,7 @@ export interface AppStore extends ProfileProgressData {
   // Auth & cloud sync actions
   setAuthUser: (user: AuthUserInfo | null) => void;
   setSyncStatus: (status: SyncStatus) => void;
+  setPwaUpdateReady: (ready: boolean) => void;
   applyRemoteFamilySnapshot: (snapshot: MultiProfilePersistedState) => void;
   getPersistedSnapshot: () => MultiProfilePersistedState;
 
@@ -163,6 +165,7 @@ export const useAppStore = create<AppStore>((set, get) => {
       : {}),
     authUser: null,
     syncStatus: 'offline',
+    pwaUpdateReady: false,
     toasts: [],
 
     setActiveUnit: (unitId) => {
@@ -461,6 +464,7 @@ export const useAppStore = create<AppStore>((set, get) => {
 
     setAuthUser: (user) => set({ authUser: user }),
     setSyncStatus: (status) => set({ syncStatus: status }),
+    setPwaUpdateReady: (ready) => set({ pwaUpdateReady: ready }),
 
     applyRemoteFamilySnapshot: (snapshot) => {
       const activeData =

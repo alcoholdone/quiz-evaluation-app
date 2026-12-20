@@ -1,9 +1,11 @@
 import { createRootRoute, Outlet } from '@tanstack/react-router';
 import { useEffect } from 'react';
+import { applyPwaUpdate } from '@/app/pwa';
 import { useAppStore } from '@/app/store';
 import { getUnitMeta } from '@/content/registry';
 import { testAndResetVoice } from '@/services/speech';
 import { STORAGE_KEYS } from '@/services/storage';
+import { useOnlineStatus } from '@/shared/hooks/useOnlineStatus';
 import { WorkbookShell } from '@/shared/ui/WorkbookShell';
 
 const NAV_ITEMS = [
@@ -23,10 +25,12 @@ export const Route = createRootRoute({
 });
 
 function RootLayout() {
+  const isOnline = useOnlineStatus();
   const activeUnitId = useAppStore((s) => s.activeUnitId);
   const activeProfileId = useAppStore((s) => s.activeProfileId);
   const profiles = useAppStore((s) => s.profiles);
   const syncStatus = useAppStore((s) => s.syncStatus);
+  const pwaUpdateReady = useAppStore((s) => s.pwaUpdateReady);
   const totalStars = useAppStore((s) => s.totalStars);
   const toasts = useAppStore((s) => s.toasts);
   const setAuthUser = useAppStore((s) => s.setAuthUser);
@@ -83,10 +87,13 @@ function RootLayout() {
       activeUnitLabel={activeUnitLabel}
       activeProfileLabel={activeProfileLabel}
       syncStatus={syncStatus}
+      isOnline={isOnline}
+      pwaUpdateReady={pwaUpdateReady}
       totalStars={totalStars}
       navItems={NAV_ITEMS}
       toasts={toasts}
       onTestVoice={handleTestVoice}
+      onApplyPwaUpdate={() => void applyPwaUpdate()}
       onDismissToast={dismissToast}
     >
       <Outlet />
