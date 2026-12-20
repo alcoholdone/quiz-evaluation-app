@@ -536,12 +536,18 @@ export function QuizArena({
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div
+            className={cn(
+              'grid gap-2.5',
+              isPictureOptions ? 'grid-cols-2 sm:gap-3' : 'grid-cols-1 sm:grid-cols-2',
+            )}
+          >
             {currentQuestion.options.map((opt, idx) => {
               const isSelected =
                 currentAnswer?.kind === 'choice' && currentAnswer.optionId === opt.id;
               const showCorrect = feedback !== null && opt.isCorrect;
               const showWrong = feedback !== null && isSelected && !opt.isCorrect;
+              const isPictureCard = isPictureOptions && Boolean(opt.media);
 
               return (
                 <button
@@ -550,7 +556,10 @@ export function QuizArena({
                   disabled={feedback !== null}
                   onClick={() => commitAnswer({ kind: 'choice', optionId: opt.id })}
                   className={cn(
-                    'wb-btn flex min-h-14 items-center gap-3 rounded-md px-3.5 py-3 text-left transition-colors',
+                    'wb-btn flex rounded-md transition-colors',
+                    isPictureCard
+                      ? 'relative min-h-36 flex-col items-center justify-center gap-2 px-3 pt-9 pb-3 text-center sm:min-h-40'
+                      : 'min-h-14 items-center gap-3 px-3.5 py-3 text-left',
                     showCorrect
                       ? 'border-stamp-ok bg-stamp-ok-bg text-stamp-ok opacity-100'
                       : showWrong
@@ -558,21 +567,26 @@ export function QuizArena({
                         : 'bg-card text-ink-strong',
                   )}
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border-[1.5px] border-current bg-paper text-xs font-bold">
+                  <span
+                    className={cn(
+                      'flex h-7 w-7 shrink-0 items-center justify-center rounded border-[1.5px] border-current bg-paper text-xs font-bold',
+                      isPictureCard && 'absolute top-2.5 left-2.5',
+                    )}
+                  >
                     {THAI_KEYS[idx] ?? idx + 1}
                   </span>
 
-                  {isPictureOptions && opt.media ? (
-                    <div className="flex min-w-0 flex-1 items-center gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded border border-[#D5C9B4] bg-[#F7F3EA] p-1">
+                  {isPictureCard && opt.media ? (
+                    <div className="flex w-full min-w-0 flex-col items-center gap-1.5">
+                      <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-md border border-[#D5C9B4] bg-[#F7F3EA] p-2 sm:h-24 sm:w-24">
                         <WordMediaView
                           media={opt.media}
                           unitSlug={opt.unitSlug}
-                          emojiClassName="text-3xl"
+                          emojiClassName="text-4xl sm:text-5xl"
                         />
                       </div>
                       {feedback && (
-                        <div className="min-w-0 text-xs">
+                        <div className="w-full min-w-0 break-words text-xs leading-snug">
                           <div className="font-bold">{opt.word ?? opt.text}</div>
                           {opt.sublabel && <div className="opacity-80">{opt.sublabel}</div>}
                         </div>

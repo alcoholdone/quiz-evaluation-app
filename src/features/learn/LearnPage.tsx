@@ -126,7 +126,7 @@ export function LearnPage() {
           <select
             value={activeUnitId}
             onChange={(e) => setActiveUnit(e.target.value)}
-            className="rounded-md border border-ink bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
+            className="min-h-10 rounded-md border border-ink bg-card px-3 py-2 text-xs font-semibold text-ink-strong"
           >
             {units.map((u) => (
               <option key={u.id} value={u.id}>
@@ -137,10 +137,7 @@ export function LearnPage() {
         </label>
       </div>
 
-      <fieldset
-        aria-label="กรองหมวดหมู่คำศัพท์"
-        className="flex gap-1.5 overflow-x-auto pb-1 whitespace-nowrap"
-      >
+      <fieldset aria-label="กรองหมวดหมู่คำศัพท์" className="flex flex-wrap gap-1.5">
         {CATEGORY_DEFS.filter((def) => def.key === 'all' || counts[def.key] > 0).map((def) => {
           const active = category === def.key;
           return (
@@ -150,7 +147,7 @@ export function LearnPage() {
               aria-pressed={active}
               onClick={() => setCategory(def.key)}
               className={cn(
-                'inline-flex min-h-8 items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium transition-colors',
+                'inline-flex min-h-10 items-center gap-1 rounded border px-3 py-1.5 text-xs font-medium transition-colors',
                 active
                   ? 'border-ink bg-ink text-paper'
                   : 'border-[#C6B89E] bg-card text-[#5C4F45] hover:border-ink',
@@ -168,7 +165,7 @@ export function LearnPage() {
             aria-pressed={category === 'weak'}
             onClick={() => setCategory('weak')}
             className={cn(
-              'inline-flex min-h-8 items-center gap-1 rounded border px-2.5 py-1 text-xs font-semibold transition-colors',
+              'inline-flex min-h-10 items-center gap-1 rounded border px-3 py-1.5 text-xs font-semibold transition-colors',
               category === 'weak'
                 ? 'border-stamp-err bg-stamp-err text-paper'
                 : 'border-stamp-err bg-stamp-err-bg text-stamp-err',

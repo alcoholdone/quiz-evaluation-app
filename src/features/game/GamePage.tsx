@@ -55,7 +55,7 @@ export function GamePage() {
         aria-label="เลือกบทเรียน"
         value={activeUnitId}
         onChange={(e) => setActiveUnit(e.target.value)}
-        className="rounded-md border border-ink bg-card px-2 py-1 font-semibold text-ink-strong"
+        className="min-h-10 rounded-md border border-ink bg-card px-2.5 py-1.5 font-semibold text-ink-strong"
       >
         {units.map((u) => (
           <option key={u.id} value={u.id}>
@@ -77,7 +77,7 @@ export function GamePage() {
             aria-pressed={mode === m}
             onClick={() => setMode(m)}
             className={cn(
-              'rounded px-2 py-0.5',
+              'inline-flex min-h-10 items-center rounded px-3 py-1.5',
               mode === m ? 'bg-ink text-paper' : 'text-[#6A5C51]',
             )}
           >
@@ -90,7 +90,7 @@ export function GamePage() {
         aria-label="จำนวนข้อ"
         value={questionCount}
         onChange={(e) => setQuestionCount(Number(e.target.value))}
-        className="rounded-md border border-ink bg-card px-2 py-1 font-semibold text-ink-strong"
+        className="min-h-10 rounded-md border border-ink bg-card px-2.5 py-1.5 font-semibold text-ink-strong"
       >
         <option value={10}>10 ข้อ</option>
         <option value={15}>15 ข้อ</option>

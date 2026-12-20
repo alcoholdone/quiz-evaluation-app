@@ -118,7 +118,7 @@ export function VocabCard({ word, unitSlug, isWeak, onPracticeSpelling }: VocabC
                 {word.word}
               </button>
             ) : (
-              <div className="flex flex-wrap items-center gap-0.5" lang="en">
+              <div className="flex flex-wrap items-center gap-1" lang="en">
                 {chars
                   .map((ch, idx) => ({ ch, pos: idx, key: `${word.id}-p${idx}-${ch}` }))
                   .map(({ ch, pos, key }) => {
@@ -150,7 +150,7 @@ export function VocabCard({ word, unitSlug, isWeak, onPracticeSpelling }: VocabC
                         }}
                         aria-label={`ฟังเสียงตัวอักษร ${ch}`}
                         className={cn(
-                          'font-display inline-flex min-h-8 min-w-6 items-center justify-center rounded px-0.5 text-2xl font-semibold transition-colors',
+                          'font-display inline-flex min-h-10 min-w-8 items-center justify-center rounded px-1 text-2xl font-semibold transition-colors',
                           isActive
                             ? 'bg-sage text-paper'
                             : isDone

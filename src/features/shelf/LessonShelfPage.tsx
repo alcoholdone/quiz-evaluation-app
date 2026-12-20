@@ -61,7 +61,7 @@ export function LessonShelfPage() {
                 aria-pressed={active}
                 onClick={() => setTerm(key)}
                 className={cn(
-                  'rounded px-2.5 py-1 transition-colors',
+                  'inline-flex min-h-10 items-center rounded px-3 py-1.5 transition-colors',
                   active ? 'bg-ink text-paper' : 'text-[#6A5C51] hover:text-ink-strong',
                 )}
               >
@@ -117,7 +117,7 @@ export function LessonShelfPage() {
                   <button
                     type="button"
                     onClick={() => openUnit(unit.id, '/learn')}
-                    className="wb-btn inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
+                    className="wb-btn inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
                   >
                     <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                     บัตรคำ
@@ -125,7 +125,7 @@ export function LessonShelfPage() {
                   <button
                     type="button"
                     onClick={() => openUnit(unit.id, '/game')}
-                    className="wb-btn inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded bg-desk px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
+                    className="wb-btn inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded bg-desk px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
                   >
                     <PencilLine className="h-3.5 w-3.5" aria-hidden="true" />
                     แบบฝึกหัด
@@ -135,7 +135,7 @@ export function LessonShelfPage() {
                       type="button"
                       onClick={() => openUnit(unit.id, '/special')}
                       className={cn(
-                        'wb-btn inline-flex min-h-9 w-full items-center justify-center gap-1 rounded px-2.5 py-1 text-xs font-semibold',
+                        'wb-btn inline-flex min-h-10 w-full items-center justify-center gap-1 rounded px-2.5 py-1 text-xs font-semibold',
                         accent.badgeClass,
                       )}
                     >

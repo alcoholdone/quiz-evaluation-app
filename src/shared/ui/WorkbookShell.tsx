@@ -69,7 +69,7 @@ export function WorkbookShell({
           <div className="flex items-center gap-2">
             <Link
               to="/profiles"
-              className="wb-btn inline-flex min-h-9 items-center gap-1.5 rounded-md bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
+              className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
               aria-label="จัดการโปรไฟล์และการซิงค์ข้อมูล"
             >
               <span>{activeProfileLabel}</span>
@@ -91,7 +91,7 @@ export function WorkbookShell({
             <button
               type="button"
               onClick={onTestVoice}
-              className="wb-btn inline-flex min-h-9 items-center gap-1.5 rounded-md bg-card px-2.5 py-1.5 text-xs font-medium text-ink"
+              className="wb-btn inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-md bg-card px-2.5 py-1.5 text-xs font-medium text-ink"
               aria-label="ทดสอบและรีเซ็ตเสียงพูด"
             >
               <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -100,7 +100,7 @@ export function WorkbookShell({
 
             <Link
               to="/rewards"
-              className="wb-btn inline-flex min-h-9 items-center gap-1.5 rounded-md border-marigold bg-marigold-tint px-2.5 py-1.5 text-xs font-semibold text-[#7A5616]"
+              className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md border-marigold bg-marigold-tint px-2.5 py-1.5 text-xs font-semibold text-[#7A5616]"
             >
               <Star className="h-3.5 w-3.5 fill-marigold text-marigold" aria-hidden="true" />
               <span className="tabular-nums">{totalStars} ดาว</span>
@@ -110,7 +110,7 @@ export function WorkbookShell({
 
         <nav
           aria-label="เมนูหลัก"
-          className="flex gap-1 overflow-x-auto border-b-[1.5px] border-ink bg-tab px-3 pt-2 whitespace-nowrap sm:px-4"
+          className="wb-scroll-strip flex gap-0.5 overflow-x-auto overflow-y-hidden bg-tab px-2.5 pt-2 whitespace-nowrap shadow-[inset_0_-1.5px_0_var(--color-ink)] lg:gap-1 lg:px-4"
         >
           {navItems.map((item) => {
             const isActive =
@@ -122,7 +122,7 @@ export function WorkbookShell({
                 key={item.to}
                 to={item.to}
                 className={cn(
-                  '-mb-[1.5px] rounded-t-md border-[1.5px] border-b-0 px-3 py-1.5 text-xs font-semibold transition-colors sm:px-3.5',
+                  'inline-flex min-h-10 shrink-0 items-center rounded-t-md border-[1.5px] border-b-0 px-2.5 py-2 text-xs font-semibold transition-colors lg:px-3.5',
                   isActive
                     ? 'border-ink bg-paper text-ink-strong'
                     : 'border-transparent text-[#6A5C51] hover:text-ink-strong',

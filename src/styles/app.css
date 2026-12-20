@@ -155,3 +155,12 @@
 .animate-wb-shake {
   animation: wb-shake 260ms ease-in-out;
 }
+
+.wb-scroll-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.wb-scroll-strip::-webkit-scrollbar {
+  display: none;
+}
