@@ -242,7 +242,7 @@ describe('content extraction parity with legacy data', () => {
     const totalAllWords = units.reduce((sum, u) => sum + u.wordsFile.words.length, 0);
     expect(totalAllWords).toBe(199);
 
-    // Every unit must have valid grammar.json, sentences.json, dictation.json, and exam.json
+    // Every unit must have valid grammar.json, sentences.json, and exam.json (dictation.json is optional per unit)
     for (const u of units) {
       const unitPath = path.join(rootDir, 'content', 'units', u.dir);
       const grammar = GrammarFileSchema.parse(
@@ -253,10 +253,12 @@ describe('content extraction parity with legacy data', () => {
         JSON.parse(await fs.readFile(path.join(unitPath, 'sentences.json'), 'utf8')),
       );
       expect(sentences.unitId).toBe(u.meta.id);
-      const dictation = DictationFileSchema.parse(
-        JSON.parse(await fs.readFile(path.join(unitPath, 'dictation.json'), 'utf8')),
-      );
-      expect(dictation.unitId).toBe(u.meta.id);
+      if (u.meta.order <= 6) {
+        const dictation = DictationFileSchema.parse(
+          JSON.parse(await fs.readFile(path.join(unitPath, 'dictation.json'), 'utf8')),
+        );
+        expect(dictation.unitId).toBe(u.meta.id);
+      }
       const exam = ExamBlueprintSchema.parse(
         JSON.parse(await fs.readFile(path.join(unitPath, 'exam.json'), 'utf8')),
       );
@@ -264,7 +266,7 @@ describe('content extraction parity with legacy data', () => {
     }
   });
 
-  it('matches all 7 legacy dictation rounds 1-to-1 and includes v2 r8-r10', async () => {
+  it('matches all 7 legacy dictation rounds 1-to-1 and includes v2 r8', async () => {
     const { dictationMod } = await loadLegacyData();
     const { dictationByRound } = await loadExtractedContent();
 
@@ -279,10 +281,10 @@ describe('content extraction parity with legacy data', () => {
         words: dictationMod.DICTATION_ROUNDS[roundId],
       });
     }
-    // New v2 rounds added cleanly alongside legacy r1-r7
+    // New v2 Unit 4 round added cleanly alongside legacy r1-r7
     expect(dictationByRound.has('r8')).toBe(true);
-    expect(dictationByRound.has('r9')).toBe(true);
-    expect(dictationByRound.has('r10')).toBe(true);
+    expect(dictationByRound.has('r9')).toBe(false);
+    expect(dictationByRound.has('r10')).toBe(false);
   });
 
   it('preserves all 3 legacy exam catalog entries across unit & term exams', async () => {
