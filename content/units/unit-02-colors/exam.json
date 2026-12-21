@@ -14,10 +14,33 @@
   "sections": [
     {
       "kind": "vocab-mix",
-      "count": 6,
+      "count": 5,
       "units": ["unit_2"],
       "excludeWords": ["color", "shape"],
-      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image", "thai_image"]
+      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image"]
+    },
+    {
+      "kind": "static-mcq",
+      "count": 1,
+      "skill": "Conversation",
+      "items": [
+        {
+          "targetWord": {
+            "word": "Fine",
+            "meaning": "สบายดี",
+            "media": { "kind": "emoji", "value": "😊" },
+            "explanation": "😊 เมื่อมีคนถามว่า \"How are you?\" (คุณสบายดีไหม?) เราตอบว่า \"I'm fine. Thank you.\" (ฉันสบายดี ขอบคุณ)"
+          },
+          "promptEn": "How are you?",
+          "promptTh": "คุณสบายดีไหม?",
+          "options": [
+            { "text": "I'm fine. Thank you.", "isCorrect": true, "meaning": "ฉันสบายดี ขอบคุณ" },
+            { "text": "It's a blue star.", "isCorrect": false, "meaning": "มันคือดาวสีฟ้า" },
+            { "text": "It's orange.", "isCorrect": false, "meaning": "มันคือสีส้ม" },
+            { "text": "Yes, it is.", "isCorrect": false, "meaning": "ใช่แล้ว" }
+          ]
+        }
+      ]
     },
     {
       "kind": "phonics-from-units",

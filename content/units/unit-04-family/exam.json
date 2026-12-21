@@ -7,16 +7,16 @@
   "unitId": "unit_4",
   "icon": "🎯",
   "title": "สอบท้ายบท Unit 4",
-  "subtitle": "Family + Who's he/she + Adjectives",
+  "subtitle": "Family + Who's he/she + Phonics Aa",
   "questionCount": 15,
   "bonusStars": 15,
   "theme": "unit4",
   "sections": [
     {
       "kind": "vocab-mix",
-      "count": 5,
+      "count": 4,
       "units": ["unit_4"],
-      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image"]
+      "types": ["audio", "audio", "visual_word", "thai_image"]
     },
     {
       "kind": "family-whos",
@@ -35,7 +35,7 @@
     },
     {
       "kind": "person-yes-no",
-      "count": 4,
+      "count": 3,
       "units": ["unit_4"],
       "skill": "Yes/No Question",
       "scenarios": [
@@ -45,6 +45,50 @@
         { "imgWordKey": "Old", "adjective": "young", "person": "she", "isYes": false, "thaiAdj": "อายุน้อย" },
         { "imgWordKey": "Pretty", "adjective": "pretty", "person": "she", "isYes": true, "thaiAdj": "สวย" },
         { "imgWordKey": "Handsome", "adjective": "handsome", "person": "he", "isYes": true, "thaiAdj": "หล่อ" }
+      ]
+    },
+    {
+      "kind": "static-mcq",
+      "count": 1,
+      "skill": "Conversation",
+      "items": [
+        {
+          "targetWord": {
+            "word": "meet",
+            "meaning": "ยินดีที่ได้รู้จัก",
+            "media": { "kind": "emoji", "value": "🤝" },
+            "explanation": "🤝 เมื่อมีคนพูดว่า \"It's nice to meet you, Scott.\" เราตอบกลับว่า \"It's nice to meet you, too.\""
+          },
+          "promptEn": "It's nice to meet you, Scott.",
+          "promptTh": "ยินดีที่ได้รู้จักนะ สก็อตต์",
+          "options": [
+            { "text": "It's nice to meet you, too.", "isCorrect": true, "meaning": "ยินดีที่ได้รู้จักเช่นกัน" },
+            { "text": "She's my mother.", "isCorrect": false, "meaning": "เธอคือแม่ของฉัน" },
+            { "text": "He's tall.", "isCorrect": false, "meaning": "เขาสูง" },
+            { "text": "Yes, he is.", "isCorrect": false, "meaning": "ใช่ เขาใช่" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "phonics-curated",
+      "count": 1,
+      "skill": "Phonics: Aa",
+      "sets": [
+        {
+          "letter": "A",
+          "targets": [
+            { "word": "apple", "meaning": "แอปเปิล", "media": { "kind": "emoji", "value": "🍎" } },
+            { "word": "cat", "meaning": "แมว", "media": { "kind": "emoji", "value": "🐱" } },
+            { "word": "cap", "meaning": "หมวกแก๊ป", "media": { "kind": "emoji", "value": "🧢" } },
+            { "word": "bag", "meaning": "กระเป๋า", "media": { "kind": "emoji", "value": "🎒" } }
+          ],
+          "distractors": [
+            { "word": "mother", "meaning": "แม่", "media": { "kind": "emoji", "value": "👩" } },
+            { "word": "father", "meaning": "พ่อ", "media": { "kind": "emoji", "value": "👨" } },
+            { "word": "sister", "meaning": "พี่สาว/น้องสาว", "media": { "kind": "emoji", "value": "👧" } }
+          ]
+        }
       ]
     },
     {

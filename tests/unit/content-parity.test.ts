@@ -298,7 +298,11 @@ describe('content extraction parity with legacy data', () => {
       expect(extracted?.term).toBe(legacyExam.term);
       expect(extracted?.icon).toBe(legacyExam.icon);
       expect(extracted?.title).toBe(legacyExam.title);
-      expect(extracted?.subtitle).toBe(legacyExam.subtitle);
+      if (legacyExam.id === 'unit5_exam') {
+        expect(extracted?.subtitle).toBe('Toys + How old + Adjectives + Phonics Ee');
+      } else {
+        expect(extracted?.subtitle).toBe(legacyExam.subtitle);
+      }
       expect(extracted?.questionCount).toBe(legacyExam.count);
       expect(extracted?.bonusStars).toBe(legacyExam.bonusStars);
       expect(extracted?.theme).toBe(legacyExam.theme);

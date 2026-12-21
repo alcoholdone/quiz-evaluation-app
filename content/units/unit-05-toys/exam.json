@@ -7,14 +7,14 @@
   "unitId": "unit_5",
   "icon": "🎯",
   "title": "สอบท้ายบท Unit 5",
-  "subtitle": "Toys + Adjectives + It's a/an",
+  "subtitle": "Toys + How old + Adjectives + Phonics Ee",
   "questionCount": 20,
   "bonusStars": 20,
   "theme": "unit5",
   "sections": [
     {
       "kind": "vocab-mix",
-      "count": 5,
+      "count": 3,
       "units": ["unit_5"],
       "includeWords": [
         "yo-yo",
@@ -28,7 +28,51 @@
         "jump rope",
         "puzzle"
       ],
-      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image"]
+      "types": ["audio", "visual_word", "thai_image"]
+    },
+    {
+      "kind": "static-mcq",
+      "count": 1,
+      "skill": "Conversation",
+      "items": [
+        {
+          "targetWord": {
+            "word": "birthday",
+            "meaning": "วันเกิด",
+            "media": { "kind": "emoji", "value": "🎂" },
+            "explanation": "🎂 เมื่อเพื่อนถามว่า \"How old are you?\" (คุณอายุเท่าไหร่?) เราตอบว่า \"I'm seven years old.\" (ฉันอายุเจ็ดขวบ)"
+          },
+          "promptEn": "Happy Birthday, Jenny! How old are you?",
+          "promptTh": "สุขสันต์วันเกิด เจนนี่! คุณอายุเท่าไหร่?",
+          "options": [
+            { "text": "I'm seven years old.", "isCorrect": true, "meaning": "ฉันอายุเจ็ดขวบ" },
+            { "text": "I don't know. It's a yo-yo.", "isCorrect": false, "meaning": "ไม่รู้ มันคือโยโย่" },
+            { "text": "It's a big box.", "isCorrect": false, "meaning": "มันคือกล่องใบใหญ่" },
+            { "text": "Yes, it is.", "isCorrect": false, "meaning": "ใช่แล้ว" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "phonics-curated",
+      "count": 1,
+      "skill": "Phonics: Ee",
+      "sets": [
+        {
+          "letter": "E",
+          "targets": [
+            { "word": "egg", "meaning": "ไข่", "media": { "kind": "emoji", "value": "🥚" } },
+            { "word": "bed", "meaning": "เตียง", "media": { "kind": "emoji", "value": "🛏️" } },
+            { "word": "pet", "meaning": "สัตว์เลี้ยง", "media": { "kind": "emoji", "value": "🐶" } },
+            { "word": "peg", "meaning": "หมุด", "media": { "kind": "emoji", "value": "📌" } }
+          ],
+          "distractors": [
+            { "word": "yo-yo", "meaning": "โยโย่", "media": { "kind": "emoji", "value": "🪀" } },
+            { "word": "kite", "meaning": "ว่าว", "media": { "kind": "emoji", "value": "🪁" } },
+            { "word": "doll", "meaning": "ตุ๊กตา", "media": { "kind": "emoji", "value": "🪆" } }
+          ]
+        }
+      ]
     },
     {
       "kind": "vocab-mix",

@@ -7,16 +7,16 @@
   "unitId": "unit_3",
   "icon": "🎯",
   "title": "สอบท้ายบท Unit 3",
-  "subtitle": "Singular/Plural + How many + Q&A",
+  "subtitle": "Singular/Plural + How many + Phonics Dd/Tt",
   "questionCount": 16,
   "bonusStars": 15,
   "theme": "unit3",
   "sections": [
     {
       "kind": "vocab-mix",
-      "count": 4,
+      "count": 3,
       "units": ["unit_3"],
-      "types": ["audio", "visual_word", "thai_image", "spelling_scrambled"]
+      "types": ["audio", "visual_word", "thai_image"]
     },
     {
       "kind": "singular-plural",
@@ -75,7 +75,7 @@
     },
     {
       "kind": "static-mcq",
-      "count": 2,
+      "count": 1,
       "skill": "Conversation",
       "items": [
         {
@@ -84,28 +84,46 @@
             "meaning": "เพื่อน",
             "media": { "kind": "emoji", "value": "🧑‍🤝‍🧑" }
           },
-          "promptEn": "Hi, Mom! This is my friend, Sarah.",
-          "promptTh": "สวัสดีแม่! นี่คือเพื่อนของผม ชื่อ Sarah",
+          "promptEn": "This is my friend, Sarah.",
+          "promptTh": "นี่คือเพื่อนของฉัน ชื่อ Sarah",
           "options": [
-            { "text": "It's nice to meet you, Sarah.", "isCorrect": true, "meaning": "ยินดีที่ได้รู้จัก" },
-            { "text": "How many crayons?", "isCorrect": false, "meaning": "กี่อัน" },
-            { "text": "They're CDs.", "isCorrect": false, "meaning": "แผ่นซีดี" },
-            { "text": "Yes, he is.", "isCorrect": false, "meaning": "ใช่" }
+            { "text": "Hello, Sarah.", "isCorrect": true, "meaning": "สวัสดี ซาร่า" },
+            { "text": "How many crayons?", "isCorrect": false, "meaning": "สีเทียนกี่แท่ง?" },
+            { "text": "They're CDs.", "isCorrect": false, "meaning": "พวกมันคือแผ่นซีดี" },
+            { "text": "It's a cell phone.", "isCorrect": false, "meaning": "มันคือโทรศัพท์" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "phonics-curated",
+      "count": 2,
+      "skill": "Phonics: Dd & Tt",
+      "sets": [
+        {
+          "letter": "D",
+          "targets": [
+            { "word": "desk", "meaning": "โต๊ะเรียน", "media": { "kind": "emoji", "value": "🪑" } },
+            { "word": "duck", "meaning": "เป็ด", "media": { "kind": "emoji", "value": "🦆" } },
+            { "word": "door", "meaning": "ประตู", "media": { "kind": "emoji", "value": "🚪" } }
+          ],
+          "distractors": [
+            { "word": "crayon", "meaning": "สีเทียน", "media": { "kind": "emoji", "value": "🖍️" } },
+            { "word": "marker", "meaning": "ปากกาเมจิก", "media": { "kind": "emoji", "value": "🖊️" } },
+            { "word": "notebook", "meaning": "สมุด", "media": { "kind": "emoji", "value": "📓" } }
           ]
         },
         {
-          "targetWord": {
-            "word": "meet",
-            "meaning": "ยินดีที่ได้รู้จัก",
-            "media": { "kind": "emoji", "value": "🤝" }
-          },
-          "promptEn": "It's nice to meet you, Scott.",
-          "promptTh": "ยินดีที่ได้รู้จักคุณ Scott จ้า",
-          "options": [
-            { "text": "It's nice to meet you, too.", "isCorrect": true, "meaning": "เช่นกัน" },
-            { "text": "What's this?", "isCorrect": false, "meaning": "อะไร" },
-            { "text": "She's my sister.", "isCorrect": false, "meaning": "น้องสาว" },
-            { "text": "One crayon.", "isCorrect": false, "meaning": "หนึ่ง" }
+          "letter": "T",
+          "targets": [
+            { "word": "tiger", "meaning": "เสือ", "media": { "kind": "emoji", "value": "🐯" } },
+            { "word": "two", "meaning": "สอง", "media": { "kind": "emoji", "value": "2️⃣" } },
+            { "word": "toys", "meaning": "ของเล่น", "media": { "kind": "emoji", "value": "🧸" } }
+          ],
+          "distractors": [
+            { "word": "crayon", "meaning": "สีเทียน", "media": { "kind": "emoji", "value": "🖍️" } },
+            { "word": "computer", "meaning": "คอมพิวเตอร์", "media": { "kind": "emoji", "value": "💻" } },
+            { "word": "cell phone", "meaning": "โทรศัพท์", "media": { "kind": "emoji", "value": "📱" } }
           ]
         }
       ]

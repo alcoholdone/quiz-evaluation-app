@@ -41,25 +41,25 @@
           "promptEn": "What's your name?",
           "promptTh": "คุณชื่ออะไรจ๊ะ?",
           "options": [
-            { "text": "My name is Jenny.", "isCorrect": true, "meaning": "ชื่อ" },
-            { "text": "It’s a pencil.", "isCorrect": false, "meaning": "ดินสอ" },
-            { "text": "I’m fine.", "isCorrect": false, "meaning": "สบายดี" },
+            { "text": "My name is Kate.", "isCorrect": true, "meaning": "ฉันชื่อเคท" },
+            { "text": "It’s a pencil.", "isCorrect": false, "meaning": "มันคือดินสอ" },
+            { "text": "Yes, it is.", "isCorrect": false, "meaning": "ใช่แล้ว" },
             { "text": "No, it isn't.", "isCorrect": false, "meaning": "ไม่ใช่" }
           ]
         },
         {
           "targetWord": {
-            "word": "Fine",
-            "meaning": "สบายดี",
-            "media": { "kind": "emoji", "value": "😊" },
-            "explanation": "😊 เมื่อมีคนถามว่า \"How are you?\" (คุณสบายดีไหม?) เราตอบว่า \"I’m fine.\" (ฉันสบายดี) จ้า"
+            "word": "Hello",
+            "meaning": "สวัสดี",
+            "media": { "kind": "emoji", "value": "👋" },
+            "explanation": "👋 เมื่อมีเพื่อนทักทายว่า \"Hello! I'm Andy.\" เราทักกลับอย่างเป็นมิตรว่า \"Hi, Andy!\" จ้า"
           },
-          "promptEn": "How are you?",
-          "promptTh": "คุณสบายดีไหมจ๊ะ?",
+          "promptEn": "Hello! I'm Andy.",
+          "promptTh": "สวัสดี! ฉันชื่อแอนดี้",
           "options": [
-            { "text": "I’m fine.", "isCorrect": true, "meaning": "สบายดี" },
-            { "text": "My name is Bobby.", "isCorrect": false, "meaning": "ชื่อ" },
-            { "text": "It’s red.", "isCorrect": false, "meaning": "สีแดง" },
+            { "text": "Hi, Andy!", "isCorrect": true, "meaning": "หวัดดี แอนดี้!" },
+            { "text": "It’s a book.", "isCorrect": false, "meaning": "มันคือหนังสือ" },
+            { "text": "It’s an eraser.", "isCorrect": false, "meaning": "มันคือยางลบ" },
             { "text": "Yes, it is.", "isCorrect": false, "meaning": "ใช่แล้ว" }
           ]
         }
