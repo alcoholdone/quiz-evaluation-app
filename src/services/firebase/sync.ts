@@ -243,6 +243,38 @@ export async function clearProfileAttemptsInCloud(uid: string, profileId: string
   }
 }
 
+export async function clearTargetAttemptsInCloud(
+  uid: string,
+  profileId: string,
+  targetId: string,
+): Promise<void> {
+  const { db, firestoreMod } = await getFirebaseClient();
+  const attemptsCol = firestoreMod.collection(
+    db,
+    'families',
+    uid,
+    'profiles',
+    profileId,
+    'attempts',
+  );
+  const snap = await firestoreMod.getDocs(attemptsCol);
+  const matchingRefs = snap.docs
+    .filter((d) => {
+      const data = d.data() as { kind?: unknown; unitOrExamId?: unknown };
+      return data.kind === 'quiz' && data.unitOrExamId === targetId;
+    })
+    .map((d) => d.ref);
+  if (matchingRefs.length === 0) return;
+  const BATCH_LIMIT = 400;
+  for (let i = 0; i < matchingRefs.length; i += BATCH_LIMIT) {
+    const batch = firestoreMod.writeBatch(db);
+    for (const ref of matchingRefs.slice(i, i + BATCH_LIMIT)) {
+      batch.delete(ref);
+    }
+    await batch.commit();
+  }
+}
+
 export async function pullAndSyncFamily(
   uid: string,
   localState: MultiProfilePersistedState,

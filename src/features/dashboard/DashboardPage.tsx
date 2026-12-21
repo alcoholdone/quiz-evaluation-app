@@ -61,7 +61,18 @@ export function DashboardPage() {
 
   const [unitExams, setUnitExams] = useState<readonly ExamBlueprint[]>([]);
   const [termExams, setTermExams] = useState<readonly ExamBlueprint[]>([]);
-  const [targetId, setTargetId] = useState(activeUnitId);
+  const [targetId, setTargetId] = useState(() => {
+    let bestId = activeUnitId;
+    let bestTs = 0;
+    for (const [id, list] of Object.entries(historyByTarget)) {
+      const lastTs = list.at(-1)?.timestamp ?? 0;
+      if (lastTs > bestTs) {
+        bestTs = lastTs;
+        bestId = id;
+      }
+    }
+    return bestId;
+  });
   const [subTab, setSubTab] = useState<SubTab>('overview');
   const [lockOpen, setLockOpen] = useState(false);
   const [clearMode, setClearMode] = useState<'target' | 'all'>('target');
@@ -92,10 +103,12 @@ export function DashboardPage() {
   }, []);
 
   const entries = useMemo(() => historyByTarget[targetId] ?? [], [historyByTarget, targetId]);
-  const snapshot = useMemo(
-    () => loadReviewSnapshot(targetId, activeProfileId),
-    [targetId, activeProfileId],
-  );
+  const latestTimestamp = entries.at(-1)?.timestamp ?? 0;
+  const snapshot = useMemo(() => {
+    void entries.length;
+    void latestTimestamp;
+    return loadReviewSnapshot(targetId, activeProfileId);
+  }, [targetId, activeProfileId, entries.length, latestTimestamp]);
   const latestScore = useMemo(() => {
     if (!snapshot) return null;
     return scoreQuizAttempt({
@@ -399,6 +412,7 @@ export function DashboardPage() {
                         {q.promptEn}
                       </div>
                     )}
+                    {q.promptTh && <div className="text-ink-muted">{q.promptTh}</div>}
                     <div>
                       คำตอบของน้อง: <strong lang="en">{userLabel}</strong> · เฉลย:{' '}
                       <strong lang="en" className="text-stamp-ok">

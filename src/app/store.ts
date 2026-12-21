@@ -20,6 +20,7 @@ import {
   type ProfileProgressData,
   type QuizHistoryEntry,
   type RedeemLogEntry,
+  removeAllReviewSnapshots,
   removeReviewSnapshot,
   saveCachedAuthUser,
   saveMultiProfileState,
@@ -431,20 +432,22 @@ export const useAppStore = create<AppStore>((set, get) => {
     },
 
     clearTargetHistory: (targetId) => {
-      removeReviewSnapshot(targetId, get().activeProfileId);
-      updateActiveProfile((d) => {
+      const profileId = get().activeProfileId;
+      removeReviewSnapshot(targetId, profileId);
+      const updated = updateActiveProfile((d) => {
         const nextHistory = { ...d.historyByTarget };
         delete nextHistory[targetId];
         return { ...d, historyByTarget: nextHistory };
       });
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite((m, u) => m.clearTargetAttemptsInCloud(u, updated.id, targetId), uid);
+      }
     },
 
     clearAllReports: () => {
       const profileId = get().activeProfileId;
-      const targetIds = Object.keys(get().historyByTarget);
-      for (const targetId of targetIds) {
-        removeReviewSnapshot(targetId, profileId);
-      }
+      removeAllReviewSnapshots(profileId);
       const updated = updateActiveProfile((d) => ({
         ...d,
         historyByTarget: {},

@@ -354,6 +354,32 @@ export function removeReviewSnapshot(targetId: string, profileId?: string): void
   }
 }
 
+export function removeAllReviewSnapshots(profileId?: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const isDefault = !profileId || profileId === 'default';
+    const basePrefix = `${STORAGE_PREFIX}review_`;
+    const profilePrefix = `${basePrefix}${profileId}_`;
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const k = window.localStorage.key(i);
+      if (!k) continue;
+      if (isDefault) {
+        if (k.startsWith(basePrefix) && !k.startsWith(`${basePrefix}child_`)) {
+          keysToRemove.push(k);
+        }
+      } else if (k.startsWith(profilePrefix)) {
+        keysToRemove.push(k);
+      }
+    }
+    for (const k of keysToRemove) {
+      window.localStorage.removeItem(k);
+    }
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
 export function exportBackupJson(state: MultiProfilePersistedState): string {
   return JSON.stringify(
     {
