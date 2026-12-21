@@ -13,9 +13,11 @@ export function LessonShelfPage() {
   const [term, setTerm] = useState<TermFilter>('all');
   const [unitExams, setUnitExams] = useState<readonly ExamBlueprint[]>([]);
   const activeUnitId = useAppStore((s) => s.activeUnitId);
+  const authUser = useAppStore((s) => s.authUser);
   const historyByTarget = useAppStore((s) => s.historyByTarget);
   const setActiveUnit = useAppStore((s) => s.setActiveUnit);
   const navigate = useNavigate();
+  const isAuthenticated = Boolean(authUser);
 
   const units = listUnits();
   const visibleUnits = term === 'all' ? units : units.filter((u) => String(u.term) === term);
@@ -125,7 +127,7 @@ export function LessonShelfPage() {
                       {unit.titleEn}
                     </h2>
                     <p className="text-xs text-ink-muted">{unit.titleTh}</p>
-                    {bestExamScore !== null && (
+                    {isAuthenticated && bestExamScore !== null && (
                       <div className="mt-1.5">
                         <span className="rounded border border-rule bg-desk px-1.5 py-0.5 text-[11px] font-medium text-ink-muted">
                           สอบท้ายบทสูงสุด {bestExamScore}/500
@@ -144,14 +146,16 @@ export function LessonShelfPage() {
                     <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                     บทเรียน
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => openUnit(unit.id, '/game')}
-                    className="wb-btn inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded bg-desk px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
-                  >
-                    <PencilLine className="h-3.5 w-3.5" aria-hidden="true" />
-                    ฝึกผสม
-                  </button>
+                  {isAuthenticated && (
+                    <button
+                      type="button"
+                      onClick={() => openUnit(unit.id, '/game')}
+                      className="wb-btn inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded bg-desk px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
+                    >
+                      <PencilLine className="h-3.5 w-3.5" aria-hidden="true" />
+                      ฝึกผสม
+                    </button>
+                  )}
                 </div>
               </div>
             </li>
@@ -159,19 +163,28 @@ export function LessonShelfPage() {
         })}
       </ul>
 
-      <section className="wb-card-flat flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-3.5">
-        <div>
-          <h2 className="text-sm font-bold text-ink-strong">พร้อมสอบท้ายบทแล้วหรือยัง?</h2>
-          <p className="text-xs text-ink-muted">ทบทวนคำศัพท์และประโยค Q&amp;A / Grammar ของแต่ละบท</p>
-        </div>
-        <Link
-          to="/tests"
-          className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md border-marigold bg-marigold-tint px-4 py-2 text-xs font-semibold text-[#7A5616]"
-        >
-          <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          ไปหน้าสอบท้ายบท
-        </Link>
-      </section>
+      {isAuthenticated ? (
+        <section className="wb-card-flat flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-3.5">
+          <div>
+            <h2 className="text-sm font-bold text-ink-strong">พร้อมสอบท้ายบทแล้วหรือยัง?</h2>
+            <p className="text-xs text-ink-muted">
+              ทบทวนคำศัพท์และประโยค Q&amp;A / Grammar ของแต่ละบท
+            </p>
+          </div>
+          <Link
+            to="/tests"
+            className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md border-marigold bg-marigold-tint px-4 py-2 text-xs font-semibold text-[#7A5616]"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            ไปหน้าสอบท้ายบท
+          </Link>
+        </section>
+      ) : (
+        <section className="wb-card-flat rounded-lg px-4 py-3.5 text-xs text-ink-muted">
+          <strong className="text-ink-strong">เข้าสู่ระบบเพื่อฝึกทำแบบทดสอบและเขียนตามคำบอก</strong> —
+          ตอนนี้สามารถเปิดอ่านคำศัพท์และประโยค &amp; Grammar ในหน้าบทเรียนได้ทันทีครับ
+        </section>
+      )}
     </div>
   );
 }

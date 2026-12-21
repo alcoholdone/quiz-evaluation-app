@@ -12,6 +12,22 @@ export interface FirebaseClientBundle {
 }
 
 let cachedBundlePromise: Promise<FirebaseClientBundle> | null = null;
+let cachedBundle: FirebaseClientBundle | null = null;
+
+/**
+ * Returns the already-initialized Firebase bundle synchronously, or null if not ready yet.
+ * Lets click handlers call signInWithPopup() within the same user gesture (iPad Safari safe).
+ */
+export function getCachedFirebaseClient(): FirebaseClientBundle | null {
+  return cachedBundle;
+}
+
+/**
+ * Begins loading the Firebase SDK chunks in the background without blocking initial render.
+ */
+export function preloadFirebaseClient(): void {
+  void getFirebaseClient().catch(() => undefined);
+}
 
 /**
  * Lazily initializes Firebase v12 modular SDK with Firestore persistent offline cache.
@@ -57,7 +73,9 @@ export function getFirebaseClient(): Promise<FirebaseClientBundle> {
       db = firestoreMod.getFirestore(app);
     }
 
-    return { app, auth, db, authMod, firestoreMod };
+    const bundle: FirebaseClientBundle = { app, auth, db, authMod, firestoreMod };
+    cachedBundle = bundle;
+    return bundle;
   })();
 
   return cachedBundlePromise;

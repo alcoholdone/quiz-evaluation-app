@@ -12,7 +12,12 @@ import {
   STORAGE_KEYS,
   sanitizeCustomDictationSets,
 } from '@/services/storage';
-import { getFirebaseClient } from './client';
+import {
+  type FirebaseClientBundle,
+  getCachedFirebaseClient,
+  getFirebaseClient,
+  preloadFirebaseClient,
+} from './client';
 
 export interface CloudUser {
   uid: string;
@@ -56,16 +61,51 @@ function setAuthHint(signedIn: boolean): void {
   }
 }
 
-export async function signInWithGoogle(): Promise<CloudUser> {
-  const { auth, authMod } = await getFirebaseClient();
+export function preloadFirebaseSync(): void {
+  preloadFirebaseClient();
+}
+
+function getAuthErrorCode(err: unknown): string | null {
+  if (typeof err === 'object' && err !== null && 'code' in err) {
+    const code = (err as { code?: unknown }).code;
+    return typeof code === 'string' ? code : null;
+  }
+  return null;
+}
+
+function invokeGoogleSignIn(bundle: FirebaseClientBundle): Promise<CloudUser | null> {
+  const { auth, authMod } = bundle;
   const provider = new authMod.GoogleAuthProvider();
-  const cred = await authMod.signInWithPopup(auth, provider);
-  setAuthHint(true);
-  return {
-    uid: cred.user.uid,
-    email: cred.user.email,
-    displayName: cred.user.displayName,
-  };
+  return authMod
+    .signInWithPopup(auth, provider)
+    .then((cred) => {
+      setAuthHint(true);
+      return {
+        uid: cred.user.uid,
+        email: cred.user.email,
+        displayName: cred.user.displayName,
+      };
+    })
+    .catch(async (err: unknown) => {
+      const code = getAuthErrorCode(err);
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment'
+      ) {
+        await authMod.signInWithRedirect(auth, provider);
+        return null;
+      }
+      throw err;
+    });
+}
+
+export function signInWithGoogle(): Promise<CloudUser | null> {
+  // Stay synchronous with the user tap when Firebase is already preloaded (iPad Safari safe).
+  const cached = getCachedFirebaseClient();
+  if (cached) {
+    return invokeGoogleSignIn(cached);
+  }
+  return getFirebaseClient().then((bundle) => invokeGoogleSignIn(bundle));
 }
 
 export async function signOutFromCloud(): Promise<void> {
@@ -78,6 +118,7 @@ export async function subscribeToAuthState(
   callback: (user: CloudUser | null) => void,
 ): Promise<() => void> {
   const { auth, authMod } = await getFirebaseClient();
+  void authMod.getRedirectResult(auth).catch(() => undefined);
   return authMod.onAuthStateChanged(auth, (user) => {
     setAuthHint(Boolean(user));
     callback(toCloudUser(user));
@@ -211,36 +252,92 @@ export async function pullAndSyncFamily(
       // Legacy doc may not exist or be empty — proceed with local data.
     }
 
-    await firestoreMod.setDoc(familyRef, {
-      ownerUid: uid,
-      memberUids: [uid],
-      activeProfileId: localState.activeProfileId,
-      createdAt: now,
-      updatedAt: now,
-    });
+    const writes: Array<{
+      ref: ReturnType<typeof firestoreMod.doc>;
+      data: Record<string, unknown>;
+    }> = [
+      {
+        ref: familyRef,
+        data: {
+          ownerUid: uid,
+          memberUids: [uid],
+          activeProfileId: localState.activeProfileId,
+          createdAt: now,
+          updatedAt: now,
+        },
+      },
+    ];
 
     for (const profile of Object.values(mergedProfiles)) {
-      await pushProfileDoc(uid, profile);
+      writes.push({
+        ref: firestoreMod.doc(db, 'families', uid, 'profiles', profile.id),
+        data: buildProfilePayload(profile),
+      });
       for (const entries of Object.values(profile.data.historyByTarget)) {
         for (const entry of entries) {
-          await pushAttemptDoc(uid, profile.id, { kind: 'quiz', ...entry });
+          writes.push({
+            ref: firestoreMod.doc(
+              db,
+              'families',
+              uid,
+              'profiles',
+              profile.id,
+              'attempts',
+              entry.id,
+            ),
+            data: {
+              kind: 'quiz',
+              unitOrExamId: entry.unitOrExamId,
+              mode: entry.mode,
+              score: Math.max(0, Math.round(entry.score)),
+              correctCount: Math.max(0, Math.round(entry.correctCount)),
+              total: Math.max(1, Math.round(entry.total)),
+              durationSec: Math.max(0, Math.round(entry.durationSec)),
+              starsEarned: Math.max(0, Math.round(entry.starsEarned)),
+              isFinalTest: entry.isFinalTest,
+              dateLabel: entry.dateLabel,
+              timestamp: entry.timestamp,
+            },
+          });
         }
       }
       for (const d of profile.data.dictationHistory) {
-        await pushAttemptDoc(uid, profile.id, {
-          kind: 'dictation',
-          id: d.id,
-          unitOrExamId: d.unitId,
-          roundId: d.roundId,
-          score: d.score,
-          total: d.total,
-          dateLabel: d.dateLabel,
-          timestamp: d.timestamp,
+        writes.push({
+          ref: firestoreMod.doc(db, 'families', uid, 'profiles', profile.id, 'attempts', d.id),
+          data: {
+            kind: 'dictation',
+            unitOrExamId: d.unitId,
+            roundId: d.roundId,
+            score: Math.max(0, Math.round(d.score)),
+            total: Math.max(1, Math.round(d.total)),
+            dateLabel: d.dateLabel,
+            timestamp: d.timestamp,
+          },
         });
       }
       for (const r of profile.data.redeemLog) {
-        await pushRedeemDoc(uid, profile.id, r);
+        writes.push({
+          ref: firestoreMod.doc(db, 'families', uid, 'profiles', profile.id, 'redeemLog', r.id),
+          data: {
+            stars: Math.max(1, Math.round(r.stars)),
+            baht: Math.max(0, r.baht),
+            rate: Math.max(0.01, r.rate),
+            item: r.item.slice(0, 100),
+            paid: r.paid,
+            dateLabel: r.dateLabel,
+            timestamp: r.timestamp,
+          },
+        });
       }
+    }
+
+    const BATCH_LIMIT = 400;
+    for (let i = 0; i < writes.length; i += BATCH_LIMIT) {
+      const batch = firestoreMod.writeBatch(db);
+      for (const w of writes.slice(i, i + BATCH_LIMIT)) {
+        batch.set(w.ref, w.data);
+      }
+      await batch.commit();
     }
 
     return {
@@ -249,19 +346,30 @@ export async function pullAndSyncFamily(
     };
   }
 
-  // Existing v2 family doc → merge remote profiles, attempts & redeem logs with local state
+  // Existing v2 family doc → fetch all profiles' attempts & redeem logs in parallel
   const profilesCol = firestoreMod.collection(db, 'families', uid, 'profiles');
   const profilesSnap = await firestoreMod.getDocs(profilesCol);
   const nextProfiles: Record<string, ChildProfile> = { ...localState.profiles };
 
-  for (const pDoc of profilesSnap.docs) {
+  const fetched = await Promise.all(
+    profilesSnap.docs.map(async (pDoc) => {
+      const [attemptsSnap, redeemSnap] = await Promise.all([
+        firestoreMod.getDocs(
+          firestoreMod.collection(db, 'families', uid, 'profiles', pDoc.id, 'attempts'),
+        ),
+        firestoreMod.getDocs(
+          firestoreMod.collection(db, 'families', uid, 'profiles', pDoc.id, 'redeemLog'),
+        ),
+      ]);
+      return { pDoc, attemptsSnap, redeemSnap };
+    }),
+  );
+
+  for (const { pDoc, attemptsSnap, redeemSnap } of fetched) {
     const raw = pDoc.data() as Record<string, unknown>;
     const localProfile = nextProfiles[pDoc.id];
     const baseData = localProfile?.data ?? { ...DEFAULT_PERSISTED_STATE };
 
-    const attemptsSnap = await firestoreMod.getDocs(
-      firestoreMod.collection(db, 'families', uid, 'profiles', pDoc.id, 'attempts'),
-    );
     const historyByTarget: Record<string, QuizHistoryEntry[]> = { ...baseData.historyByTarget };
     const dictationHistory: DictationHistoryEntry[] = [...baseData.dictationHistory];
     const seenDictIds = new Set(dictationHistory.map((d) => d.id));
@@ -303,9 +411,6 @@ export async function pullAndSyncFamily(
     }
     dictationHistory.sort((x, y) => y.timestamp - x.timestamp);
 
-    const redeemSnap = await firestoreMod.getDocs(
-      firestoreMod.collection(db, 'families', uid, 'profiles', pDoc.id, 'redeemLog'),
-    );
     const redeemLog: RedeemLogEntry[] = [...baseData.redeemLog];
     const seenRedeemIds = new Set(redeemLog.map((r) => r.id));
     for (const rDoc of redeemSnap.docs) {

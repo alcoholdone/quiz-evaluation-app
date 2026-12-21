@@ -8,7 +8,7 @@ import {
   ShieldCheck,
   Trash2,
 } from 'lucide-react';
-import { type FormEvent, useId, useState } from 'react';
+import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { useAppStore } from '@/app/store';
 import { exportBackupJson } from '@/services/storage';
 import { cn } from '@/shared/lib/cn';
@@ -43,6 +43,19 @@ export function ProfilesPage() {
 
   const nameId = useId();
   const gradeId = useId();
+  const syncModRef = useRef<typeof import('@/services/firebase/sync') | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void import('@/services/firebase/sync').then((mod) => {
+      if (!active) return;
+      syncModRef.current = mod;
+      mod.preloadFirebaseSync();
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const profileList = Object.values(profiles).sort((a, b) => a.createdAt - b.createdAt);
 
@@ -58,21 +71,39 @@ export function ProfilesPage() {
     pushToast(`สร้างและสลับไปโปรไฟล์ "${trimmed}" แล้ว`, 'ok');
   };
 
-  const handleSignIn = async () => {
+  const handleSignIn = () => {
     setSyncStatus('connecting');
-    try {
-      const mod = await import('@/services/firebase/sync');
-      const user = await mod.signInWithGoogle();
-      setAuthUser(user);
-      setSyncStatus('syncing');
-      const merged = await mod.pullAndSyncFamily(user.uid, getPersistedSnapshot());
-      applyRemoteFamilySnapshot(merged);
-      setSyncStatus('synced');
-      pushToast(`เข้าสู่ระบบและซิงค์ข้อมูลเรียบร้อย (${user.email ?? 'Google'})`, 'ok');
-    } catch {
-      setSyncStatus('error');
-      pushToast('เข้าสู่ระบบหรือซิงค์ไม่สำเร็จ กรุณาลองอีกครั้ง', 'warn');
+    const run = (mod: typeof import('@/services/firebase/sync')) => {
+      void mod
+        .signInWithGoogle()
+        .then(async (user) => {
+          if (!user) return; // Redirect login will complete after page reload.
+          setAuthUser(user);
+          setSyncStatus('syncing');
+          const merged = await mod.pullAndSyncFamily(user.uid, getPersistedSnapshot());
+          applyRemoteFamilySnapshot(merged);
+          setSyncStatus('synced');
+          pushToast(`เข้าสู่ระบบและซิงค์ข้อมูลเรียบร้อย (${user.email ?? 'Google'})`, 'ok');
+        })
+        .catch(() => {
+          setSyncStatus('error');
+          pushToast('เข้าสู่ระบบหรือซิงค์ไม่สำเร็จ กรุณาลองอีกครั้ง', 'warn');
+        });
+    };
+
+    if (syncModRef.current) {
+      run(syncModRef.current);
+      return;
     }
+    void import('@/services/firebase/sync')
+      .then((mod) => {
+        syncModRef.current = mod;
+        run(mod);
+      })
+      .catch(() => {
+        setSyncStatus('error');
+        pushToast('เข้าสู่ระบบหรือซิงค์ไม่สำเร็จ กรุณาลองอีกครั้ง', 'warn');
+      });
   };
 
   const handleManualSync = async () => {
