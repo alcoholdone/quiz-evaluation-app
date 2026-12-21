@@ -179,8 +179,10 @@ describe('content extraction parity with legacy data', () => {
       expect(extracted.meta.accent).toBe(legacyMeta.accent);
       expect(extracted.meta.hasSpecial).toBe(legacyMeta.hasSpecial);
 
-      // Command sentences moved out of words.json into sentences.json
-      const nonCmdLegacyWords = legacyUnit.words.filter((w) => w.type !== 'command');
+      // Command sentences and phrases moved out of words.json into sentences.json
+      const nonCmdLegacyWords = legacyUnit.words.filter(
+        (w) => w.type !== 'command' && w.label !== 'phrase',
+      );
       expect(extracted.wordsFile.words).toHaveLength(nonCmdLegacyWords.length);
 
       for (let i = 0; i < nonCmdLegacyWords.length; i += 1) {
@@ -228,9 +230,9 @@ describe('content extraction parity with legacy data', () => {
       }
     }
 
-    expect(legacyNonCmdWords).toBe(151);
+    expect(legacyNonCmdWords).toBe(150);
     expect(totalSvgs).toBe(90);
-    expect(legacyEmojis).toBe(61);
+    expect(legacyEmojis).toBe(60);
 
     const unit7 = units.find((u) => u.meta.id === 'unit_7');
     const unit8 = units.find((u) => u.meta.id === 'unit_8');
@@ -238,7 +240,7 @@ describe('content extraction parity with legacy data', () => {
     expect(unit8?.wordsFile.words).toHaveLength(21);
 
     const totalAllWords = units.reduce((sum, u) => sum + u.wordsFile.words.length, 0);
-    expect(totalAllWords).toBe(200);
+    expect(totalAllWords).toBe(199);
 
     // Every unit must have valid grammar.json, sentences.json, dictation.json, and exam.json
     for (const u of units) {

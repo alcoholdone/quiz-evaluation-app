@@ -287,17 +287,6 @@
       },
       "label": "n",
       "explanation": "🏬 Store สะกดว่า S - T - O - R - E แปลว่า ร้านค้า เป็นที่ซื้อของต่างๆ จ้า"
-    },
-    {
-      "id": "how-many",
-      "word": "How many",
-      "meaning": "กี่ตัว / จำนวนเท่าไหร่",
-      "media": {
-        "kind": "emoji",
-        "value": "🔢"
-      },
-      "label": "phrase",
-      "explanation": "🔢 How many แปลว่า มีกี่ตัว หรือ จำนวนเท่าไหร่ ใช้ถามจำนวนสิ่งของจ้า"
     }
   ]
 }
