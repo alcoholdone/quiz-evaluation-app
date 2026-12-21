@@ -164,18 +164,3 @@
 .wb-scroll-strip::-webkit-scrollbar {
   display: none;
 }
-
-.wb-select {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  background-image: none;
-}
-
-.wb-select::-ms-expand {
-  display: none;
-}
-
-.wb-select::picker-icon {
-  display: none;
-}

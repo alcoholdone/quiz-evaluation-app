@@ -177,15 +177,14 @@ export function LearnPage() {
           <label htmlFor={unitSelectId}>เปลี่ยนบท:</label>
           <WorkbookSelect
             id={unitSelectId}
+            align="right"
             value={activeUnitId}
-            onChange={(e) => setActiveUnit(e.target.value)}
-          >
-            {units.map((u) => (
-              <option key={u.id} value={u.id}>
-                {u.code}: {u.titleEn}
-              </option>
-            ))}
-          </WorkbookSelect>
+            onChange={(val) => setActiveUnit(val)}
+            options={units.map((u) => ({
+              value: u.id,
+              label: `${u.code}: ${u.titleEn}`,
+            }))}
+          />
         </div>
       </div>
 

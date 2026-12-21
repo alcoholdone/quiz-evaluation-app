@@ -155,46 +155,36 @@ export function DashboardPage() {
         </div>
         <WorkbookSelect
           aria-label="เลือกบทหรือชุดสอบที่ต้องการดูรายงาน"
+          align="right"
           value={targetId}
-          onChange={(e) => setTargetId(e.target.value)}
-        >
-          <optgroup label="ฝึกผสมรายบท">
-            {units.map((u) => {
+          onChange={(val) => setTargetId(val)}
+          options={[
+            ...units.map((u) => {
               const count = historyByTarget[u.id]?.length ?? 0;
-              return (
-                <option key={u.id} value={u.id}>
-                  {u.code}: {u.titleEn}
-                  {count > 0 ? ` (${count} ครั้ง)` : ''}
-                </option>
-              );
-            })}
-          </optgroup>
-          {unitExams.length > 0 && (
-            <optgroup label="สอบท้ายบท">
-              {unitExams.map((ex) => {
-                const count = historyByTarget[ex.id]?.length ?? 0;
-                return (
-                  <option key={ex.id} value={ex.id}>
-                    {ex.title}
-                    {count > 0 ? ` (${count} ครั้ง)` : ''}
-                  </option>
-                );
-              })}
-            </optgroup>
-          )}
-          {termExamsWithHistory.length > 0 && (
-            <optgroup label="ข้อสอบรวมเดิม (มีประวัติ)">
-              {termExamsWithHistory.map((ex) => {
-                const count = historyByTarget[ex.id]?.length ?? 0;
-                return (
-                  <option key={ex.id} value={ex.id}>
-                    {ex.title} ({count} ครั้ง)
-                  </option>
-                );
-              })}
-            </optgroup>
-          )}
-        </WorkbookSelect>
+              return {
+                group: 'ฝึกผสมรายบท',
+                value: u.id,
+                label: `${u.code}: ${u.titleEn}${count > 0 ? ` (${count} ครั้ง)` : ''}`,
+              };
+            }),
+            ...unitExams.map((ex) => {
+              const count = historyByTarget[ex.id]?.length ?? 0;
+              return {
+                group: 'สอบท้ายบท',
+                value: ex.id,
+                label: `${ex.title}${count > 0 ? ` (${count} ครั้ง)` : ''}`,
+              };
+            }),
+            ...termExamsWithHistory.map((ex) => {
+              const count = historyByTarget[ex.id]?.length ?? 0;
+              return {
+                group: 'ข้อสอบรวมเดิม (มีประวัติ)',
+                value: ex.id,
+                label: `${ex.title} (${count} ครั้ง)`,
+              };
+            }),
+          ]}
+        />
       </div>
 
       <fieldset aria-label="หัวข้อรายงาน" className="flex flex-wrap gap-1.5">

@@ -31,9 +31,6 @@ export const Route = createRootRoute({
 function RootLayout() {
   const isOnline = useOnlineStatus();
   const activeUnitId = useAppStore((s) => s.activeUnitId);
-  const activeProfileId = useAppStore((s) => s.activeProfileId);
-  const profiles = useAppStore((s) => s.profiles);
-  const syncStatus = useAppStore((s) => s.syncStatus);
   const pwaUpdateReady = useAppStore((s) => s.pwaUpdateReady);
   const totalStars = useAppStore((s) => s.totalStars);
   const toasts = useAppStore((s) => s.toasts);
@@ -76,11 +73,6 @@ function RootLayout() {
     ? `${meta.code}: ${meta.titleEn} · ${meta.titleTh}`
     : 'Workbook Vol. 1';
 
-  const activeProfile = profiles[activeProfileId];
-  const activeProfileLabel = activeProfile
-    ? `${activeProfile.avatar} ${activeProfile.name}`
-    : '🎒 โปรไฟล์';
-
   const handleTestVoice = () => {
     const result = testAndResetVoice();
     pushToast(result.message, result.ok ? 'ok' : 'warn');
@@ -89,8 +81,6 @@ function RootLayout() {
   return (
     <WorkbookShell
       activeUnitLabel={activeUnitLabel}
-      activeProfileLabel={activeProfileLabel}
-      syncStatus={syncStatus}
       isOnline={isOnline}
       pwaUpdateReady={pwaUpdateReady}
       totalStars={totalStars}

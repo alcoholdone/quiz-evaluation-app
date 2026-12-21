@@ -102,15 +102,14 @@ export function VocabManagerPage() {
         </div>
         <WorkbookSelect
           aria-label="เลือกบทเรียนที่ต้องการจัดการคำศัพท์"
+          align="right"
           value={unitId}
-          onChange={(e) => setUnitId(e.target.value)}
-        >
-          {units.map((u) => (
-            <option key={u.id} value={u.id}>
-              {u.code}: {u.titleEn}
-            </option>
-          ))}
-        </WorkbookSelect>
+          onChange={(val) => setUnitId(val)}
+          options={units.map((u) => ({
+            value: u.id,
+            label: `${u.code}: ${u.titleEn}`,
+          }))}
+        />
       </div>
 
       <section className="wb-card rounded-lg p-4 sm:p-5">
@@ -156,14 +155,15 @@ export function VocabManagerPage() {
               fullWidth
               selectSize="md"
               value={label}
-              onChange={(e) => setLabel(e.target.value as WordLabel)}
-            >
-              <option value="n">คำนาม (n.)</option>
-              <option value="v">คำกริยา (v.)</option>
-              <option value="adj">คำคุณศัพท์ (adj.)</option>
-              <option value="prep">คำบุพบท (prep.)</option>
-              <option value="phrase">วลี (phrase)</option>
-            </WorkbookSelect>
+              onChange={(val) => setLabel(val as WordLabel)}
+              options={[
+                { value: 'n', label: 'คำนาม (n.)' },
+                { value: 'v', label: 'คำกริยา (v.)' },
+                { value: 'adj', label: 'คำคุณศัพท์ (adj.)' },
+                { value: 'prep', label: 'คำบุพบท (prep.)' },
+                { value: 'phrase', label: 'วลี (phrase)' },
+              ]}
+            />
           </div>
 
           <div className="space-y-1">

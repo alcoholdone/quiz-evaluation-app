@@ -153,15 +153,12 @@ export function CustomDictationBuilderDialog({
               id={unitFilterId}
               fullWidth
               value={unitFilter}
-              onChange={(e) => setUnitFilter(e.target.value)}
-            >
-              <option value="all">ทุกบทเรียน</option>
-              {unitOptions.map(([id, code]) => (
-                <option key={id} value={id}>
-                  {code}
-                </option>
-              ))}
-            </WorkbookSelect>
+              onChange={(val) => setUnitFilter(val)}
+              options={[
+                { value: 'all', label: 'ทุกบทเรียน' },
+                ...unitOptions.map(([id, code]) => ({ value: id, label: code })),
+              ]}
+            />
           </div>
 
           <div className="space-y-1">

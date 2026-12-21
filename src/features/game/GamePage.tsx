@@ -73,25 +73,26 @@ export function GamePage() {
     <div className="flex flex-wrap items-center gap-2 text-xs">
       <WorkbookSelect
         aria-label="เลือกบทเรียน"
+        align="left"
         value={activeUnitId}
-        onChange={(e) => setActiveUnit(e.target.value)}
-      >
-        {units.map((u) => (
-          <option key={u.id} value={u.id}>
-            {u.code}: {u.titleEn}
-          </option>
-        ))}
-      </WorkbookSelect>
+        onChange={(val) => setActiveUnit(val)}
+        options={units.map((u) => ({
+          value: u.id,
+          label: `${u.code}: ${u.titleEn}`,
+        }))}
+      />
 
       <WorkbookSelect
         aria-label="จำนวนข้อ"
-        value={questionCount}
-        onChange={(e) => setQuestionCount(Number(e.target.value))}
-      >
-        <option value={10}>10 ข้อ</option>
-        <option value={15}>15 ข้อ</option>
-        <option value={20}>20 ข้อ</option>
-      </WorkbookSelect>
+        align="right"
+        value={String(questionCount)}
+        onChange={(val) => setQuestionCount(Number(val))}
+        options={[
+          { value: '10', label: '10 ข้อ' },
+          { value: '15', label: '15 ข้อ' },
+          { value: '20', label: '20 ข้อ' },
+        ]}
+      />
     </div>
   );
 
