@@ -112,7 +112,7 @@
           "letter": "O",
           "targets": [
             { "word": "pot", "meaning": "หม้อ", "media": { "kind": "emoji", "value": "🍲" } },
-            { "word": "top", "meaning": "ลูกข่าง", "media": { "kind": "emoji", "value": "🪀" } }
+            { "word": "top", "meaning": "ลูกข่าง", "media": { "kind": "emoji", "value": "🌀" } }
           ],
           "distractors": [
             { "word": "fish", "meaning": "ปลา", "media": { "kind": "emoji", "value": "🐟" } },

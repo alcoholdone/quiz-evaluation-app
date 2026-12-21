@@ -241,8 +241,8 @@
       "meaning": "ลูกข่าง",
       "label": "n",
       "phonicsLetter": "O",
-      "media": { "kind": "emoji", "value": "🪀" },
-      "explanation": "🪀 top สะกดว่า t - o - p แปลว่า ลูกข่าง ฝึกเสียง Phonics Oo"
+      "media": { "kind": "svg", "file": "top.svg" },
+      "explanation": "🌀 top สะกดว่า t - o - p แปลว่า ลูกข่าง ฝึกเสียง Phonics Oo"
     }
   ]
 }
