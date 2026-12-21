@@ -105,7 +105,7 @@ function StudyWordCard({ word, unitSlug }: { word: WordEntry; unitSlug: string }
       <div className="flex items-center gap-3">
         <button
           type="button"
-          onClick={() => spellAndSpeak(word, { rate: 0.8, onStateChange: setSpeechState })}
+          onClick={() => spellAndSpeak(word, { onStateChange: setSpeechState })}
           aria-label={`ฟังและสะกดคำว่า ${word.word}`}
           className="wb-btn flex h-16 w-16 shrink-0 items-center justify-center rounded-md bg-[#F7F3EA] p-1.5"
         >
@@ -153,7 +153,7 @@ function StudyWordCard({ word, unitSlug }: { word: WordEntry; unitSlug: string }
 
       <button
         type="button"
-        onClick={() => spellAndSpeak(word, { rate: 0.8, onStateChange: setSpeechState })}
+        onClick={() => spellAndSpeak(word, { onStateChange: setSpeechState })}
         className="wb-btn inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded bg-sage px-2.5 py-1.5 text-xs font-semibold text-paper"
       >
         <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />

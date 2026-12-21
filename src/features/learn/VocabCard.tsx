@@ -37,15 +37,14 @@ export function VocabCard({ word, unitSlug, isWeak, onPracticeSpelling }: VocabC
   const spellableChars = chars.filter((ch) => !isSeparatorChar(ch));
   const qa = getSentenceQA(word);
 
-  const handlePlay = (rate: number) => {
+  const handlePlay = () => {
     spellAndSpeak(word, {
-      rate,
       onStateChange: setSpeechState,
     });
   };
 
   const handleLetterClick = (index: number, letter: string) => {
-    speakEN(letter.toLowerCase(), 0.55);
+    speakEN(letter.toLowerCase(), 0.48);
     setTappedLetterIdx(index);
     setTimeout(() => {
       setTappedLetterIdx((prev) => (prev === index ? null : prev));
@@ -92,7 +91,7 @@ export function VocabCard({ word, unitSlug, isWeak, onPracticeSpelling }: VocabC
         <div className="flex items-center gap-3.5">
           <button
             type="button"
-            onClick={() => handlePlay(0.8)}
+            onClick={handlePlay}
             aria-label={`ฟังคำว่า ${word.word} และสะกดทีละตัว`}
             className="wb-btn flex h-20 w-20 shrink-0 items-center justify-center rounded-md bg-[#F7F3EA] p-2"
           >
@@ -109,7 +108,7 @@ export function VocabCard({ word, unitSlug, isWeak, onPracticeSpelling }: VocabC
               <button
                 type="button"
                 lang="en"
-                onClick={() => handlePlay(0.8)}
+                onClick={handlePlay}
                 className={cn(
                   'font-display text-left text-xl font-semibold leading-snug text-ink-strong',
                   speechState.phase === 'word' && 'underline decoration-sage decoration-2',
@@ -197,7 +196,7 @@ export function VocabCard({ word, unitSlug, isWeak, onPracticeSpelling }: VocabC
         <div className={cn('mt-auto grid gap-2', isCommand ? 'grid-cols-1' : 'grid-cols-2')}>
           <button
             type="button"
-            onClick={() => handlePlay(0.8)}
+            onClick={handlePlay}
             className="wb-btn inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md bg-sage px-2.5 py-2 text-xs font-semibold text-paper"
           >
             <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />

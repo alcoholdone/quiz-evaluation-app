@@ -142,23 +142,14 @@ export function SpellingPracticeDialog({ word, unitSlug, onClose }: SpellingPrac
             </div>
             <div className="min-w-0 flex-1 space-y-2">
               <div className="text-lg font-bold text-ink-strong">{word.meaning}</div>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => speakEN(word.word, 0.8)}
-                  className="wb-btn inline-flex min-h-9 items-center gap-1 rounded bg-sage px-3 py-1 text-xs font-semibold text-paper"
-                >
-                  <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  ฟังคำศัพท์
-                </button>
-                <button
-                  type="button"
-                  onClick={() => speakEN(word.word, 0.45)}
-                  className="wb-btn inline-flex min-h-9 items-center gap-1 rounded bg-desk px-3 py-1 text-xs font-semibold text-ink-strong"
-                >
-                  ฟังช้าๆ
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => speakEN(word.word, 0.78)}
+                className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded bg-sage px-3.5 py-1.5 text-xs font-semibold text-paper"
+              >
+                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                ฟังคำศัพท์
+              </button>
             </div>
           </div>
 

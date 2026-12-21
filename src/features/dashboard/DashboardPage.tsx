@@ -38,7 +38,7 @@ function buildRecommendations(skills: Readonly<Record<string, SkillScore>>): str
     tips.push(`จับคู่ความหมาย (${match}%): ทบทวนคำแปลไทยคู่กับภาพการ์ดในหมวดคำที่ต้องทบทวน`);
   }
   if (spelling !== null && spelling < 75) {
-    tips.push(`ฝึกสะกดคำ (${spelling}%): ใช้โหมด "สะกดช้าๆ" และหน้าต่างฝึกเรียงตัวอักษรในแต่ละคำ`);
+    tips.push(`ฝึกสะกดคำ (${spelling}%): ใช้ปุ่ม "ฟัง+สะกด" และหน้าต่างฝึกเรียงตัวอักษรในแต่ละคำ`);
   }
   if (qa !== null && qa < 75) {
     tips.push(`ฝึกถาม-ตอบประโยค (${qa}%): ลองสลับบทบาทถามคำถาม What's this? / Where's the ball?`);

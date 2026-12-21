@@ -217,7 +217,7 @@ export interface SpellAndSpeakOptions {
 export function spellAndSpeak(item: SpellAndSpeakItem, options: SpellAndSpeakOptions = {}): void {
   if (!supportsSpeech()) return;
 
-  const rate = options.rate ?? 0.8;
+  const rate = options.rate ?? 0.72;
   const onStateChange = options.onStateChange;
 
   stopAllSpeech();
@@ -240,7 +240,7 @@ export function spellAndSpeak(item: SpellAndSpeakItem, options: SpellAndSpeakOpt
   };
 
   const letterCount = item.word.split('').filter((c) => !isSeparatorChar(c)).length;
-  const estimatedMs = Math.round((letterCount * 700 + 2400) / (rate || 0.8));
+  const estimatedMs = Math.round((letterCount * 950 + 2800) / (rate || 0.72));
   const cleanupTimer = scheduleSpeechTimer(finish, estimatedMs);
 
   const queueAll = () => {
@@ -260,7 +260,7 @@ export function spellAndSpeak(item: SpellAndSpeakItem, options: SpellAndSpeakOpt
       for (let i = 0; i < chars.length; i += 1) {
         const ch = chars[i] ?? '';
         if (isSeparatorChar(ch)) continue;
-        const u = makeUtterance(ch.toLowerCase(), 'en-US', rate * 0.7);
+        const u = makeUtterance(ch.toLowerCase(), 'en-US', Math.max(0.42, rate * 0.62));
         if (!u) continue;
         u.onstart = () => {
           if (currentSpeechToken !== token) {
