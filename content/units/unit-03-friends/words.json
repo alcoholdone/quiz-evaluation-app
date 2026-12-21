@@ -298,50 +298,6 @@
       },
       "label": "phrase",
       "explanation": "🔢 How many แปลว่า มีกี่ตัว หรือ จำนวนเท่าไหร่ ใช้ถามจำนวนสิ่งของจ้า"
-    },
-    {
-      "id": "cmd-look-at-the-toys",
-      "word": "Look at the toys!",
-      "meaning": "มองดูของเล่นสิ!",
-      "media": {
-        "kind": "emoji",
-        "value": "👀"
-      },
-      "type": "command",
-      "explanation": "👀 Look at the toys! แปลว่า มองดูของเล่นสิ! ใช้ชวนเพื่อนๆ มาดูของเล่นด้วยกันจ้า"
-    },
-    {
-      "id": "cmd-they-are-tigers",
-      "word": "They are tigers.",
-      "meaning": "พวกมันคือเสือ",
-      "media": {
-        "kind": "emoji",
-        "value": "🐯"
-      },
-      "type": "command",
-      "explanation": "🐯 They are tigers. แปลว่า พวกมันคือเสือ ใช้บอกว่าสิ่งที่เห็นเป็นเสือหลายตัวจ้า"
-    },
-    {
-      "id": "cmd-how-many-ducks",
-      "word": "How many ducks?",
-      "meaning": "มีเป็ดกี่ตัว?",
-      "media": {
-        "kind": "emoji",
-        "value": "🦆"
-      },
-      "type": "command",
-      "explanation": "🦆 How many ducks? แปลว่า มีเป็ดกี่ตัว? ใช้ถามจำนวนเป็ดที่เราเห็นจ้า"
-    },
-    {
-      "id": "cmd-two-ducks",
-      "word": "Two ducks!",
-      "meaning": "เป็ดสองตัว!",
-      "media": {
-        "kind": "emoji",
-        "value": "🦆"
-      },
-      "type": "command",
-      "explanation": "🦆 Two ducks! แปลว่า เป็ดสองตัว! เป็นคำตอบที่บอกจำนวนเป็ดจ้า"
     }
   ]
 }

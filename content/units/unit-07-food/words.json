@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_7",
+  "words": [
+    {
+      "id": "hungry",
+      "word": "hungry",
+      "meaning": "หิว",
+      "label": "adj",
+      "syllable": "hun-gry",
+      "media": { "kind": "emoji", "value": "😋" },
+      "explanation": "😋 hungry สะกดว่า h - u - n - g - r - y แปลว่า หิว เช่น I'm hungry. (ฉันหิวแล้ว)"
+    },
+    {
+      "id": "thirsty",
+      "word": "thirsty",
+      "meaning": "กระหายน้ำ",
+      "label": "adj",
+      "syllable": "thirst-y",
+      "media": { "kind": "emoji", "value": "🥤" },
+      "explanation": "🥤 thirsty สะกดว่า t - h - i - r - s - t - y แปลว่า กระหายน้ำ เช่น I'm thirsty. (ฉันหิวน้ำ)"
+    },
+    {
+      "id": "welcome",
+      "word": "welcome",
+      "meaning": "ยินดีต้อนรับ",
+      "label": "adj",
+      "syllable": "wel-come",
+      "media": { "kind": "emoji", "value": "🤗" },
+      "explanation": "🤗 welcome สะกดว่า w - e - l - c - o - m - e แปลว่า ยินดีต้อนรับ ใช้ตอบกลับคำขอบคุณว่า You're welcome."
+    },
+    {
+      "id": "want",
+      "word": "want",
+      "meaning": "ต้องการ",
+      "label": "v",
+      "media": { "kind": "emoji", "value": "🙋" },
+      "explanation": "🙋 want สะกดว่า w - a - n - t แปลว่า ต้องการ เช่น I want a banana. (ฉันต้องการกล้วย)"
+    },
+    {
+      "id": "banana",
+      "word": "banana",
+      "meaning": "กล้วย",
+      "label": "n",
+      "syllable": "ba-na-na",
+      "media": { "kind": "emoji", "value": "🍌" },
+      "explanation": "🍌 banana สะกดว่า b - a - n - a - n - a แปลว่า กล้วย ใช้กับ a → a banana"
+    },
+    {
+      "id": "soda",
+      "word": "soda",
+      "meaning": "น้ำอัดลม",
+      "label": "n",
+      "syllable": "so-da",
+      "media": { "kind": "emoji", "value": "🥤" },
+      "explanation": "🥤 soda สะกดว่า s - o - d - a แปลว่า น้ำอัดลม"
+    },
+    {
+      "id": "milkshake",
+      "word": "milkshake",
+      "meaning": "นมปั่น",
+      "label": "n",
+      "syllable": "milk-shake",
+      "media": { "kind": "emoji", "value": "🥛" },
+      "explanation": "🥛 milkshake สะกดว่า m - i - l - k - s - h - a - k - e แปลว่า นมปั่น"
+    },
+    {
+      "id": "cookie",
+      "word": "cookie",
+      "meaning": "คุกกี้",
+      "label": "n",
+      "syllable": "cook-ie",
+      "media": { "kind": "emoji", "value": "🍪" },
+      "explanation": "🍪 cookie สะกดว่า c - o - o - k - i - e แปลว่า คุกกี้ ใช้กับ a → a cookie"
+    },
+    {
+      "id": "sandwich",
+      "word": "sandwich",
+      "meaning": "แซนด์วิช",
+      "label": "n",
+      "syllable": "sand-wich",
+      "media": { "kind": "emoji", "value": "🥪" },
+      "explanation": "🥪 sandwich สะกดว่า s - a - n - d - w - i - c - h แปลว่า แซนด์วิช ใช้กับ a → a sandwich"
+    },
+    {
+      "id": "salad",
+      "word": "salad",
+      "meaning": "สลัด",
+      "label": "n",
+      "syllable": "sal-ad",
+      "media": { "kind": "emoji", "value": "🥗" },
+      "explanation": "🥗 salad สะกดว่า s - a - l - a - d แปลว่า สลัด"
+    },
+    {
+      "id": "egg",
+      "word": "egg",
+      "meaning": "ไข่",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🥚" },
+      "explanation": "🥚 egg สะกดว่า e - g - g แปลว่า ไข่ ขึ้นต้นด้วยเสียงสระ e ใช้ an → an egg"
+    },
+    {
+      "id": "orange",
+      "word": "orange",
+      "meaning": "ส้ม",
+      "label": "n",
+      "syllable": "or-ange",
+      "media": { "kind": "emoji", "value": "🍊" },
+      "explanation": "🍊 orange สะกดว่า o - r - a - n - g - e แปลว่า ส้ม ขึ้นต้นด้วยเสียงสระ o ใช้ an → an orange"
+    },
+    {
+      "id": "chicken",
+      "word": "chicken",
+      "meaning": "ไก่",
+      "label": "n",
+      "syllable": "chick-en",
+      "media": { "kind": "emoji", "value": "🍗" },
+      "explanation": "🍗 chicken สะกดว่า c - h - i - c - k - e - n แปลว่า ไก่ (เนื้อไก่)"
+    },
+    {
+      "id": "fish",
+      "word": "fish",
+      "meaning": "ปลา",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🐟" },
+      "explanation": "🐟 fish สะกดว่า f - i - s - h แปลว่า ปลา"
+    },
+    {
+      "id": "pizza",
+      "word": "pizza",
+      "meaning": "พิซซ่า",
+      "label": "n",
+      "syllable": "piz-za",
+      "media": { "kind": "emoji", "value": "🍕" },
+      "explanation": "🍕 pizza สะกดว่า p - i - z - z - a แปลว่า พิซซ่า"
+    },
+    {
+      "id": "bread",
+      "word": "bread",
+      "meaning": "ขนมปัง",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🍞" },
+      "explanation": "🍞 bread สะกดว่า b - r - e - a - d แปลว่า ขนมปัง"
+    },
+    {
+      "id": "rice",
+      "word": "rice",
+      "meaning": "ข้าว",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🍚" },
+      "explanation": "🍚 rice สะกดว่า r - i - c - e แปลว่า ข้าว"
+    },
+    {
+      "id": "milk",
+      "word": "milk",
+      "meaning": "นม",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🥛" },
+      "explanation": "🥛 milk สะกดว่า m - i - l - k แปลว่า นม"
+    },
+    {
+      "id": "cake",
+      "word": "cake",
+      "meaning": "เค้ก",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🍰" },
+      "explanation": "🍰 cake สะกดว่า c - a - k - e แปลว่า เค้ก"
+    },
+    {
+      "id": "ice-cream",
+      "word": "ice cream",
+      "meaning": "ไอศกรีม",
+      "label": "n",
+      "syllable": "ice-cream",
+      "media": { "kind": "emoji", "value": "🍦" },
+      "explanation": "🍦 ice cream แปลว่า ไอศกรีม ของหวานเย็นๆ อร่อยมาก"
+    },
+    {
+      "id": "wash",
+      "word": "wash",
+      "meaning": "ล้าง",
+      "label": "v",
+      "media": { "kind": "emoji", "value": "🧼" },
+      "explanation": "🧼 wash สะกดว่า w - a - s - h แปลว่า ล้าง เช่น Wash your hands."
+    },
+    {
+      "id": "eat",
+      "word": "eat",
+      "meaning": "กิน",
+      "label": "v",
+      "media": { "kind": "emoji", "value": "🍽️" },
+      "explanation": "🍽️ eat สะกดว่า e - a - t แปลว่า กิน เช่น Eat pizza."
+    },
+    {
+      "id": "drink",
+      "word": "drink",
+      "meaning": "ดื่ม",
+      "label": "v",
+      "media": { "kind": "emoji", "value": "🧃" },
+      "explanation": "🧃 drink สะกดว่า d - r - i - n - k แปลว่า ดื่ม เช่น Drink milk."
+    },
+    {
+      "id": "brush",
+      "word": "brush",
+      "meaning": "แปรง",
+      "label": "v",
+      "media": { "kind": "emoji", "value": "🪥" },
+      "explanation": "🪥 brush สะกดว่า b - r - u - s - h แปลว่า แปรง เช่น Brush your teeth."
+    },
+    {
+      "id": "octopus",
+      "word": "octopus",
+      "meaning": "ปลาหมึกยักษ์",
+      "label": "n",
+      "syllable": "oc-to-pus",
+      "phonicsLetter": "O",
+      "media": { "kind": "emoji", "value": "🐙" },
+      "explanation": "🐙 octopus สะกดว่า o - c - t - o - p - u - s แปลว่า ปลาหมึกยักษ์ ฝึกเสียง Phonics Oo"
+    },
+    {
+      "id": "dot",
+      "word": "dot",
+      "meaning": "จุด",
+      "label": "n",
+      "phonicsLetter": "O",
+      "media": { "kind": "emoji", "value": "🔴" },
+      "explanation": "🔴 dot สะกดว่า d - o - t แปลว่า จุด ฝึกเสียง Phonics Oo"
+    },
+    {
+      "id": "pot",
+      "word": "pot",
+      "meaning": "หม้อ",
+      "label": "n",
+      "phonicsLetter": "O",
+      "media": { "kind": "emoji", "value": "🍲" },
+      "explanation": "🍲 pot สะกดว่า p - o - t แปลว่า หม้อ ฝึกเสียง Phonics Oo"
+    },
+    {
+      "id": "top",
+      "word": "top",
+      "meaning": "ลูกข่าง",
+      "label": "n",
+      "phonicsLetter": "O",
+      "media": { "kind": "emoji", "value": "🪀" },
+      "explanation": "🪀 top สะกดว่า t - o - p แปลว่า ลูกข่าง ฝึกเสียง Phonics Oo"
+    }
+  ]
+}

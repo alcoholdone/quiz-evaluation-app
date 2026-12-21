@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_5",
+  "patterns": [
+    {
+      "id": "how-old-are-you",
+      "pattern": "Happy Birthday! How old are you? — I'm ... years old.",
+      "meaningTh": "สุขสันต์วันเกิด! คุณอายุเท่าไหร่? — ฉันอายุ ... ขวบ",
+      "examples": [
+        { "en": "Happy Birthday, Jenny!", "th": "สุขสันต์วันเกิด เจนนี่!" },
+        { "en": "How old are you? I'm seven years old.", "th": "คุณอายุเท่าไหร่? ฉันอายุ 7 ขวบ" }
+      ],
+      "notes": "ถ้าอายุมากกว่า 1 ปี ต้องเติม s ที่ years → years old",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [40, 41] }
+    },
+    {
+      "id": "what-is-it",
+      "pattern": "What is it? — I don't know. / It's a ...",
+      "meaningTh": "มันคืออะไร? — ฉันไม่รู้ / มันคือ ...",
+      "examples": [
+        { "en": "What is it?", "th": "มันคืออะไร?" },
+        { "en": "I don't know. It's a yo-yo.", "th": "ฉันไม่รู้ มันคือลูกดิ่ง (โยโย่)" }
+      ],
+      "notes": "I don't know = ฉันไม่รู้",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [42, 43] }
+    },
+    {
+      "id": "its-adj-noun",
+      "pattern": "It's a/an [adj] [noun].",
+      "meaningTh": "มันคือของชิ้นหนึ่งที่มีลักษณะ ...",
+      "examples": [
+        { "en": "It's a big box.", "th": "มันคือกล่องใบใหญ่" },
+        { "en": "It's an old car.", "th": "มันคือรถคันเก่า" }
+      ],
+      "notes": "สังเกต a/an ดูที่เสียงแรกของคำที่ตามหลัง เช่น big → a big box, old → an old car",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [44, 45] }
+    },
+    {
+      "id": "is-it-a",
+      "pattern": "Is it a ...? — Yes, it is. / No, it isn't.",
+      "meaningTh": "มันคือ ... ใช่ไหม? — ใช่ / ไม่ใช่",
+      "examples": [
+        { "en": "Is it a big box?", "th": "มันคือกล่องใบใหญ่ใช่ไหม?" },
+        { "en": "Yes, it is. / No, it isn't.", "th": "ใช่ / ไม่ใช่" }
+      ],
+      "notes": "ใช้ถามทายสิ่งของที่อยู่ในกล่องของขวัญ",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [44, 45] }
+    },
+    {
+      "id": "phonics-e",
+      "pattern": "Phonics: Ee (egg, bed, pet, peg)",
+      "meaningTh": "ฝึกออกเสียงตัว E เสียงสั้น /e/",
+      "examples": [
+        { "en": "egg, bed, pet, peg", "th": "ไข่, เตียง, สัตว์เลี้ยง, หมุด" }
+      ],
+      "notes": "Ee เสียงสั้นออกเสียงเอะ (เอก/เบด/เพท/เพก)",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [46, 47] }
+    }
+  ]
+}

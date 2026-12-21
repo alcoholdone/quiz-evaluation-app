@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "unit8_exam",
+  "term": 2,
+  "scope": "unit",
+  "examKind": "unit",
+  "unitId": "unit_8",
+  "icon": "🦁",
+  "title": "สอบท้ายบท Unit 8",
+  "subtitle": "Animals + I like / I don't like",
+  "questionCount": 16,
+  "bonusStars": 15,
+  "theme": "unit8",
+  "sections": [
+    {
+      "kind": "vocab-mix",
+      "count": 6,
+      "units": ["unit_8"],
+      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image", "thai_image"]
+    },
+    {
+      "kind": "static-mcq",
+      "count": 6,
+      "skill": "Grammar: Animals & Like",
+      "items": [
+        {
+          "targetWord": { "word": "color", "meaning": "สี", "media": { "kind": "emoji", "value": "🎨" } },
+          "promptEn": "What's your favorite color?",
+          "promptTh": "สีโปรดของคุณคือสีอะไร?",
+          "options": [
+            { "text": "Red.", "isCorrect": true, "meaning": "สีแดง" },
+            { "text": "I'm seven.", "isCorrect": false, "meaning": "ฉันอายุเจ็ดขวบ" },
+            { "text": "It's a cat.", "isCorrect": false, "meaning": "มันคือแมว" }
+          ]
+        },
+        {
+          "targetWord": { "word": "favorite", "meaning": "ชื่นชอบ", "media": { "kind": "emoji", "value": "⭐" } },
+          "promptEn": "Red. ___ — I like blue.",
+          "promptTh": "สีแดง แล้วคุณล่ะ? — ฉันชอบสีน้ำเงิน",
+          "options": [
+            { "text": "What about you?", "isCorrect": true, "meaning": "แล้วคุณล่ะ?" },
+            { "text": "How old are you?", "isCorrect": false, "meaning": "คุณอายุเท่าไหร่?" },
+            { "text": "How's the weather?", "isCorrect": false, "meaning": "อากาศเป็นอย่างไร?" }
+          ]
+        },
+        {
+          "targetWord": { "word": "rabbit", "meaning": "กระต่าย", "media": { "kind": "emoji", "value": "🐰" } },
+          "promptEn": "There's a rabbit. I like ___.",
+          "promptTh": "มีกระต่าย 1 ตัว ฉันชอบกระต่าย (เติม -s)",
+          "options": [
+            { "text": "rabbits", "isCorrect": true, "meaning": "กระต่ายหลายตัว" },
+            { "text": "rabbit", "isCorrect": false, "meaning": "กระต่าย 1 ตัว" },
+            { "text": "a rabbits", "isCorrect": false, "meaning": "ไม่ถูกต้อง" }
+          ]
+        },
+        {
+          "targetWord": { "word": "monkey", "meaning": "ลิง", "media": { "kind": "emoji", "value": "🐵" } },
+          "promptEn": "What do you like? (😊)",
+          "promptTh": "คุณชอบอะไร? (ชอบลิง)",
+          "options": [
+            { "text": "I like monkeys.", "isCorrect": true, "meaning": "ฉันชอบลิง" },
+            { "text": "I don't like monkeys.", "isCorrect": false, "meaning": "ฉันไม่ชอบลิง" },
+            { "text": "It's a monkey.", "isCorrect": false, "meaning": "มันคือลิง" }
+          ]
+        },
+        {
+          "targetWord": { "word": "lion", "meaning": "สิงโต", "media": { "kind": "emoji", "value": "🦁" } },
+          "promptEn": "I like monkeys. I ___ lions.",
+          "promptTh": "ฉันชอบลิง ฉันไม่ชอบสิงโต",
+          "options": [
+            { "text": "don't like", "isCorrect": true, "meaning": "ไม่ชอบ" },
+            { "text": "like", "isCorrect": false, "meaning": "ชอบ" },
+            { "text": "want", "isCorrect": false, "meaning": "ต้องการ" }
+          ]
+        },
+        {
+          "targetWord": { "word": "elephant", "meaning": "ช้าง", "media": { "kind": "emoji", "value": "🐘" } },
+          "promptEn": "There's ___ elephant.",
+          "promptTh": "มีช้าง 1 ตัว (เลือก a หรือ an)",
+          "options": [
+            { "text": "an", "isCorrect": true, "meaning": "ใช้นำหน้าเสียงสระ e" },
+            { "text": "a", "isCorrect": false, "meaning": "ใช้นำหน้าเสียงพยัญชนะ" },
+            { "text": "are", "isCorrect": false, "meaning": "ใช้กับพหูพจน์" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "article-whats-this",
+      "count": 2,
+      "units": ["unit_8"],
+      "skill": "Grammar: a / an"
+    },
+    {
+      "kind": "phonics-curated",
+      "count": 2,
+      "skill": "Phonics: Uu",
+      "sets": [
+        {
+          "letter": "U",
+          "targets": [
+            { "word": "umbrella", "meaning": "ร่ม", "media": { "kind": "emoji", "value": "☂️" } },
+            { "word": "tub", "meaning": "อ่างอาบน้ำ", "media": { "kind": "emoji", "value": "🛁" } }
+          ],
+          "distractors": [
+            { "word": "cat", "meaning": "แมว", "media": { "kind": "emoji", "value": "🐱" } },
+            { "word": "dog", "meaning": "สุนัข", "media": { "kind": "emoji", "value": "🐶" } },
+            { "word": "frog", "meaning": "กบ", "media": { "kind": "emoji", "value": "🐸" } }
+          ]
+        },
+        {
+          "letter": "U",
+          "targets": [
+            { "word": "bug", "meaning": "แมลง", "media": { "kind": "emoji", "value": "🐛" } },
+            { "word": "cup", "meaning": "ถ้วย", "media": { "kind": "emoji", "value": "🥤" } }
+          ],
+          "distractors": [
+            { "word": "bird", "meaning": "นก", "media": { "kind": "emoji", "value": "🐦" } },
+            { "word": "lion", "meaning": "สิงโต", "media": { "kind": "emoji", "value": "🦁" } },
+            { "word": "bear", "meaning": "หมี", "media": { "kind": "emoji", "value": "🐻" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -309,50 +309,6 @@
       },
       "label": "n",
       "explanation": "🍑 Peach สะกดว่า P - E - A - C - H แปลว่า ลูกพีช ผลไม้สีชมพูส้มแสนอร่อยจ้า"
-    },
-    {
-      "id": "cmd-open-your-book",
-      "word": "Open your book.",
-      "meaning": "เปิดหนังสือของคุณ",
-      "media": {
-        "kind": "svg",
-        "file": "cmd-open-your-book.svg"
-      },
-      "type": "command",
-      "explanation": "📖 Open your book. แปลว่า เปิดหนังสือของคุณจ้า"
-    },
-    {
-      "id": "cmd-close-your-book",
-      "word": "Close your book.",
-      "meaning": "ปิดหนังสือของคุณ",
-      "media": {
-        "kind": "svg",
-        "file": "cmd-close-your-book.svg"
-      },
-      "type": "command",
-      "explanation": "📕 Close your book. แปลว่า ปิดหนังสือของคุณจ้า"
-    },
-    {
-      "id": "cmd-listen",
-      "word": "Listen.",
-      "meaning": "ฟัง",
-      "media": {
-        "kind": "emoji",
-        "value": "🎧"
-      },
-      "type": "command",
-      "explanation": "🎧 Listen. แปลว่า ฟัง หรือตั้งใจฟังเสียงต่างๆ จ้า"
-    },
-    {
-      "id": "cmd-look",
-      "word": "Look.",
-      "meaning": "มองดู",
-      "media": {
-        "kind": "emoji",
-        "value": "👀"
-      },
-      "type": "command",
-      "explanation": "👀 Look. แปลว่า มองดูจ้า"
     }
   ]
 }

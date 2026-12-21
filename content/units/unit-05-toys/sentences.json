@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_5",
+  "sentences": [
+    {
+      "id": "u5-s1",
+      "prompt": "Let's Talk",
+      "en": "Happy Birthday, Jenny! How old are you? I'm seven years old.",
+      "th": "สุขสันต์วันเกิด เจนนี่! คุณอายุเท่าไหร่? ฉันอายุ 7 ขวบ",
+      "grammarIds": ["how-old-are-you"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [40, 41] }
+    },
+    {
+      "id": "u5-s2",
+      "prompt": "Let's Talk",
+      "en": "This is for you. Thank you.",
+      "th": "นี่สำหรับเธอนะ ขอบคุณจ้ะ",
+      "grammarIds": ["how-old-are-you"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [40, 41] }
+    },
+    {
+      "id": "u5-s3",
+      "prompt": "Let's Learn",
+      "en": "What is it? I don't know. It's a yo-yo.",
+      "th": "มันคืออะไร? ฉันไม่รู้ มันคือโยโย่",
+      "grammarIds": ["what-is-it"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [42, 43] }
+    },
+    {
+      "id": "u5-s4",
+      "prompt": "Let's Learn More",
+      "en": "It's little. It's a little box.",
+      "th": "มันเล็ก มันคือกล่องใบเล็ก",
+      "grammarIds": ["its-adj-noun"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [44, 45] }
+    },
+    {
+      "id": "u5-s5",
+      "prompt": "Let's Learn More",
+      "en": "It's an old car.",
+      "th": "มันคือรถคันเก่า",
+      "grammarIds": ["its-adj-noun"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [44, 45] }
+    },
+    {
+      "id": "u5-s6",
+      "prompt": "Let's Learn More",
+      "en": "Is it a big box? No, it isn't.",
+      "th": "มันคือกล่องใบใหญ่ใช่ไหม? ไม่ใช่",
+      "grammarIds": ["is-it-a"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [44, 45] }
+    },
+    {
+      "id": "u5-s7",
+      "prompt": "Listen and do",
+      "en": "Ride a bicycle.",
+      "th": "ขี่จักรยาน",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [45, 45] }
+    },
+    {
+      "id": "u5-s8",
+      "prompt": "Listen and do",
+      "en": "Jump rope.",
+      "th": "กระโดดเชือก",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [45, 45] }
+    },
+    {
+      "id": "u5-s9",
+      "prompt": "Listen and do",
+      "en": "Throw a ball.",
+      "th": "ขว้างลูกบอล",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [45, 45] }
+    },
+    {
+      "id": "u5-s10",
+      "prompt": "Listen and do",
+      "en": "Catch a ball.",
+      "th": "รับลูกบอล",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 5, "pages": [45, 45] }
+    }
+  ]
+}

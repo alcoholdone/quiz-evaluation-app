@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_7",
+  "rounds": [
+    {
+      "id": "r9",
+      "term": 2,
+      "label": "Unit 7: อาหาร (Food)",
+      "words": [
+        "hungry",
+        "thirsty",
+        "banana",
+        "cookie",
+        "salad",
+        "orange",
+        "chicken",
+        "pizza",
+        "bread",
+        "milk"
+      ]
+    }
+  ]
+}

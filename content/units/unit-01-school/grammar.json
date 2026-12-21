@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_1",
+  "patterns": [
+    {
+      "id": "whats-your-name",
+      "pattern": "What's your name? — My name is ...",
+      "meaningTh": "คุณชื่ออะไร? — ฉันชื่อ ...",
+      "examples": [
+        { "en": "What's your name?", "th": "คุณชื่ออะไร?" },
+        { "en": "My name is Kate.", "th": "ฉันชื่อเคท" }
+      ],
+      "notes": "What's ย่อมาจาก What is ใช้ถามชื่อเพื่อนใหม่",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [4, 5] }
+    },
+    {
+      "id": "whats-this-a-an",
+      "pattern": "What's this? — It's a / an ...",
+      "meaningTh": "นี่คืออะไร? — มันคือ ...",
+      "examples": [
+        { "en": "What's this?", "th": "นี่คืออะไร?" },
+        { "en": "It's a pencil.", "th": "มันคือดินสอ" },
+        { "en": "It's an eraser.", "th": "มันคือยางลบ" }
+      ],
+      "notes": "ใช้ an กับคำที่ขึ้นต้นด้วยเสียงสระ (a, e, i, o, u) เช่น an eraser",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [6, 7] }
+    },
+    {
+      "id": "is-this-yes-no",
+      "pattern": "Is this a ...? — Yes, it is. / No, it isn't.",
+      "meaningTh": "นี่คือ ... ใช่ไหม? — ใช่ / ไม่ใช่",
+      "examples": [
+        { "en": "Is this a poster?", "th": "นี่คือโปสเตอร์ใช่ไหม?" },
+        { "en": "Yes, it is.", "th": "ใช่ มันใช่" },
+        { "en": "No, it isn't.", "th": "ไม่ใช่ มันไม่ใช่" }
+      ],
+      "notes": "isn't ย่อมาจาก is not",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [8, 9] }
+    },
+    {
+      "id": "phonics-b-p",
+      "pattern": "Phonics: Bb & Pp",
+      "meaningTh": "ฝึกออกเสียงต้นคำตัว B และตัว P",
+      "examples": [
+        { "en": "Bb: bird, ball, boy", "th": "นก, ลูกบอล, เด็กผู้ชาย" },
+        { "en": "Pp: peach, pencil, pink", "th": "ลูกพีช, ดินสอ, สีชมพู" }
+      ],
+      "notes": "Bb ออกเสียง /b/ (บ) และ Pp ออกเสียง /p/ (พ)",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [10, 11] }
+    }
+  ]
+}

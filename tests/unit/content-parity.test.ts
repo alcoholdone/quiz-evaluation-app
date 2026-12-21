@@ -5,7 +5,9 @@ import { describe, expect, it } from 'vitest';
 import {
   DictationFileSchema,
   ExamBlueprintSchema,
+  GrammarFileSchema,
   PrepositionScenariosFileSchema,
+  SentencesFileSchema,
   SpecialPracticeFileSchema,
   UnitMetaSchema,
   WordsFileSchema,
@@ -151,16 +153,16 @@ async function loadExtractedContent() {
 }
 
 describe('content extraction parity with legacy data', () => {
-  it('matches all 6 units and 159 words 1-to-1', async () => {
+  it('matches all 6 legacy units (non-command words 1-to-1) plus Units 7 & 8 (200 total words)', async () => {
     const { unitsMod } = await loadLegacyData();
     const { units } = await loadExtractedContent();
 
-    expect(units).toHaveLength(6);
-    expect(units.length).toBe(unitsMod.VOCAB_UNITS.length);
+    expect(units).toHaveLength(8);
+    expect(unitsMod.VOCAB_UNITS).toHaveLength(6);
 
-    let totalWords = 0;
+    let legacyNonCmdWords = 0;
     let totalSvgs = 0;
-    let totalEmojis = 0;
+    let legacyEmojis = 0;
 
     for (const legacyUnit of unitsMod.VOCAB_UNITS) {
       const legacyMeta = unitsMod.UNIT_META[legacyUnit.id];
@@ -177,15 +179,17 @@ describe('content extraction parity with legacy data', () => {
       expect(extracted.meta.accent).toBe(legacyMeta.accent);
       expect(extracted.meta.hasSpecial).toBe(legacyMeta.hasSpecial);
 
-      expect(extracted.wordsFile.words).toHaveLength(legacyUnit.words.length);
+      // Command sentences moved out of words.json into sentences.json
+      const nonCmdLegacyWords = legacyUnit.words.filter((w) => w.type !== 'command');
+      expect(extracted.wordsFile.words).toHaveLength(nonCmdLegacyWords.length);
 
-      for (let i = 0; i < legacyUnit.words.length; i += 1) {
-        const lw = legacyUnit.words[i];
+      for (let i = 0; i < nonCmdLegacyWords.length; i += 1) {
+        const lw = nonCmdLegacyWords[i];
         const ew = extracted.wordsFile.words[i];
         expect(ew).toBeDefined();
         if (!lw || !ew) continue;
 
-        totalWords += 1;
+        legacyNonCmdWords += 1;
         expect(ew.word).toBe(lw.word);
         expect(ew.meaning).toBe(lw.meaning);
         expect(ew.label).toBe(lw.label);
@@ -218,18 +222,47 @@ describe('content extraction parity with legacy data', () => {
             expect(svg).not.toMatch(/<foreignObject\b/i);
           }
         } else {
-          totalEmojis += 1;
+          legacyEmojis += 1;
           expect(ew.media).toEqual({ kind: 'emoji', value: lw.image });
         }
       }
     }
 
-    expect(totalWords).toBe(159);
-    expect(totalSvgs).toBe(92);
-    expect(totalEmojis).toBe(67);
+    expect(legacyNonCmdWords).toBe(151);
+    expect(totalSvgs).toBe(90);
+    expect(legacyEmojis).toBe(61);
+
+    const unit7 = units.find((u) => u.meta.id === 'unit_7');
+    const unit8 = units.find((u) => u.meta.id === 'unit_8');
+    expect(unit7?.wordsFile.words).toHaveLength(28);
+    expect(unit8?.wordsFile.words).toHaveLength(21);
+
+    const totalAllWords = units.reduce((sum, u) => sum + u.wordsFile.words.length, 0);
+    expect(totalAllWords).toBe(200);
+
+    // Every unit must have valid grammar.json, sentences.json, dictation.json, and exam.json
+    for (const u of units) {
+      const unitPath = path.join(rootDir, 'content', 'units', u.dir);
+      const grammar = GrammarFileSchema.parse(
+        JSON.parse(await fs.readFile(path.join(unitPath, 'grammar.json'), 'utf8')),
+      );
+      expect(grammar.unitId).toBe(u.meta.id);
+      const sentences = SentencesFileSchema.parse(
+        JSON.parse(await fs.readFile(path.join(unitPath, 'sentences.json'), 'utf8')),
+      );
+      expect(sentences.unitId).toBe(u.meta.id);
+      const dictation = DictationFileSchema.parse(
+        JSON.parse(await fs.readFile(path.join(unitPath, 'dictation.json'), 'utf8')),
+      );
+      expect(dictation.unitId).toBe(u.meta.id);
+      const exam = ExamBlueprintSchema.parse(
+        JSON.parse(await fs.readFile(path.join(unitPath, 'exam.json'), 'utf8')),
+      );
+      expect(exam.unitId).toBe(u.meta.id);
+    }
   });
 
-  it('matches all 7 legacy dictation rounds 1-to-1', async () => {
+  it('matches all 7 legacy dictation rounds 1-to-1 and includes v2 r8-r10', async () => {
     const { dictationMod } = await loadLegacyData();
     const { dictationByRound } = await loadExtractedContent();
 
@@ -244,8 +277,10 @@ describe('content extraction parity with legacy data', () => {
         words: dictationMod.DICTATION_ROUNDS[roundId],
       });
     }
-    // New v2 Unit 4 round added cleanly alongside legacy r1-r7
+    // New v2 rounds added cleanly alongside legacy r1-r7
     expect(dictationByRound.has('r8')).toBe(true);
+    expect(dictationByRound.has('r9')).toBe(true);
+    expect(dictationByRound.has('r10')).toBe(true);
   });
 
   it('preserves all 3 legacy exam catalog entries across unit & term exams', async () => {

@@ -100,7 +100,7 @@ describe('exam blueprints', () => {
     }
   });
 
-  it('generates all 6 unit exams and midterm_t2_prep deterministically with valid questions', async () => {
+  it('generates all 8 unit exams and midterm_t2_prep deterministically with valid questions', async () => {
     const { ctx, exams } = await loadTestContent();
     const expectedIds = [
       'unit1_exam',
@@ -109,6 +109,8 @@ describe('exam blueprints', () => {
       'unit4_exam',
       'unit5_exam',
       'unit6_exam',
+      'unit7_exam',
+      'unit8_exam',
       'midterm_t2_prep',
     ];
 

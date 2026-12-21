@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_8",
+  "words": [
+    {
+      "id": "favorite",
+      "word": "favorite",
+      "meaning": "ชื่นชอบ",
+      "label": "adj",
+      "syllable": "fa-vo-rite",
+      "media": { "kind": "emoji", "value": "⭐" },
+      "explanation": "⭐ favorite สะกดว่า f - a - v - o - r - i - t - e แปลว่า ชื่นชอบ เช่น What's your favorite color?"
+    },
+    {
+      "id": "color",
+      "word": "color",
+      "meaning": "สี",
+      "label": "n",
+      "syllable": "col-or",
+      "media": { "kind": "emoji", "value": "🎨" },
+      "explanation": "🎨 color สะกดว่า c - o - l - o - r แปลว่า สี เช่น favorite color (สีที่ชอบ)"
+    },
+    {
+      "id": "food",
+      "word": "food",
+      "meaning": "อาหาร",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🍱" },
+      "explanation": "🍱 food สะกดว่า f - o - o - d แปลว่า อาหาร เช่น favorite food (อาหารที่ชอบ)"
+    },
+    {
+      "id": "cat",
+      "word": "cat",
+      "meaning": "แมว",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🐱" },
+      "explanation": "🐱 cat สะกดว่า c - a - t แปลว่า แมว (หลายตัว = cats)"
+    },
+    {
+      "id": "dog",
+      "word": "dog",
+      "meaning": "สุนัข",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🐶" },
+      "explanation": "🐶 dog สะกดว่า d - o - g แปลว่า สุนัข (หลายตัว = dogs)"
+    },
+    {
+      "id": "bird",
+      "word": "bird",
+      "meaning": "นก",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🐦" },
+      "explanation": "🐦 bird สะกดว่า b - i - r - d แปลว่า นก (หลายตัว = birds)"
+    },
+    {
+      "id": "rabbit",
+      "word": "rabbit",
+      "meaning": "กระต่าย",
+      "label": "n",
+      "syllable": "rab-bit",
+      "media": { "kind": "emoji", "value": "🐰" },
+      "explanation": "🐰 rabbit สะกดว่า r - a - b - b - i - t แปลว่า กระต่าย (หลายตัว = rabbits)"
+    },
+    {
+      "id": "frog",
+      "word": "frog",
+      "meaning": "กบ",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🐸" },
+      "explanation": "🐸 frog สะกดว่า f - r - o - g แปลว่า กบ (หลายตัว = frogs)"
+    },
+    {
+      "id": "monkey",
+      "word": "monkey",
+      "meaning": "ลิง",
+      "label": "n",
+      "syllable": "mon-key",
+      "media": { "kind": "emoji", "value": "🐵" },
+      "explanation": "🐵 monkey สะกดว่า m - o - n - k - e - y แปลว่า ลิง (หลายตัว = monkeys)"
+    },
+    {
+      "id": "lion",
+      "word": "lion",
+      "meaning": "สิงโต",
+      "label": "n",
+      "syllable": "li-on",
+      "media": { "kind": "emoji", "value": "🦁" },
+      "explanation": "🦁 lion สะกดว่า l - i - o - n แปลว่า สิงโต (หลายตัว = lions)"
+    },
+    {
+      "id": "bear",
+      "word": "bear",
+      "meaning": "หมี",
+      "label": "n",
+      "media": { "kind": "emoji", "value": "🐻" },
+      "explanation": "🐻 bear สะกดว่า b - e - a - r แปลว่า หมี (หลายตัว = bears)"
+    },
+    {
+      "id": "giraffe",
+      "word": "giraffe",
+      "meaning": "ยีราฟ",
+      "label": "n",
+      "syllable": "gi-raffe",
+      "media": { "kind": "emoji", "value": "🦒" },
+      "explanation": "🦒 giraffe สะกดว่า g - i - r - a - f - f - e แปลว่า ยีราฟ (หลายตัว = giraffes)"
+    },
+    {
+      "id": "elephant",
+      "word": "elephant",
+      "meaning": "ช้าง",
+      "label": "n",
+      "syllable": "el-e-phant",
+      "media": { "kind": "emoji", "value": "🐘" },
+      "explanation": "🐘 elephant สะกดว่า e - l - e - p - h - a - n - t แปลว่า ช้าง ขึ้นต้นด้วยสระ e ใช้ an → an elephant"
+    },
+    {
+      "id": "hear",
+      "word": "hear",
+      "meaning": "ได้ยิน",
+      "label": "v",
+      "media": { "kind": "emoji", "value": "👂" },
+      "explanation": "👂 hear สะกดว่า h - e - a - r แปลว่า ได้ยิน เช่น Hear a lion."
+    },
+    {
+      "id": "see",
+      "word": "see",
+      "meaning": "เห็น, ดู",
+      "label": "v",
+      "media": { "kind": "emoji", "value": "👀" },
+      "explanation": "👀 see สะกดว่า s - e - e แปลว่า เห็น, ดู เช่น See a rabbit."
+    },
+    {
+      "id": "feed",
+      "word": "feed",
+      "meaning": "ให้อาหาร",
+      "label": "v",
+      "media": { "kind": "emoji", "value": "🥣" },
+      "explanation": "🥣 feed สะกดว่า f - e - e - d แปลว่า ให้อาหาร เช่น Feed a fish."
+    },
+    {
+      "id": "pet",
+      "word": "pet",
+      "meaning": "สัมผัสเบาๆ",
+      "label": "v",
+      "media": { "kind": "emoji", "value": "🤚" },
+      "explanation": "🤚 pet สะกดว่า p - e - t แปลว่า สัมผัสเบาๆ / ลูบหัวสัตว์ เช่น Pet a goat."
+    },
+    {
+      "id": "umbrella",
+      "word": "umbrella",
+      "meaning": "ร่ม",
+      "label": "n",
+      "syllable": "um-brel-la",
+      "phonicsLetter": "U",
+      "media": { "kind": "emoji", "value": "☂️" },
+      "explanation": "☂️ umbrella สะกดว่า u - m - b - r - e - l - l - a แปลว่า ร่ม ใช้ an → an umbrella (Phonics Uu)"
+    },
+    {
+      "id": "tub",
+      "word": "tub",
+      "meaning": "อ่างอาบน้ำ",
+      "label": "n",
+      "phonicsLetter": "U",
+      "media": { "kind": "emoji", "value": "🛁" },
+      "explanation": "🛁 tub สะกดว่า t - u - b แปลว่า อ่างอาบน้ำ ฝึกเสียง Phonics Uu"
+    },
+    {
+      "id": "bug",
+      "word": "bug",
+      "meaning": "แมลง",
+      "label": "n",
+      "phonicsLetter": "U",
+      "media": { "kind": "emoji", "value": "🐛" },
+      "explanation": "🐛 bug สะกดว่า b - u - g แปลว่า แมลง ฝึกเสียง Phonics Uu"
+    },
+    {
+      "id": "cup",
+      "word": "cup",
+      "meaning": "ถ้วย",
+      "label": "n",
+      "phonicsLetter": "U",
+      "media": { "kind": "emoji", "value": "🥤" },
+      "explanation": "🥤 cup สะกดว่า c - u - p แปลว่า ถ้วย ฝึกเสียง Phonics Uu"
+    }
+  ]
+}

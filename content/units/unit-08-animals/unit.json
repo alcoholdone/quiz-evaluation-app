@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "unit_8",
+  "slug": "unit-08-animals",
+  "order": 8,
+  "term": 2,
+  "title": "Unit 8: Animals",
+  "code": "Unit 8",
+  "titleEn": "Animals",
+  "titleTh": "สัตว์น่ารัก",
+  "icon": "🦁",
+  "accent": "marigold",
+  "bookRef": {
+    "book": "Let's Go 1 (4th Edition)",
+    "unitNumber": 8,
+    "pages": [66, 73]
+  }
+}

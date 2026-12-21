@@ -79,10 +79,30 @@ export const NON_NOUN_WORDS: readonly string[] = [
   'sunny',
   'rainy',
   'windy',
+  'hungry',
+  'thirsty',
+  'welcome',
+  'want',
+  'favorite',
+  'wash',
+  'eat',
+  'drink',
+  'brush',
+  'hear',
+  'see',
+  'feed',
+  'pet',
   ...PREPOSITION_WORDS,
 ];
 
-export const CATEGORY_NOUNS: readonly string[] = ['color', 'shape', 'birthday', 'year', 'weather'];
+export const CATEGORY_NOUNS: readonly string[] = [
+  'color',
+  'shape',
+  'birthday',
+  'year',
+  'weather',
+  'food',
+];
 
 export const PREP_EXPLANATION_TH: Readonly<Record<string, string>> = {
   in: 'in แปลว่า "ใน" (อยู่ข้างใน)',
@@ -134,7 +154,7 @@ export interface SentenceQA {
   thaiAnswer: string;
 }
 
-const NOUNS_AN = new Set(['eraser']);
+const NOUNS_AN = new Set(['eraser', 'egg', 'orange', 'octopus', 'elephant', 'umbrella']);
 const NOUNS_A = new Set([
   'pen',
   'pencil',
@@ -156,6 +176,23 @@ const NOUNS_A = new Set([
   'peach',
   'notebook',
   'pencil case',
+  'banana',
+  'cookie',
+  'sandwich',
+  'pot',
+  'top',
+  'dot',
+  'cat',
+  'dog',
+  'rabbit',
+  'frog',
+  'monkey',
+  'lion',
+  'bear',
+  'giraffe',
+  'tub',
+  'bug',
+  'cup',
 ]);
 const NUMBER_WORDS = new Set([
   'one',
@@ -188,6 +225,27 @@ const ACTION_VERBS = new Set([
   'answer',
   'pick up',
   'look',
+  'wash',
+  'eat',
+  'drink',
+  'brush',
+  'hear',
+  'see',
+  'feed',
+  'pet',
+]);
+const UNCOUNTABLE_FOODS = new Set([
+  'soda',
+  'milkshake',
+  'salad',
+  'chicken',
+  'fish',
+  'pizza',
+  'bread',
+  'rice',
+  'milk',
+  'cake',
+  'ice cream',
 ]);
 
 export function getSentenceQA(
@@ -325,6 +383,54 @@ export function getSentenceQA(
       answer: 'I’m great.',
       thaiQuestion: 'คุณสบายดีไหม?',
       thaiAnswer: 'ฉันสบายดีมาก',
+    };
+  }
+  if (wordLower === 'hungry') {
+    return {
+      question: 'How do you feel?',
+      answer: "I'm hungry.",
+      thaiQuestion: 'คุณรู้สึกอย่างไร?',
+      thaiAnswer: 'ฉันหิว',
+    };
+  }
+  if (wordLower === 'thirsty') {
+    return {
+      question: 'How do you feel?',
+      answer: "I'm thirsty.",
+      thaiQuestion: 'คุณรู้สึกอย่างไร?',
+      thaiAnswer: 'ฉันกระหายน้ำ',
+    };
+  }
+  if (wordLower === 'want') {
+    return {
+      question: 'What do you want?',
+      answer: 'I want an apple.',
+      thaiQuestion: 'คุณต้องการอะไร?',
+      thaiAnswer: 'ฉันต้องการแอปเปิล',
+    };
+  }
+  if (wordLower === 'favorite') {
+    return {
+      question: "What's your favorite color?",
+      answer: 'My favorite color is red.',
+      thaiQuestion: 'สีโปรดของคุณคือสีอะไร?',
+      thaiAnswer: 'สีโปรดของฉันคือสีแดง',
+    };
+  }
+  if (wordLower === 'welcome') {
+    return {
+      question: 'Thank you!',
+      answer: "You're welcome.",
+      thaiQuestion: 'ขอบคุณ!',
+      thaiAnswer: 'ด้วยความยินดี',
+    };
+  }
+  if (UNCOUNTABLE_FOODS.has(wordLower)) {
+    return {
+      question: 'What do you want?',
+      answer: `I want ${wordLower}.`,
+      thaiQuestion: 'คุณต้องการอะไร?',
+      thaiAnswer: `ฉันต้องการ${item.meaning}`,
     };
   }
   if (wordLower === 'color') {

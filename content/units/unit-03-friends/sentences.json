@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_3",
+  "sentences": [
+    {
+      "id": "u3-s1",
+      "prompt": "Let's Talk",
+      "en": "This is my friend, Sarah. Hello, Sarah.",
+      "th": "นี่คือเพื่อนของฉัน ซาร่า สวัสดีซาร่า",
+      "grammarIds": ["this-is-my-friend"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [22, 23] }
+    },
+    {
+      "id": "u3-s2",
+      "prompt": "Let's Learn",
+      "en": "How many crayons? Three crayons.",
+      "th": "มีสีเทียนกี่แท่ง? สีเทียนสามแท่ง",
+      "grammarIds": ["how-many-plural"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [24, 25] }
+    },
+    {
+      "id": "u3-s3",
+      "prompt": "Let's Learn More",
+      "en": "What's this? It's a cell phone.",
+      "th": "นี่คืออะไร? มันคือโทรศัพท์มือถือ",
+      "grammarIds": ["whats-this-what-are-these"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [26, 27] }
+    },
+    {
+      "id": "u3-s4",
+      "prompt": "Let's Learn More",
+      "en": "What are these? They're CDs.",
+      "th": "เหล่านี้คืออะไร? พวกมันคือแผ่นซีดี",
+      "grammarIds": ["whats-this-what-are-these"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [26, 27] }
+    },
+    {
+      "id": "u3-s5",
+      "prompt": "Listen and do",
+      "en": "Point to the computer.",
+      "th": "ชี้ไปที่คอมพิวเตอร์",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [27, 27] }
+    },
+    {
+      "id": "u3-s6",
+      "prompt": "Listen and do",
+      "en": "Find the video games.",
+      "th": "หาวิดีโอเกม",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [27, 27] }
+    },
+    {
+      "id": "u3-s7",
+      "prompt": "Listen and do",
+      "en": "Count the books.",
+      "th": "นับจำนวนหนังสือ",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [27, 27] }
+    },
+    {
+      "id": "u3-s8",
+      "prompt": "At the Toy Store",
+      "en": "Look at the toys!",
+      "th": "มองดูของเล่นสิ!",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [28, 29] }
+    },
+    {
+      "id": "u3-s9",
+      "prompt": "At the Toy Store",
+      "en": "They are tigers.",
+      "th": "พวกมันคือเสือ",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [28, 29] }
+    },
+    {
+      "id": "u3-s10",
+      "prompt": "At the Toy Store",
+      "en": "How many ducks?",
+      "th": "มีเป็ดกี่ตัว?",
+      "grammarIds": ["how-many-plural"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [28, 29] }
+    },
+    {
+      "id": "u3-s11",
+      "prompt": "At the Toy Store",
+      "en": "Two ducks!",
+      "th": "เป็ดสองตัว!",
+      "grammarIds": ["how-many-plural"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [28, 29] }
+    }
+  ]
+}

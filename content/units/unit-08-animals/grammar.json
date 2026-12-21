@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_8",
+  "patterns": [
+    {
+      "id": "favorite-color",
+      "pattern": "What's your favorite color? — Red. What about you?",
+      "meaningTh": "สีโปรดของคุณคือสีอะไร? — สีแดง แล้วคุณล่ะ?",
+      "examples": [
+        { "en": "What's your favorite color?", "th": "สีโปรดของคุณคือสีอะไร?" },
+        { "en": "Red. What about you?", "th": "สีแดง แล้วคุณล่ะ?" },
+        { "en": "I like blue.", "th": "ฉันชอบสีน้ำเงิน" }
+      ],
+      "notes": "favorite = ที่ชื่นชอบที่สุด ใช้ถามอาหารที่ชอบก็ได้ เช่น What's your favorite food?",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [66, 67] }
+    },
+    {
+      "id": "theres-a-i-like",
+      "pattern": "There's a ... / I like [plural].",
+      "meaningTh": "มี ... 1 ตัว / ฉันชอบ ... (หลายตัว)",
+      "examples": [
+        { "en": "There's a rabbit. I like rabbits.", "th": "มีกระต่าย 1 ตัว ฉันชอบกระต่าย" },
+        { "en": "There's a cat. I like cats.", "th": "มีแมว 1 ตัว ฉันชอบแมว" }
+      ],
+      "notes": "บอกสิ่งที่เห็น 1 ตัวใช้ There's a ... แต่บอกความชอบทั่วๆ ไปให้เติม -s เป็นพหูพจน์",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [68, 69] }
+    },
+    {
+      "id": "what-do-you-like",
+      "pattern": "What do you like? — I like ... / I don't like ...",
+      "meaningTh": "คุณชอบอะไร? — ฉันชอบ ... / ฉันไม่ชอบ ...",
+      "examples": [
+        { "en": "What do you like?", "th": "คุณชอบอะไร?" },
+        { "en": "I like monkeys.", "th": "ฉันชอบลิง" },
+        { "en": "I don't like lions.", "th": "ฉันไม่ชอบสิงโต" }
+      ],
+      "notes": "don't like = ไม่ชอบ (ย่อมาจาก do not like)",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [70, 71] }
+    },
+    {
+      "id": "singular-plural-animals",
+      "pattern": "Singular & Plural Animals (a/an → -s)",
+      "meaningTh": "สัตว์ 1 ตัว (เอกพจน์) และหลายตัว (พหูพจน์)",
+      "examples": [
+        { "en": "a cat → cats", "th": "แมว 1 ตัว → แมวหลายตัว" },
+        { "en": "a monkey → monkeys", "th": "ลิง 1 ตัว → ลิงหลายตัว" },
+        { "en": "an elephant → elephants", "th": "ช้าง 1 ตัว → ช้างหลายตัว" }
+      ],
+      "notes": "elephant ขึ้นต้นด้วยเสียงสระ e ใช้ an เมื่อมี 1 ตัว",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [68, 70] }
+    },
+    {
+      "id": "phonics-u",
+      "pattern": "Phonics: Uu (umbrella, tub, bug, cup)",
+      "meaningTh": "ฝึกออกเสียงตัว U เสียงสั้น /ʌ/",
+      "examples": [
+        { "en": "umbrella, tub, bug, cup", "th": "ร่ม, อ่างอาบน้ำ, แมลง, ถ้วย" }
+      ],
+      "notes": "สังเกตตัว u เสียงสั้นออกเสียงอะ (อัมเบรลลา/ทับ/บัก/คัพ)",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [72, 73] }
+    }
+  ]
+}
