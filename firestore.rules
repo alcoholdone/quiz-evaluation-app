@@ -86,6 +86,7 @@ service cloud.firestore {
       return isVerifiedAuth()
         && (
           request.auth.token.email == 'amata.utama1@lotuss.com'
+          || request.auth.token.email == 'alcoholdone@gmail.com'
           || exists(/databases/$(database)/documents/allowlist/$(request.auth.token.email))
         );
     }
