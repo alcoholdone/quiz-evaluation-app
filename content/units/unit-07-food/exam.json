@@ -34,7 +34,7 @@
           ]
         },
         {
-          "targetWord": { "word": "thirsty", "meaning": "กระหายน้ำ", "media": { "kind": "emoji", "value": "🥤" } },
+          "targetWord": { "word": "thirsty", "meaning": "กระหายน้ำ", "media": { "kind": "emoji", "value": "🥵" } },
           "promptEn": "I'm ___. I want juice.",
           "promptTh": "ฉันกระหายน้ำ ฉันอยากดื่มน้ำผลไม้",
           "options": [

@@ -18,6 +18,7 @@ import { listUnits, loadUnitDictation, loadUnitWords } from '@/content/registry'
 import type { WordEntry } from '@/content/schemas';
 import {
   type CrossUnitDictationWord,
+  calculateStarsEarned,
   checkDictationAnswer,
   createCrossUnitDictationSession,
   createDefaultRng,
@@ -916,6 +917,7 @@ export function DictationPage() {
         (() => {
           const helperUsedCount = results.filter((r) => r.usedSpellHelper).length;
           const correctCount = results.filter((r) => r.check.isCorrect).length;
+          const starsEarned = calculateStarsEarned(correctCount, results.length);
           return (
             <div className="wb-card mx-auto max-w-xl space-y-4 rounded-lg p-5 sm:p-6">
               <div className="flex items-center justify-between border-b border-dashed border-[#D5C9B4] pb-4">
@@ -925,21 +927,28 @@ export function DictationPage() {
                     {correctCount} / {results.length} คำ
                   </h2>
                 </div>
-                <div
-                  role="img"
-                  className="flex gap-0.5"
-                  aria-label={`ได้คะแนน ${correctCount} จาก ${results.length}`}
-                >
-                  {results.map((r) => (
-                    <Star
-                      key={`${r.unitSlug}-${r.word.id}`}
-                      className={cn(
-                        'h-5 w-5',
-                        r.check.isCorrect ? 'fill-marigold text-marigold' : 'text-rule',
-                      )}
-                      aria-hidden="true"
-                    />
-                  ))}
+                <div className="flex flex-col items-end gap-1">
+                  <div
+                    role="img"
+                    className="flex gap-0.5"
+                    aria-label={`ได้ ${starsEarned} ดาว จากคะแนน ${correctCount} เต็ม ${results.length}`}
+                  >
+                    {[1, 2, 3].map((n) => (
+                      <Star
+                        key={n}
+                        className={cn(
+                          'h-6 w-6',
+                          n <= starsEarned ? 'fill-marigold text-marigold' : 'text-rule',
+                        )}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                  {starsEarned > 0 && (
+                    <span className="rounded border border-marigold bg-marigold-tint px-2 py-0.5 text-xs font-bold text-[#7A5616] tabular-nums">
+                      +{starsEarned} ดาว
+                    </span>
+                  )}
                 </div>
               </div>
 

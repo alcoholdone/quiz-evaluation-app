@@ -17,8 +17,8 @@
       "meaning": "กระหายน้ำ",
       "label": "adj",
       "syllable": "thirst-y",
-      "media": { "kind": "emoji", "value": "🥤" },
-      "explanation": "🥤 thirsty สะกดว่า t - h - i - r - s - t - y แปลว่า กระหายน้ำ เช่น I'm thirsty. (ฉันหิวน้ำ)"
+      "media": { "kind": "emoji", "value": "🥵" },
+      "explanation": "🥵 thirsty สะกดว่า t - h - i - r - s - t - y แปลว่า กระหายน้ำ เช่น I'm thirsty. (ฉันหิวน้ำ)"
     },
     {
       "id": "welcome",
@@ -61,8 +61,8 @@
       "meaning": "นมปั่น",
       "label": "n",
       "syllable": "milk-shake",
-      "media": { "kind": "emoji", "value": "🥛" },
-      "explanation": "🥛 milkshake สะกดว่า m - i - l - k - s - h - a - k - e แปลว่า นมปั่น"
+      "media": { "kind": "emoji", "value": "🧋" },
+      "explanation": "🧋 milkshake สะกดว่า m - i - l - k - s - h - a - k - e แปลว่า นมปั่น"
     },
     {
       "id": "cookie",

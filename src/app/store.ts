@@ -1,6 +1,11 @@
 import { create } from 'zustand';
 import type { WordEntry } from '@/content/schemas';
-import type { Question, QuizAttemptScore, UserAnswer } from '@/engine';
+import {
+  calculateStarsEarned,
+  type Question,
+  type QuizAttemptScore,
+  type UserAnswer,
+} from '@/engine';
 import { migrateLegacyLocalStorageIfNeeded } from '@/services/migrator';
 import {
   type ChildProfile,
@@ -265,6 +270,7 @@ export const useAppStore = create<AppStore>((set, get) => {
 
     recordDictation: (roundId, unitId, score, total) => {
       const timestamp = Date.now();
+      const starsEarned = calculateStarsEarned(score, total);
       const entry = {
         id: makeId('dict'),
         roundId,
@@ -276,24 +282,24 @@ export const useAppStore = create<AppStore>((set, get) => {
       };
       const updated = updateActiveProfile((d) => ({
         ...d,
+        totalStars: d.totalStars + starsEarned,
         dictationHistory: [entry, ...d.dictationHistory].slice(0, 50),
       }));
       const uid = get().authUser?.uid;
       if (updated && uid) {
-        scheduleCloudWrite(
-          (m, u) =>
-            m.pushAttemptDoc(u, updated.id, {
-              kind: 'dictation',
-              id: entry.id,
-              unitOrExamId: unitId,
-              roundId,
-              score,
-              total,
-              dateLabel: entry.dateLabel,
-              timestamp,
-            }),
-          uid,
-        );
+        scheduleCloudWrite(async (m, u) => {
+          await m.pushProfileDoc(u, updated);
+          await m.pushAttemptDoc(u, updated.id, {
+            kind: 'dictation',
+            id: entry.id,
+            unitOrExamId: unitId,
+            roundId,
+            score,
+            total,
+            dateLabel: entry.dateLabel,
+            timestamp,
+          });
+        }, uid);
       }
     },
 
