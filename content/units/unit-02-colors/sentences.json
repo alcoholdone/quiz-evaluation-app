@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_2",
+  "sentences": [
+    {
+      "id": "u2-s1",
+      "prompt": "Let's Talk",
+      "en": "How are you? I'm fine. Thank you.",
+      "th": "คุณสบายดีไหม? ฉันสบายดี ขอบคุณ",
+      "grammarIds": ["how-are-you"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [12, 13] }
+    },
+    {
+      "id": "u2-s2",
+      "prompt": "Let's Learn",
+      "en": "What color is this? It's orange.",
+      "th": "นี่คือสีอะไร? มันคือสีส้ม",
+      "grammarIds": ["what-color-is-this"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [14, 15] }
+    },
+    {
+      "id": "u2-s3",
+      "prompt": "Let's Learn",
+      "en": "This is a pencil. It's yellow and pink.",
+      "th": "นี่คือดินสอ มันสีเหลืองและสีชมพู",
+      "grammarIds": ["what-color-is-this"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [14, 15] }
+    },
+    {
+      "id": "u2-s4",
+      "prompt": "Let's Learn More",
+      "en": "This is a star. It's blue. It's a blue star.",
+      "th": "นี่คือดาว มันสีฟ้า มันคือดาวสีฟ้า",
+      "grammarIds": ["its-a-color-shape"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [16, 17] }
+    },
+    {
+      "id": "u2-s5",
+      "prompt": "Let's Learn More",
+      "en": "Is this a red square? Yes, it is.",
+      "th": "นี่คือสี่เหลี่ยมจัตุรัสสีแดงใช่ไหม? ใช่",
+      "grammarIds": ["is-this-color-shape"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [16, 17] }
+    },
+    {
+      "id": "u2-s6",
+      "prompt": "Listen and do",
+      "en": "Pick up your pencil.",
+      "th": "หยิบดินสอของคุณขึ้น",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [17, 17] }
+    },
+    {
+      "id": "u2-s7",
+      "prompt": "Listen and do",
+      "en": "Draw a picture.",
+      "th": "วาดรูป",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [17, 17] }
+    }
+  ]
+}

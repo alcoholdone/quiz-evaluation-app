@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "scenarios": [
+    {
+      "key": "in-puddle",
+      "prep": "in",
+      "subject": "ball",
+      "landmark": "puddle",
+      "question": "Where’s the ball?",
+      "thaiQuestion": "ลูกบอลอยู่ที่ไหน? (ดูภาพตำแหน่งแล้วเลือก in / on / under / by)",
+      "thaiAnswer": "ลูกบอลอยู่ในแอ่งน้ำ",
+      "svgFile": "prep-in-puddle.svg"
+    },
+    {
+      "key": "in-box",
+      "prep": "in",
+      "subject": "ball",
+      "landmark": "box",
+      "question": "Where’s the ball?",
+      "thaiQuestion": "ลูกบอลอยู่ที่ไหน? (ดูภาพตำแหน่งแล้วเลือก in / on / under / by)",
+      "thaiAnswer": "ลูกบอลอยู่ในกล่อง",
+      "svgFile": "prep-in-box.svg"
+    },
+    {
+      "key": "on-tree",
+      "prep": "on",
+      "subject": "kite",
+      "landmark": "tree",
+      "question": "Where’s the kite?",
+      "thaiQuestion": "ว่าวอยู่ที่ไหน? (ดูภาพตำแหน่งแล้วเลือก in / on / under / by)",
+      "thaiAnswer": "ว่าวอยู่บนต้นไม้",
+      "svgFile": "prep-on-tree.svg"
+    },
+    {
+      "key": "on-box",
+      "prep": "on",
+      "subject": "ball",
+      "landmark": "box",
+      "question": "Where’s the ball?",
+      "thaiQuestion": "ลูกบอลอยู่ที่ไหน? (ดูภาพตำแหน่งแล้วเลือก in / on / under / by)",
+      "thaiAnswer": "ลูกบอลอยู่บนกล่อง",
+      "svgFile": "prep-on-box.svg"
+    },
+    {
+      "key": "under-tree",
+      "prep": "under",
+      "subject": "ball",
+      "landmark": "tree",
+      "question": "Where’s the ball?",
+      "thaiQuestion": "ลูกบอลอยู่ที่ไหน? (ดูภาพตำแหน่งแล้วเลือก in / on / under / by)",
+      "thaiAnswer": "ลูกบอลอยู่ใต้ต้นไม้",
+      "svgFile": "prep-under-tree.svg"
+    },
+    {
+      "key": "under-table",
+      "prep": "under",
+      "subject": "ball",
+      "landmark": "table",
+      "question": "Where’s the ball?",
+      "thaiQuestion": "ลูกบอลอยู่ที่ไหน? (ดูภาพตำแหน่งแล้วเลือก in / on / under / by)",
+      "thaiAnswer": "ลูกบอลอยู่ใต้โต๊ะ",
+      "svgFile": "prep-under-table.svg"
+    },
+    {
+      "key": "by-tree",
+      "prep": "by",
+      "subject": "flower",
+      "landmark": "tree",
+      "question": "Where’s the flower?",
+      "thaiQuestion": "ดอกไม้อยู่ที่ไหน? (ดูภาพตำแหน่งแล้วเลือก in / on / under / by)",
+      "thaiAnswer": "ดอกไม้อยู่ข้างๆ ต้นไม้",
+      "svgFile": "prep-by-tree.svg"
+    },
+    {
+      "key": "by-box",
+      "prep": "by",
+      "subject": "ball",
+      "landmark": "box",
+      "question": "Where’s the ball?",
+      "thaiQuestion": "ลูกบอลอยู่ที่ไหน? (ดูภาพตำแหน่งแล้วเลือก in / on / under / by)",
+      "thaiAnswer": "ลูกบอลอยู่ข้างๆ กล่อง",
+      "svgFile": "prep-by-box.svg"
+    }
+  ]
+}

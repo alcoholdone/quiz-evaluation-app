@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_3",
+  "enabled": true,
+  "vocabulary": [
+    {
+      "id": "cd",
+      "word": "CD",
+      "plural": "CDs",
+      "article": "a",
+      "meaning": "แผ่นซีดี",
+      "media": {
+        "kind": "emoji",
+        "value": "💿"
+      }
+    },
+    {
+      "id": "cell-phone",
+      "word": "cell phone",
+      "plural": "cell phones",
+      "article": "a",
+      "meaning": "โทรศัพท์มือถือ",
+      "media": {
+        "kind": "emoji",
+        "value": "📱"
+      }
+    },
+    {
+      "id": "computer",
+      "word": "computer",
+      "plural": "computers",
+      "article": "a",
+      "meaning": "คอมพิวเตอร์",
+      "media": {
+        "kind": "emoji",
+        "value": "💻"
+      }
+    },
+    {
+      "id": "marker",
+      "word": "marker",
+      "plural": "markers",
+      "article": "a",
+      "meaning": "ปากกาเมจิก",
+      "media": {
+        "kind": "svg",
+        "file": "sp-marker.svg"
+      }
+    },
+    {
+      "id": "notebook",
+      "word": "notebook",
+      "plural": "notebooks",
+      "article": "a",
+      "meaning": "สมุดจด",
+      "media": {
+        "kind": "emoji",
+        "value": "📓"
+      }
+    },
+    {
+      "id": "pencil-case",
+      "word": "pencil case",
+      "plural": "pencil cases",
+      "article": "a",
+      "meaning": "กล่องดินสอ",
+      "media": {
+        "kind": "svg",
+        "file": "sp-pencil-case.svg"
+      }
+    },
+    {
+      "id": "video-game",
+      "word": "video game",
+      "plural": "video games",
+      "article": "a",
+      "meaning": "วีดีโอเกม",
+      "media": {
+        "kind": "emoji",
+        "value": "🎮"
+      }
+    }
+  ],
+  "howManyItems": [
+    {
+      "word": "CD",
+      "plural": "CDs",
+      "media": {
+        "kind": "emoji",
+        "value": "💿"
+      }
+    },
+    {
+      "word": "cell phone",
+      "plural": "cell phones",
+      "media": {
+        "kind": "emoji",
+        "value": "📱"
+      }
+    },
+    {
+      "word": "computer",
+      "plural": "computers",
+      "media": {
+        "kind": "emoji",
+        "value": "💻"
+      }
+    },
+    {
+      "word": "notebook",
+      "plural": "notebooks",
+      "media": {
+        "kind": "emoji",
+        "value": "📓"
+      }
+    },
+    {
+      "word": "video game",
+      "plural": "video games",
+      "media": {
+        "kind": "emoji",
+        "value": "🎮"
+      }
+    }
+  ]
+}

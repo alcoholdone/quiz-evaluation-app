@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_7",
+  "patterns": [
+    {
+      "id": "im-hungry-thirsty",
+      "pattern": "I'm hungry. / I'm thirsty.",
+      "meaningTh": "ฉันหิว / ฉันกระหายน้ำ",
+      "examples": [
+        { "en": "I'm hungry. I want an apple.", "th": "ฉันหิว ฉันอยากกินแอปเปิล" },
+        { "en": "I'm thirsty. I want juice.", "th": "ฉันกระหายน้ำ ฉันอยากดื่มน้ำผลไม้" }
+      ],
+      "notes": "hungry = หิวข้าว, thirsty = หิวน้ำ",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [58, 59] }
+    },
+    {
+      "id": "here-you-are",
+      "pattern": "Here you are. — Thank you. — You're welcome.",
+      "meaningTh": "นี่จ้ะ — ขอบคุณ — ด้วยความยินดี",
+      "examples": [
+        { "en": "Here you are.", "th": "นี่จ้ะ (ยื่นของให้)" },
+        { "en": "Thank you. / You're welcome.", "th": "ขอบคุณครับ/ค่ะ / ด้วยความยินดีครับ/ค่ะ" }
+      ],
+      "notes": "ใช้พูดเมื่อส่งของกินหรือเครื่องดื่มให้กัน",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [58, 59] }
+    },
+    {
+      "id": "what-do-you-want",
+      "pattern": "What do you want? — I want a/an ...",
+      "meaningTh": "คุณต้องการอะไร? — ฉันต้องการ ...",
+      "examples": [
+        { "en": "What do you want?", "th": "คุณต้องการอะไร?" },
+        { "en": "I want a banana.", "th": "ฉันต้องการกล้วย 1 ผล" },
+        { "en": "I want an egg.", "th": "ฉันต้องการไข่ 1 ฟอง" },
+        { "en": "I want an orange.", "th": "ฉันต้องการส้ม 1 ผล" }
+      ],
+      "notes": "ใช้ an นำหน้าคำที่ขึ้นต้นด้วยเสียงสระ เช่น an egg, an orange",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [60, 61] }
+    },
+    {
+      "id": "want-dont-want",
+      "pattern": "I want ... / I don't want ...",
+      "meaningTh": "ฉันต้องการ ... / ฉันไม่ต้องการ ...",
+      "examples": [
+        { "en": "I want chicken.", "th": "ฉันอยากกินไก่" },
+        { "en": "I don't want fish.", "th": "ฉันไม่อยากกินปลา" }
+      ],
+      "notes": "don't ย่อมาจาก do not ใช้บอกว่าไม่ต้องการ",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [62, 63] }
+    },
+    {
+      "id": "do-you-want",
+      "pattern": "Do you want ...? — Yes, I do. / No, I don't.",
+      "meaningTh": "คุณต้องการ ... ไหม? — ใช่ / ไม่ใช่",
+      "examples": [
+        { "en": "Do you want pizza?", "th": "คุณอยากกินพิซซ่าไหม?" },
+        { "en": "Yes, I do.", "th": "ใช่ ฉันอยากกิน" },
+        { "en": "No, I don't.", "th": "ไม่ ฉันไม่อยากกิน" }
+      ],
+      "notes": "ขึ้นต้นด้วย Do you want ตอบด้วย Yes, I do. หรือ No, I don't.",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [62, 63] }
+    },
+    {
+      "id": "phonics-o",
+      "pattern": "Phonics: Oo (octopus, dot, pot, top)",
+      "meaningTh": "ฝึกออกเสียงตัว O เสียงสั้น /ɒ/",
+      "examples": [
+        { "en": "octopus, dot, pot, top", "th": "ปลาหมึกยักษ์, จุด, หม้อ, ลูกข่าง" }
+      ],
+      "notes": "สังเกตตัว o ในคำสั้นๆ ออกเสียงเอาะ (อ็อค/ด็อท/พ็อท/ท็อพ)",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [64, 65] }
+    }
+  ]
+}

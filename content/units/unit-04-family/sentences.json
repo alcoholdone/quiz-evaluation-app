@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_4",
+  "sentences": [
+    {
+      "id": "u4-s1",
+      "prompt": "Let's Talk",
+      "en": "It's nice to meet you, Scott. It's nice to meet you, too.",
+      "th": "ยินดีที่ได้รู้จัก สก็อตต์ ยินดีที่ได้รู้จักเช่นกัน",
+      "grammarIds": ["nice-to-meet-you"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [30, 31] }
+    },
+    {
+      "id": "u4-s2",
+      "prompt": "Let's Learn",
+      "en": "Who's she? She's my grandmother.",
+      "th": "เธอคือใคร? เธอคือคุณยาย/คุณย่าของฉัน",
+      "grammarIds": ["whos-she-he"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [32, 33] }
+    },
+    {
+      "id": "u4-s3",
+      "prompt": "Let's Learn",
+      "en": "Who's he? He's my grandfather.",
+      "th": "เขาคือใคร? เขาคือคุณตา/คุณปู่ของฉัน",
+      "grammarIds": ["whos-she-he"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [32, 33] }
+    },
+    {
+      "id": "u4-s4",
+      "prompt": "Let's Learn More",
+      "en": "She's my mother. She's pretty.",
+      "th": "เธอคือแม่ของฉัน เธอสวย",
+      "grammarIds": ["describing-people"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [34, 35] }
+    },
+    {
+      "id": "u4-s5",
+      "prompt": "Let's Learn More",
+      "en": "Is he short? Yes, he is. / No, he isn't.",
+      "th": "เขาเตี้ยใช่ไหม? ใช่ / ไม่ใช่",
+      "grammarIds": ["is-he-short"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [34, 35] }
+    },
+    {
+      "id": "u4-s6",
+      "prompt": "Listen and do",
+      "en": "Say the alphabet.",
+      "th": "พูดตัวอักษร A-Z",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [35, 35] }
+    },
+    {
+      "id": "u4-s7",
+      "prompt": "Listen and do",
+      "en": "Count to ten.",
+      "th": "นับเลขหนึ่งถึงสิบ",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [35, 35] }
+    },
+    {
+      "id": "u4-s8",
+      "prompt": "Listen and do",
+      "en": "Read a book.",
+      "th": "อ่านหนังสือ",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [35, 35] }
+    },
+    {
+      "id": "u4-s9",
+      "prompt": "Listen and do",
+      "en": "Write the word.",
+      "th": "เขียนคำศัพท์",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [35, 35] }
+    }
+  ]
+}

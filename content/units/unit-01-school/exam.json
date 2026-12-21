@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "unit1_exam",
+  "term": 1,
+  "scope": "unit",
+  "examKind": "unit",
+  "unitId": "unit_1",
+  "icon": "🎯",
+  "title": "สอบท้ายบท Unit 1",
+  "subtitle": "School Things + Q&A + a/an",
+  "questionCount": 15,
+  "bonusStars": 15,
+  "theme": "unit1",
+  "sections": [
+    {
+      "kind": "vocab-mix",
+      "count": 5,
+      "units": ["unit_1"],
+      "excludeWords": ["fine", "great"],
+      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image"]
+    },
+    {
+      "kind": "phonics-from-units",
+      "count": 2,
+      "units": ["unit_1"],
+      "letters": ["B", "P"],
+      "skill": "Spelling & Phonics"
+    },
+    {
+      "kind": "static-mcq",
+      "count": 2,
+      "skill": "Sentence Q&A",
+      "items": [
+        {
+          "targetWord": {
+            "word": "Name",
+            "meaning": "ชื่อ",
+            "media": { "kind": "emoji", "value": "👦" },
+            "explanation": "👦 เมื่อมีคนถามว่า \"What’s your name?\" (คุณชื่ออะไร?) เราตอบว่า \"My name is ___.\" (ฉันชื่อ ___) จ้า"
+          },
+          "promptEn": "What's your name?",
+          "promptTh": "คุณชื่ออะไรจ๊ะ?",
+          "options": [
+            { "text": "My name is Kate.", "isCorrect": true, "meaning": "ฉันชื่อเคท" },
+            { "text": "It’s a pencil.", "isCorrect": false, "meaning": "มันคือดินสอ" },
+            { "text": "Yes, it is.", "isCorrect": false, "meaning": "ใช่แล้ว" },
+            { "text": "No, it isn't.", "isCorrect": false, "meaning": "ไม่ใช่" }
+          ]
+        },
+        {
+          "targetWord": {
+            "word": "Hello",
+            "meaning": "สวัสดี",
+            "media": { "kind": "emoji", "value": "👋" },
+            "explanation": "👋 เมื่อมีเพื่อนทักทายว่า \"Hello! I'm Andy.\" เราทักกลับอย่างเป็นมิตรว่า \"Hi, Andy!\" จ้า"
+          },
+          "promptEn": "Hello! I'm Andy.",
+          "promptTh": "สวัสดี! ฉันชื่อแอนดี้",
+          "options": [
+            { "text": "Hi, Andy!", "isCorrect": true, "meaning": "หวัดดี แอนดี้!" },
+            { "text": "It’s a book.", "isCorrect": false, "meaning": "มันคือหนังสือ" },
+            { "text": "It’s an eraser.", "isCorrect": false, "meaning": "มันคือยางลบ" },
+            { "text": "Yes, it is.", "isCorrect": false, "meaning": "ใช่แล้ว" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "yes-no-noun",
+      "count": 1,
+      "units": ["unit_1"],
+      "expectYes": true,
+      "skill": "Sentence Q&A"
+    },
+    {
+      "kind": "yes-no-noun",
+      "count": 1,
+      "units": ["unit_1"],
+      "expectYes": false,
+      "skill": "Sentence Q&A"
+    },
+    {
+      "kind": "article-whats-this",
+      "count": 2,
+      "units": ["unit_1"],
+      "skill": "Grammar: a / an"
+    },
+    {
+      "kind": "unit-sentence-qa",
+      "count": 2,
+      "units": ["unit_1"],
+      "excludeWords": ["fine", "great"],
+      "skill": "Sentence Q&A"
+    }
+  ]
+}

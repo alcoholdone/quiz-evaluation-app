@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_3",
+  "patterns": [
+    {
+      "id": "this-is-my-friend",
+      "pattern": "This is my friend, ... — Hello, ...",
+      "meaningTh": "นี่คือเพื่อนของฉัน ... — สวัสดี ...",
+      "examples": [
+        { "en": "This is my friend, Sarah.", "th": "นี่คือเพื่อนของฉัน ซาร่า" },
+        { "en": "Hello, Sarah.", "th": "สวัสดี ซาร่า" }
+      ],
+      "notes": "ใช้แนะนำเพื่อนให้รู้จักกัน",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [22, 23] }
+    },
+    {
+      "id": "how-many-plural",
+      "pattern": "How many ...? — [Number] [plural].",
+      "meaningTh": "มีกี่ชิ้น/กี่ตัว? — [จำนวน] [คำนามเติม s]",
+      "examples": [
+        { "en": "How many crayons?", "th": "มีสีเทียนกี่แท่ง?" },
+        { "en": "Three crayons.", "th": "สีเทียนสามแท่ง" }
+      ],
+      "notes": "ถ้ามีมากกว่า 1 ชิ้น ให้เติม -s ท้ายคำนาม เช่น crayons, markers, notebooks",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [24, 25] }
+    },
+    {
+      "id": "whats-this-what-are-these",
+      "pattern": "What's this? It's a ... / What are these? They're ...",
+      "meaningTh": "นี่คืออะไร? (1 ชิ้น) / เหล่านี้คืออะไร? (หลายชิ้น)",
+      "examples": [
+        { "en": "What's this? It's a cell phone.", "th": "นี่คืออะไร? มันคือโทรศัพท์มือถือ" },
+        { "en": "What are these? They're CDs.", "th": "เหล่านี้คืออะไร? พวกมันคือแผ่นซีดี" }
+      ],
+      "notes": "1 ชิ้นใช้ this / It's, หลายชิ้นใช้ these / They're",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [26, 27] }
+    },
+    {
+      "id": "phonics-d-t",
+      "pattern": "Phonics: Dd & Tt",
+      "meaningTh": "ฝึกออกเสียงต้นคำตัว D และตัว T",
+      "examples": [
+        { "en": "Dd: desk, duck, door", "th": "โต๊ะเรียน, เป็ด, ประตู" },
+        { "en": "Tt: tiger, two, toys", "th": "เสือ, เลขสอง, ของเล่น" }
+      ],
+      "notes": "Dd ออกเสียง /d/ (ด) และ Tt ออกเสียง /t/ (ท)",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 3, "pages": [28, 29] }
+    }
+  ]
+}

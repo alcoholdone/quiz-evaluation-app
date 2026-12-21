@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_6",
+  "words": [
+    {
+      "id": "weather",
+      "word": "Weather",
+      "meaning": "สภาพอากาศ",
+      "media": {
+        "kind": "svg",
+        "file": "weather.svg"
+      },
+      "label": "n",
+      "explanation": "🌤️ Weather สะกดว่า W - E - A - T - H - E - R แปลว่า สภาพอากาศ เช่น ท้องฟ้า แดด ฝน หรือลมจ้า",
+      "syllable": "weath-er"
+    },
+    {
+      "id": "sunny",
+      "word": "Sunny",
+      "meaning": "มีแดดแรง",
+      "media": {
+        "kind": "svg",
+        "file": "sunny.svg"
+      },
+      "label": "adj",
+      "explanation": "☀️ Sunny สะกดว่า S - U - N - N - Y แปลว่า มีแดดแรง วันที่ท้องฟ้าแจ่มใสมีแสงแดดจ้า",
+      "syllable": "sun-ny"
+    },
+    {
+      "id": "rainy",
+      "word": "Rainy",
+      "meaning": "มีฝนตกชุก",
+      "media": {
+        "kind": "svg",
+        "file": "rainy.svg"
+      },
+      "label": "adj",
+      "explanation": "🌧️ Rainy สะกดว่า R - A - I - N - Y แปลว่า มีฝนตกชุก วันที่มีเมฆฝนและหยดน้ำฝนตกลงมาจ้า",
+      "syllable": "rain-y"
+    },
+    {
+      "id": "windy",
+      "word": "Windy",
+      "meaning": "มีลมแรง",
+      "media": {
+        "kind": "svg",
+        "file": "windy.svg"
+      },
+      "label": "adj",
+      "explanation": "💨 Windy สะกดว่า W - I - N - D - Y แปลว่า มีลมแรง วันที่มีสายลมพัดผ่านอย่างรวดเร็วและเย็นสบายจ้า",
+      "syllable": "wind-y"
+    },
+    {
+      "id": "cloudy",
+      "word": "Cloudy",
+      "meaning": "มีเมฆมาก",
+      "media": {
+        "kind": "svg",
+        "file": "cloudy.svg"
+      },
+      "label": "adj",
+      "explanation": "☁️ Cloudy สะกดว่า C - L - O - U - D - Y แปลว่า มีเมฆมาก วันที่ท้องฟ้ามีก้อนเมฆลอยอยู่เต็มไปหมดจ้า",
+      "syllable": "cloud-y"
+    },
+    {
+      "id": "snowy",
+      "word": "Snowy",
+      "meaning": "มีหิมะตก",
+      "media": {
+        "kind": "svg",
+        "file": "snowy.svg"
+      },
+      "label": "adj",
+      "explanation": "❄️ Snowy สะกดว่า S - N - O - W - Y แปลว่า มีหิมะตก วันที่อากาศหนาวเย็นและมีเกล็ดหิมะสีขาวโปรยปรายลงมาจ้า",
+      "syllable": "snow-y"
+    },
+    {
+      "id": "flower",
+      "word": "Flower",
+      "meaning": "ดอกไม้",
+      "media": {
+        "kind": "svg",
+        "file": "flower.svg"
+      },
+      "label": "n",
+      "explanation": "🌸 Flower สะกดว่า F - L - O - W - E - R แปลว่า ดอกไม้ ดอกไม้สีสันสวยงามในสวนจ้า",
+      "syllable": "flow-er"
+    },
+    {
+      "id": "tree",
+      "word": "Tree",
+      "meaning": "ต้นไม้",
+      "media": {
+        "kind": "svg",
+        "file": "tree.svg"
+      },
+      "label": "n",
+      "explanation": "🌳 Tree สะกดว่า T - R - E - E แปลว่า ต้นไม้ ต้นไม้ใหญ่ที่มีใบสีเขียวร่มรื่นจ้า",
+      "syllable": "tree"
+    },
+    {
+      "id": "cloud",
+      "word": "Cloud",
+      "meaning": "ก้อนเมฆ",
+      "media": {
+        "kind": "svg",
+        "file": "cloud.svg"
+      },
+      "label": "n",
+      "explanation": "☁️ Cloud สะกดว่า C - L - O - U - D แปลว่า ก้อนเมฆ ก้อนเมฆสีขาวนุ่มฟูที่ลอยอยู่บนท้องฟ้าจ้า",
+      "syllable": "cloud"
+    },
+    {
+      "id": "puddle",
+      "word": "Puddle",
+      "meaning": "แอ่งน้ำ",
+      "media": {
+        "kind": "svg",
+        "file": "puddle.svg"
+      },
+      "label": "n",
+      "explanation": "💧 Puddle สะกดว่า P - U - D - D - L - E แปลว่า แอ่งน้ำ แอ่งน้ำขังบนพื้นเวลาฝนตกจ้า",
+      "syllable": "pud-dle"
+    },
+    {
+      "id": "in",
+      "word": "In",
+      "meaning": "ใน",
+      "media": {
+        "kind": "svg",
+        "file": "in.svg"
+      },
+      "label": "prep",
+      "explanation": "📦 In สะกดว่า I - N แปลว่า ใน (อยู่ข้างใน) เช่น ลูกบอลอยู่ในกล่อง (It’s in the box.) จ้า",
+      "syllable": "in"
+    },
+    {
+      "id": "on",
+      "word": "On",
+      "meaning": "บน",
+      "media": {
+        "kind": "svg",
+        "file": "on.svg"
+      },
+      "label": "prep",
+      "explanation": "📦 On สะกดว่า O - N แปลว่า บน (อยู่ข้างบน) เช่น ลูกบอลอยู่บนกล่อง (It’s on the box.) จ้า",
+      "syllable": "on"
+    },
+    {
+      "id": "under",
+      "word": "Under",
+      "meaning": "ใต้",
+      "media": {
+        "kind": "svg",
+        "file": "under.svg"
+      },
+      "label": "prep",
+      "explanation": "🪑 Under สะกดว่า U - N - D - E - R แปลว่า ใต้ (อยู่ข้างใต้) เช่น ลูกบอลอยู่ใต้โต๊ะ (It’s under the table.) จ้า",
+      "syllable": "un-der"
+    },
+    {
+      "id": "by",
+      "word": "By",
+      "meaning": "ข้างๆ",
+      "media": {
+        "kind": "svg",
+        "file": "by.svg"
+      },
+      "label": "prep",
+      "explanation": "📦 By สะกดว่า B - Y แปลว่า ข้างๆ (อยู่ติดกัน) เช่น ลูกบอลอยู่ข้างๆ กล่อง (It’s by the box.) จ้า",
+      "syllable": "by"
+    },
+    {
+      "id": "igloo",
+      "word": "Igloo",
+      "meaning": "บ้านน้ำแข็ง",
+      "media": {
+        "kind": "svg",
+        "file": "igloo.svg"
+      },
+      "label": "n",
+      "explanation": "🧊 Igloo สะกดว่า I - G - L - O - O แปลว่า บ้านน้ำแข็ง บ้านทรงโดมที่สร้างจากก้อนน้ำแข็ง (ใช้ an นำหน้าเป็น an igloo) จ้า",
+      "syllable": "ig-loo"
+    },
+    {
+      "id": "bib",
+      "word": "Bib",
+      "meaning": "ผ้ากันเปื้อน",
+      "media": {
+        "kind": "svg",
+        "file": "bib.svg"
+      },
+      "label": "n",
+      "explanation": "👶 Bib สะกดว่า B - I - B แปลว่า ผ้ากันเปื้อน ผ้าคล้องคอสำหรับกันเปื้อนเวลารับประทานอาหารจ้า",
+      "syllable": "bib"
+    },
+    {
+      "id": "big",
+      "word": "Big",
+      "meaning": "ใหญ่",
+      "media": {
+        "kind": "svg",
+        "file": "big.svg"
+      },
+      "label": "n",
+      "explanation": "🎈 Big สะกดว่า B - I - G แปลว่า ใหญ่ มีขนาดใหญ่โตกว่าสิ่งของทั่วๆ ไปจ้า",
+      "syllable": "big"
+    },
+    {
+      "id": "pit",
+      "word": "Pit",
+      "meaning": "หลุม",
+      "media": {
+        "kind": "svg",
+        "file": "pit.svg"
+      },
+      "label": "n",
+      "explanation": "🕳️ Pit สะกดว่า P - I - T แปลว่า หลุม หลุมลึกที่อยู่บนพื้นดินจ้า",
+      "syllable": "pit"
+    },
+    {
+      "id": "dig",
+      "word": "Dig",
+      "meaning": "ขุด",
+      "media": {
+        "kind": "svg",
+        "file": "dig.svg"
+      },
+      "label": "v",
+      "explanation": "⛏️ Dig สะกดว่า D - I - G แปลว่า ขุด การใช้พลั่วหรือมือขุดดินให้เป็นหลุมจ้า",
+      "syllable": "dig"
+    }
+  ]
+}

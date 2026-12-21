@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_7",
+  "sentences": [
+    {
+      "id": "u7-s1",
+      "prompt": "Let's Talk",
+      "en": "I'm hungry. I want an apple.",
+      "th": "ฉันหิว ฉันอยากกินแอปเปิล",
+      "grammarIds": ["im-hungry-thirsty"],
+      "wordIds": ["hungry", "want"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [58, 59] }
+    },
+    {
+      "id": "u7-s2",
+      "prompt": "Let's Talk",
+      "en": "I'm thirsty. I want juice.",
+      "th": "ฉันกระหายน้ำ ฉันอยากดื่มน้ำผลไม้",
+      "grammarIds": ["im-hungry-thirsty"],
+      "wordIds": ["thirsty", "want"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [58, 59] }
+    },
+    {
+      "id": "u7-s3",
+      "prompt": "Let's Talk",
+      "en": "Here you are. Thank you. You're welcome.",
+      "th": "นี่จ้ะ — ขอบคุณ — ด้วยความยินดี",
+      "grammarIds": ["here-you-are"],
+      "wordIds": ["welcome"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [58, 59] }
+    },
+    {
+      "id": "u7-s4",
+      "prompt": "Let's Learn",
+      "en": "What do you want? I want a banana.",
+      "th": "คุณต้องการอะไร? ฉันต้องการกล้วย",
+      "grammarIds": ["what-do-you-want"],
+      "wordIds": ["want", "banana"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [60, 61] }
+    },
+    {
+      "id": "u7-s5",
+      "prompt": "Let's Learn",
+      "en": "I want a cookie and a sandwich.",
+      "th": "ฉันต้องการคุกกี้และแซนด์วิช",
+      "grammarIds": ["what-do-you-want"],
+      "wordIds": ["want", "cookie", "sandwich"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [60, 61] }
+    },
+    {
+      "id": "u7-s6",
+      "prompt": "Let's Learn More",
+      "en": "I want chicken. I don't want fish.",
+      "th": "ฉันอยากกินไก่ ฉันไม่อยากกินปลา",
+      "grammarIds": ["want-dont-want"],
+      "wordIds": ["want", "chicken", "fish"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [62, 63] }
+    },
+    {
+      "id": "u7-s7",
+      "prompt": "Let's Learn More",
+      "en": "Do you want pizza? Yes, I do.",
+      "th": "คุณอยากกินพิซซ่าไหม? ใช่ ฉันอยากกิน",
+      "grammarIds": ["do-you-want"],
+      "wordIds": ["want", "pizza"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [62, 63] }
+    },
+    {
+      "id": "u7-s8",
+      "prompt": "Let's Learn More",
+      "en": "Do you want rice? No, I don't.",
+      "th": "คุณอยากกินข้าวไหม? ไม่ ฉันไม่อยากกิน",
+      "grammarIds": ["do-you-want"],
+      "wordIds": ["want", "rice"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [62, 63] }
+    },
+    {
+      "id": "u7-s9",
+      "prompt": "Listen and do",
+      "en": "Wash your hands.",
+      "th": "ล้างมือของคุณ",
+      "wordIds": ["wash"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [63, 63] }
+    },
+    {
+      "id": "u7-s10",
+      "prompt": "Listen and do",
+      "en": "Eat pizza.",
+      "th": "กินพิซซ่า",
+      "wordIds": ["eat", "pizza"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [63, 63] }
+    },
+    {
+      "id": "u7-s11",
+      "prompt": "Listen and do",
+      "en": "Drink milk.",
+      "th": "ดื่มนม",
+      "wordIds": ["drink", "milk"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [63, 63] }
+    },
+    {
+      "id": "u7-s12",
+      "prompt": "Listen and do",
+      "en": "Brush your teeth.",
+      "th": "แปรงฟันของคุณ",
+      "wordIds": ["brush"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 7, "pages": [63, 63] }
+    }
+  ]
+}

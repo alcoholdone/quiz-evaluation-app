@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_1",
+  "sentences": [
+    {
+      "id": "u1-s1",
+      "prompt": "Let's Talk",
+      "en": "What's your name? My name is Kate.",
+      "th": "คุณชื่ออะไร? ฉันชื่อเคท",
+      "grammarIds": ["whats-your-name"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [4, 5] }
+    },
+    {
+      "id": "u1-s2",
+      "prompt": "Let's Learn",
+      "en": "What's this? It's a pencil.",
+      "th": "นี่คืออะไร? มันคือดินสอ",
+      "grammarIds": ["whats-this-a-an"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [6, 7] }
+    },
+    {
+      "id": "u1-s3",
+      "prompt": "Let's Learn",
+      "en": "What's this? It's an eraser.",
+      "th": "นี่คืออะไร? มันคือยางลบ",
+      "grammarIds": ["whats-this-a-an"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [6, 7] }
+    },
+    {
+      "id": "u1-s4",
+      "prompt": "Let's Learn More",
+      "en": "This is a map. Is this a poster? Yes, it is.",
+      "th": "นี่คือแผนที่ นี่คือโปสเตอร์ใช่ไหม? ใช่",
+      "grammarIds": ["is-this-yes-no"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [8, 9] }
+    },
+    {
+      "id": "u1-s5",
+      "prompt": "Listen and do",
+      "en": "Open your book.",
+      "th": "เปิดหนังสือของคุณ",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [9, 9] }
+    },
+    {
+      "id": "u1-s6",
+      "prompt": "Listen and do",
+      "en": "Close your book.",
+      "th": "ปิดหนังสือของคุณ",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [9, 9] }
+    },
+    {
+      "id": "u1-s7",
+      "prompt": "Listen and do",
+      "en": "Take out your book.",
+      "th": "หยิบหนังสือของคุณออกมา",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [9, 9] }
+    },
+    {
+      "id": "u1-s8",
+      "prompt": "Listen and do",
+      "en": "Put away your book.",
+      "th": "เก็บหนังสือของคุณเข้าที่",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1, "pages": [9, 9] }
+    },
+    {
+      "id": "u1-s9",
+      "prompt": "Classroom Command",
+      "en": "Listen.",
+      "th": "ฟัง (ตั้งใจฟังเสียงต่างๆ)",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1 }
+    },
+    {
+      "id": "u1-s10",
+      "prompt": "Classroom Command",
+      "en": "Look.",
+      "th": "มองดู",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 1 }
+    }
+  ]
+}

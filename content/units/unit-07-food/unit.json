@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "unit_7",
+  "slug": "unit-07-food",
+  "order": 7,
+  "term": 2,
+  "title": "Unit 7: Food",
+  "code": "Unit 7",
+  "titleEn": "Food",
+  "titleTh": "อาหารและเครื่องดื่ม",
+  "icon": "🍕",
+  "accent": "coral",
+  "bookRef": {
+    "book": "Let's Go 1 (4th Edition)",
+    "unitNumber": 7,
+    "pages": [58, 65]
+  }
+}

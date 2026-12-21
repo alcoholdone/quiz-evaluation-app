@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_8",
+  "sentences": [
+    {
+      "id": "u8-s1",
+      "prompt": "Let's Talk",
+      "en": "What's your favorite color? Red.",
+      "th": "สีโปรดของคุณคือสีอะไร? สีแดง",
+      "grammarIds": ["favorite-color"],
+      "wordIds": ["favorite", "color"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [66, 67] }
+    },
+    {
+      "id": "u8-s2",
+      "prompt": "Let's Talk",
+      "en": "What about you? I like blue.",
+      "th": "แล้วคุณล่ะ? ฉันชอบสีน้ำเงิน",
+      "grammarIds": ["favorite-color"],
+      "wordIds": ["color"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [66, 67] }
+    },
+    {
+      "id": "u8-s3",
+      "prompt": "Let's Learn",
+      "en": "There's a rabbit. I like rabbits.",
+      "th": "มีกระต่าย 1 ตัว ฉันชอบกระต่าย",
+      "grammarIds": ["theres-a-i-like"],
+      "wordIds": ["rabbit"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [68, 69] }
+    },
+    {
+      "id": "u8-s4",
+      "prompt": "Let's Learn",
+      "en": "What do you like? I like frogs.",
+      "th": "คุณชอบอะไร? ฉันชอบกบ",
+      "grammarIds": ["what-do-you-like"],
+      "wordIds": ["frog"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [68, 69] }
+    },
+    {
+      "id": "u8-s5",
+      "prompt": "Let's Learn More",
+      "en": "I like monkeys. I don't like lions.",
+      "th": "ฉันชอบลิง ฉันไม่ชอบสิงโต",
+      "grammarIds": ["what-do-you-like"],
+      "wordIds": ["monkey", "lion"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [70, 71] }
+    },
+    {
+      "id": "u8-s6",
+      "prompt": "Let's Learn More",
+      "en": "I like giraffes and elephants.",
+      "th": "ฉันชอบยีราฟและช้าง",
+      "grammarIds": ["singular-plural-animals"],
+      "wordIds": ["giraffe", "elephant"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [70, 71] }
+    },
+    {
+      "id": "u8-s7",
+      "prompt": "Listen and do",
+      "en": "Hear a lion.",
+      "th": "ฟังเสียงสิงโต",
+      "wordIds": ["hear", "lion"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [71, 71] }
+    },
+    {
+      "id": "u8-s8",
+      "prompt": "Listen and do",
+      "en": "See a rabbit.",
+      "th": "ดูกระต่าย",
+      "wordIds": ["see", "rabbit"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [71, 71] }
+    },
+    {
+      "id": "u8-s9",
+      "prompt": "Listen and do",
+      "en": "Feed a fish.",
+      "th": "ให้อาหารปลา",
+      "wordIds": ["feed"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [71, 71] }
+    },
+    {
+      "id": "u8-s10",
+      "prompt": "Listen and do",
+      "en": "Pet a goat.",
+      "th": "ลูบหัวแพะเบาๆ",
+      "wordIds": ["pet"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 8, "pages": [71, 71] }
+    }
+  ]
+}

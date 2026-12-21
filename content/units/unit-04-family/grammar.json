@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_4",
+  "patterns": [
+    {
+      "id": "nice-to-meet-you",
+      "pattern": "It's nice to meet you. — It's nice to meet you, too.",
+      "meaningTh": "ยินดีที่ได้รู้จัก — ยินดีที่ได้รู้จักเช่นกัน",
+      "examples": [
+        { "en": "It's nice to meet you, Scott.", "th": "ยินดีที่ได้รู้จัก สก็อตต์" },
+        { "en": "It's nice to meet you, too.", "th": "ยินดีที่ได้รู้จักเช่นกัน" }
+      ],
+      "notes": "คำว่า too แปลว่า เช่นกัน / ด้วย",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [30, 31] }
+    },
+    {
+      "id": "whos-she-he",
+      "pattern": "Who's she/he? — She's/He's my ...",
+      "meaningTh": "เธอ/เขาคือใคร? — เธอ/เขาคือ...ของฉัน",
+      "examples": [
+        { "en": "Who's she? She's my grandmother.", "th": "เธอคือใคร? เธอคือคุณยาย/คุณย่าของฉัน" },
+        { "en": "Who's he? He's my grandfather.", "th": "เขาคือใคร? เขาคือคุณตา/คุณปู่ของฉัน" }
+      ],
+      "notes": "ผู้หญิงใช้ she (She's = She is), ผู้ชายใช้ he (He's = He is)",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [32, 33] }
+    },
+    {
+      "id": "describing-people",
+      "pattern": "She's pretty. / He's tall.",
+      "meaningTh": "เธอน่ารัก/สวย / เขาสูง",
+      "examples": [
+        { "en": "She's my mother. She's pretty.", "th": "เธอคือแม่ของฉัน เธอสวย" },
+        { "en": "He's my father. He's tall.", "th": "เขาคือพ่อของฉัน เขาสูง" }
+      ],
+      "notes": "คำคุณศัพท์ใช้บอกลักษณะคน เช่น tall, short, young, old, pretty, handsome",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [34, 35] }
+    },
+    {
+      "id": "is-he-short",
+      "pattern": "Is he short? — Yes, he is. / No, he isn't.",
+      "meaningTh": "เขาเตี้ยใช่ไหม? — ใช่ / ไม่ใช่",
+      "examples": [
+        { "en": "Is he short?", "th": "เขาเตี้ยใช่ไหม?" },
+        { "en": "Yes, he is. / No, he isn't.", "th": "ใช่ เขาเตี้ย / ไม่ เขาไม่เตี้ย" }
+      ],
+      "notes": "ถามด้วย he ตอบด้วย he, ถามด้วย she ตอบด้วย she",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [34, 35] }
+    },
+    {
+      "id": "phonics-a",
+      "pattern": "Phonics: Aa (apple, cat, cap, bag)",
+      "meaningTh": "ฝึกออกเสียงตัว A เสียงสั้น /æ/",
+      "examples": [
+        { "en": "apple, cat, cap, bag", "th": "แอปเปิล, แมว, หมวกแก๊ป, กระเป๋า" }
+      ],
+      "notes": "Aa เสียงสั้นออกเสียงแอะ (แอป/แคท/แคพ/แบก)",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 4, "pages": [36, 37] }
+    }
+  ]
+}

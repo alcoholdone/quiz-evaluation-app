@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_6",
+  "sentences": [
+    {
+      "id": "u6-s1",
+      "prompt": "Let's Talk",
+      "en": "How's the weather? It's sunny.",
+      "th": "สภาพอากาศเป็นอย่างไร? อากาศแดดออก",
+      "grammarIds": ["hows-the-weather"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [48, 49] }
+    },
+    {
+      "id": "u6-s2",
+      "prompt": "Let's Learn",
+      "en": "How many flowers are there? There is one flower.",
+      "th": "มีดอกไม้กี่ดอก? มีดอกไม้ 1 ดอก",
+      "grammarIds": ["how-many-are-there"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [50, 51] }
+    },
+    {
+      "id": "u6-s3",
+      "prompt": "Let's Learn",
+      "en": "How many trees are there? There are four trees.",
+      "th": "มีต้นไม้กี่ต้น? มีต้นไม้ 4 ต้น",
+      "grammarIds": ["how-many-are-there"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [50, 51] }
+    },
+    {
+      "id": "u6-s4",
+      "prompt": "Let's Learn More",
+      "en": "Where's the bat? It's on the table.",
+      "th": "ไม้เบสบอลอยู่ที่ไหน? มันอยู่บนโต๊ะ",
+      "grammarIds": ["wheres-the"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [52, 53] }
+    },
+    {
+      "id": "u6-s5",
+      "prompt": "Let's Learn More",
+      "en": "Where are the balls? They're under the table.",
+      "th": "ลูกบอลอยู่ที่ไหน? พวกมันอยู่ใต้โต๊ะ",
+      "grammarIds": ["where-are-the"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [52, 53] }
+    },
+    {
+      "id": "u6-s6",
+      "prompt": "Listen and do",
+      "en": "Put the bat on the table.",
+      "th": "วางไม้เบสบอลบนโต๊ะ",
+      "grammarIds": ["wheres-the"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [53, 53] }
+    },
+    {
+      "id": "u6-s7",
+      "prompt": "Listen and do",
+      "en": "Put the ball in the bag.",
+      "th": "ใส่ลูกบอลลงในกระเป๋า",
+      "grammarIds": ["wheres-the"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [53, 53] }
+    },
+    {
+      "id": "u6-s8",
+      "prompt": "Listen and do",
+      "en": "Put the book under the desk.",
+      "th": "วางหนังสือใต้โต๊ะเรียน",
+      "grammarIds": ["wheres-the"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [53, 53] }
+    },
+    {
+      "id": "u6-s9",
+      "prompt": "Listen and do",
+      "en": "Put the bag by the tree.",
+      "th": "วางกระเป๋าไว้ข้างต้นไม้",
+      "grammarIds": ["wheres-the"],
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [53, 53] }
+    }
+  ]
+}

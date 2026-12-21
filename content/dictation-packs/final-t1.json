@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "dict_final_t1",
+  "term": 1,
+  "kind": "final",
+  "label": "รวมปลายภาค เทอม 1",
+  "subtitle": "Unit 3–4",
+  "unitIds": ["unit_3", "unit_4"],
+  "words": [
+    { "unitId": "unit_3", "word": "friend" },
+    { "unitId": "unit_3", "word": "notebook" },
+    { "unitId": "unit_3", "word": "door" },
+    { "unitId": "unit_3", "word": "tiger" },
+    { "unitId": "unit_3", "word": "duck" },
+    { "unitId": "unit_3", "word": "count" },
+    { "unitId": "unit_4", "word": "mother" },
+    { "unitId": "unit_4", "word": "father" },
+    { "unitId": "unit_4", "word": "sister" },
+    { "unitId": "unit_4", "word": "brother" },
+    { "unitId": "unit_4", "word": "tall" },
+    { "unitId": "unit_4", "word": "short" }
+  ]
+}

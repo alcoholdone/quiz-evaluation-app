@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_2",
+  "patterns": [
+    {
+      "id": "how-are-you",
+      "pattern": "How are you? — I'm fine. Thank you.",
+      "meaningTh": "คุณสบายดีไหม? — ฉันสบายดี ขอบคุณ",
+      "examples": [
+        { "en": "How are you?", "th": "คุณสบายดีไหม?" },
+        { "en": "I'm fine. Thank you.", "th": "ฉันสบายดี ขอบคุณ" }
+      ],
+      "notes": "I'm ย่อมาจาก I am ใช้ทักทายถามสารทุกข์สุกดิบ",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [12, 13] }
+    },
+    {
+      "id": "what-color-is-this",
+      "pattern": "What color is this? — It's ...",
+      "meaningTh": "นี่คือสีอะไร? — มันคือสี ...",
+      "examples": [
+        { "en": "What color is this?", "th": "นี่คือสีอะไร?" },
+        { "en": "It's orange.", "th": "มันคือสีส้ม" },
+        { "en": "This is a pencil. It's yellow and pink.", "th": "นี่คือดินสอ มันสีเหลืองและสีชมพู" }
+      ],
+      "notes": "ตอบชื่อสีได้เลย ไม่ต้องใส่ a/an หน้าชื่อสี",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [14, 15] }
+    },
+    {
+      "id": "its-a-color-shape",
+      "pattern": "It's a [color] [shape].",
+      "meaningTh": "มันคือรูปทรงสี...",
+      "examples": [
+        { "en": "This is a star. It's blue.", "th": "นี่คือดาว มันสีฟ้า" },
+        { "en": "It's a blue star.", "th": "มันคือดาวสีฟ้า" }
+      ],
+      "notes": "ภาษาอังกฤษวางสี (คำคุณศัพท์) ไว้หน้ารูปทรง (คำนาม) เช่น a blue star",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [16, 17] }
+    },
+    {
+      "id": "is-this-color-shape",
+      "pattern": "Is this a [color] [shape]? — Yes, it is. / No, it isn't.",
+      "meaningTh": "นี่คือรูปทรงสี... ใช่ไหม? — ใช่ / ไม่ใช่",
+      "examples": [
+        { "en": "Is this a red square?", "th": "นี่คือสี่เหลี่ยมจัตุรัสสีแดงใช่ไหม?" },
+        { "en": "Yes, it is. / No, it isn't.", "th": "ใช่ / ไม่ใช่" }
+      ],
+      "notes": "ต้องดูทั้งสีและรูปทรงให้ตรงก่อนตอบ Yes",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [16, 17] }
+    },
+    {
+      "id": "phonics-c-g",
+      "pattern": "Phonics: Cc & Gg",
+      "meaningTh": "ฝึกออกเสียงต้นคำตัว C และตัว G",
+      "examples": [
+        { "en": "Cc: cat, coat, cow", "th": "แมว, เสื้อโค้ต, วัว" },
+        { "en": "Gg: girl, gate, goat", "th": "เด็กผู้หญิง, ประตูรั้ว, แพะ" }
+      ],
+      "notes": "Cc ออกเสียง /k/ (ค) และ Gg ออกเสียง /g/ (ก)",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 2, "pages": [18, 19] }
+    }
+  ]
+}

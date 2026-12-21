@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_5",
+  "words": [
+    {
+      "id": "birthday",
+      "word": "Birthday",
+      "meaning": "วันเกิด",
+      "media": {
+        "kind": "svg",
+        "file": "birthday.svg"
+      },
+      "label": "n",
+      "explanation": "🎂 Birthday สะกดว่า B - I - R - T - H - D - A - Y แปลว่า วันเกิด คือวันครบรอบวันที่เราเกิดมาจ้า",
+      "syllable": "birth-day"
+    },
+    {
+      "id": "year",
+      "word": "Year",
+      "meaning": "ปี",
+      "media": {
+        "kind": "svg",
+        "file": "year.svg"
+      },
+      "label": "n",
+      "explanation": "📅 Year สะกดว่า Y - E - A - R แปลว่า ปี ใช้บอกช่วงเวลา 1 ปี หรือบอกอายุจ้า",
+      "syllable": "year"
+    },
+    {
+      "id": "yo-yo",
+      "word": "Yo-yo",
+      "meaning": "ลูกดิ่ง",
+      "media": {
+        "kind": "svg",
+        "file": "yo-yo.svg"
+      },
+      "label": "n",
+      "explanation": "🪀 Yo-yo สะกดว่า Y - O - Y - O แปลว่า ลูกดิ่ง ของเล่นทรงกลมที่มีเชือกผูก หมุนขึ้นลงแสนสนุกจ้า",
+      "syllable": "yo-yo"
+    },
+    {
+      "id": "baseball",
+      "word": "Baseball",
+      "meaning": "ลูกเบสบอล",
+      "media": {
+        "kind": "svg",
+        "file": "baseball.svg"
+      },
+      "label": "n",
+      "explanation": "⚾ Baseball สะกดว่า B - A - S - E - B - A - L - L แปลว่า ลูกเบสบอล ลูกบอลกลมสีขาวมีรอยเย็บสีแดงจ้า",
+      "syllable": "base-ball"
+    },
+    {
+      "id": "kite",
+      "word": "Kite",
+      "meaning": "ว่าว",
+      "media": {
+        "kind": "svg",
+        "file": "kite.svg"
+      },
+      "label": "n",
+      "explanation": "🪁 Kite สะกดว่า K - I - T - E แปลว่า ว่าว ของเล่นติดเชือกลอยบนท้องฟ้าด้วยแรงลมจ้า",
+      "syllable": "kite"
+    },
+    {
+      "id": "doll",
+      "word": "Doll",
+      "meaning": "ตุ๊กตา",
+      "media": {
+        "kind": "svg",
+        "file": "doll.svg"
+      },
+      "label": "n",
+      "explanation": "🪆 Doll สะกดว่า D - O - L - L แปลว่า ตุ๊กตา ของเล่นรูปคนหรือเด็กผู้หญิงน่ารักๆ จ้า",
+      "syllable": "doll"
+    },
+    {
+      "id": "car",
+      "word": "Car",
+      "meaning": "รถยนต์",
+      "media": {
+        "kind": "svg",
+        "file": "car.svg"
+      },
+      "label": "n",
+      "explanation": "🚗 Car สะกดว่า C - A - R แปลว่า รถยนต์ ยานพาหนะสี่ล้อวิ่งบนถนนจ้า",
+      "syllable": "car"
+    },
+    {
+      "id": "robot",
+      "word": "Robot",
+      "meaning": "หุ่นยนต์",
+      "media": {
+        "kind": "svg",
+        "file": "robot.svg"
+      },
+      "label": "n",
+      "explanation": "🤖 Robot สะกดว่า R - O - B - O - T แปลว่า หุ่นยนต์ หุ่นยนต์ของเล่นสุดเท่ขยับได้จ้า",
+      "syllable": "ro-bot"
+    },
+    {
+      "id": "bicycle",
+      "word": "Bicycle",
+      "meaning": "จักรยาน",
+      "media": {
+        "kind": "svg",
+        "file": "bicycle.svg"
+      },
+      "label": "n",
+      "explanation": "🚲 Bicycle สะกดว่า B - I - C - Y - C - L - E แปลว่า จักรยาน ยานพาหนะสองล้อที่เราใช้เท้าปั่นจ้า",
+      "syllable": "bi-cy-cle"
+    },
+    {
+      "id": "jump-rope",
+      "word": "Jump rope",
+      "meaning": "เชือกกระโดด",
+      "media": {
+        "kind": "svg",
+        "file": "jump-rope.svg"
+      },
+      "label": "n",
+      "explanation": "🪢 Jump rope สะกดว่า J - U - M - P  R - O - P - E แปลว่า เชือกกระโดด อุปกรณ์สำหรับกระโดดออกกำลังกายจ้า",
+      "syllable": "jump rope"
+    },
+    {
+      "id": "puzzle",
+      "word": "Puzzle",
+      "meaning": "เกมต่อรูปภาพ",
+      "media": {
+        "kind": "svg",
+        "file": "puzzle.svg"
+      },
+      "label": "n",
+      "explanation": "🧩 Puzzle สะกดว่า P - U - Z - Z - L - E แปลว่า เกมต่อรูปภาพ นำชิ้นส่วนภาพมาต่อให้สมบูรณ์จ้า",
+      "syllable": "puz-zle"
+    },
+    {
+      "id": "bat",
+      "word": "Bat",
+      "meaning": "ไม้ตีเบสบอล",
+      "media": {
+        "kind": "svg",
+        "file": "bat.svg"
+      },
+      "label": "n",
+      "explanation": "🏏 Bat สะกดว่า B - A - T แปลว่า ไม้ตีเบสบอล ไม้สำหรับตีลูกเบสบอลให้ลอยไปไกลจ้า",
+      "syllable": "bat"
+    },
+    {
+      "id": "big",
+      "word": "Big",
+      "meaning": "ใหญ่",
+      "media": {
+        "kind": "svg",
+        "file": "big.svg"
+      },
+      "label": "adj",
+      "explanation": "🐘 Big สะกดว่า B - I - G แปลว่า ใหญ่ ใช้บอกว่าสิ่งของหรือสัตว์มีขนาดใหญ่จ้า",
+      "syllable": "big"
+    },
+    {
+      "id": "little",
+      "word": "Little",
+      "meaning": "เล็ก",
+      "media": {
+        "kind": "svg",
+        "file": "little.svg"
+      },
+      "label": "adj",
+      "explanation": "🐭 Little สะกดว่า L - I - T - T - L - E แปลว่า เล็ก ใช้บอกว่าสิ่งของหรือสัตว์มีขนาดเล็กจ้า",
+      "syllable": "lit-tle"
+    },
+    {
+      "id": "new",
+      "word": "New",
+      "meaning": "ใหม่",
+      "media": {
+        "kind": "svg",
+        "file": "new.svg"
+      },
+      "label": "adj",
+      "explanation": "✨ New สะกดว่า N - E - W แปลว่า ใหม่ ของที่เพิ่งได้มาใหม่ยังไม่เคยใช้งานจ้า",
+      "syllable": "new"
+    },
+    {
+      "id": "old",
+      "word": "Old",
+      "meaning": "เก่า",
+      "media": {
+        "kind": "svg",
+        "file": "old.svg"
+      },
+      "label": "adj",
+      "explanation": "📦 Old สะกดว่า O - L - D แปลว่า เก่า สิ่งของที่ผ่านการใช้งานมานานแล้วจ้า",
+      "syllable": "old"
+    },
+    {
+      "id": "long",
+      "word": "Long",
+      "meaning": "ยาว",
+      "media": {
+        "kind": "svg",
+        "file": "long.svg"
+      },
+      "label": "adj",
+      "explanation": "📏 Long สะกดว่า L - O - N - G แปลว่า ยาว สิ่งของที่มีความยาวมากจ้า",
+      "syllable": "long"
+    },
+    {
+      "id": "short",
+      "word": "Short",
+      "meaning": "สั้น",
+      "media": {
+        "kind": "svg",
+        "file": "short.svg"
+      },
+      "label": "adj",
+      "explanation": "✏️ Short สะกดว่า S - H - O - R - T แปลว่า สั้น สิ่งของที่มีความยาวน้อย เป็นคำตรงข้ามกับ Long จ้า",
+      "syllable": "short"
+    },
+    {
+      "id": "round",
+      "word": "Round",
+      "meaning": "กลม",
+      "media": {
+        "kind": "svg",
+        "file": "round.svg"
+      },
+      "label": "adj",
+      "explanation": "🟡 Round สะกดว่า R - O - U - N - D แปลว่า กลม มีรูปร่างกลมเหมือนลูกบอลหรือวงกลมจ้า",
+      "syllable": "round"
+    },
+    {
+      "id": "square",
+      "word": "Square",
+      "meaning": "สี่เหลี่ยมจัตุรัส",
+      "media": {
+        "kind": "svg",
+        "file": "square.svg"
+      },
+      "label": "adj",
+      "explanation": "🟦 Square สะกดว่า S - Q - U - A - R - E แปลว่า สี่เหลี่ยมจัตุรัส มีด้านเท่ากัน 4 ด้านและมุมฉากจ้า",
+      "syllable": "square"
+    },
+    {
+      "id": "ride",
+      "word": "Ride",
+      "meaning": "ขี่",
+      "media": {
+        "kind": "svg",
+        "file": "ride.svg"
+      },
+      "label": "v",
+      "explanation": "🚴 Ride สะกดว่า R - I - D - E แปลว่า ขี่ เช่น Ride a bicycle ขี่จักรยาน หรือขี่ม้าจ้า",
+      "syllable": "ride"
+    },
+    {
+      "id": "jump",
+      "word": "Jump",
+      "meaning": "กระโดด",
+      "media": {
+        "kind": "svg",
+        "file": "jump.svg"
+      },
+      "label": "v",
+      "explanation": "🦘 Jump สะกดว่า J - U - M - P แปลว่า กระโดด เช่น Jump high กระโดดขึ้นสูงๆ จ้า",
+      "syllable": "jump"
+    },
+    {
+      "id": "throw",
+      "word": "Throw",
+      "meaning": "ขว้าง, ปา",
+      "media": {
+        "kind": "svg",
+        "file": "throw.svg"
+      },
+      "label": "v",
+      "explanation": "⚾ Throw สะกดว่า T - H - R - O - W แปลว่า ขว้าง หรือ ปา เช่น Throw a ball ขว้างลูกบอลจ้า",
+      "syllable": "throw"
+    },
+    {
+      "id": "catch",
+      "word": "Catch",
+      "meaning": "จับ, คว้า",
+      "media": {
+        "kind": "svg",
+        "file": "catch.svg"
+      },
+      "label": "v",
+      "explanation": "🧤 Catch สะกดว่า C - A - T - C - H แปลว่า จับ หรือ คว้า เช่น Catch a ball จับลูกบอลด้วยถุงมือจ้า",
+      "syllable": "catch"
+    },
+    {
+      "id": "egg",
+      "word": "Egg",
+      "meaning": "ไข่",
+      "media": {
+        "kind": "svg",
+        "file": "egg.svg"
+      },
+      "label": "n",
+      "explanation": "🥚 Egg สะกดว่า E - G - G แปลว่า ไข่ อาหารแสนอร่อยและมีประโยชน์จ้า",
+      "syllable": "egg"
+    },
+    {
+      "id": "bed",
+      "word": "Bed",
+      "meaning": "เตียง",
+      "media": {
+        "kind": "svg",
+        "file": "bed.svg"
+      },
+      "label": "n",
+      "explanation": "🛏️ Bed สะกดว่า B - E - D แปลว่า เตียง ที่นอนนุ่มๆ สำหรับนอนหลับพักผ่อนจ้า",
+      "syllable": "bed"
+    },
+    {
+      "id": "pet",
+      "word": "Pet",
+      "meaning": "สัตว์เลี้ยง",
+      "media": {
+        "kind": "svg",
+        "file": "pet.svg"
+      },
+      "label": "n",
+      "explanation": "🐶 Pet สะกดว่า P - E - T แปลว่า สัตว์เลี้ยง เช่น สุนัขหรือแมวแสนน่ารักที่เราเลี้ยงไว้จ้า",
+      "syllable": "pet"
+    },
+    {
+      "id": "peg",
+      "word": "Peg",
+      "meaning": "หมุด",
+      "media": {
+        "kind": "svg",
+        "file": "peg.svg"
+      },
+      "label": "n",
+      "explanation": "📌 Peg สะกดว่า P - E - G แปลว่า หมุด หรือ ที่หนีบผ้า เอาไว้กลัดหรือยึดติดสิ่งของจ้า",
+      "syllable": "peg"
+    }
+  ]
+}

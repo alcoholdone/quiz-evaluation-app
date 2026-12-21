@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_6",
+  "patterns": [
+    {
+      "id": "hows-the-weather",
+      "pattern": "How's the weather? — It's ...",
+      "meaningTh": "สภาพอากาศเป็นอย่างไร? — มัน...",
+      "examples": [
+        { "en": "How's the weather?", "th": "สภาพอากาศเป็นอย่างไร?" },
+        { "en": "It's sunny. / It's rainy.", "th": "อากาศแดดออก / ฝนตก" }
+      ],
+      "notes": "คำบอกอากาศ: sunny, rainy, windy, cloudy, snowy",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [48, 49] }
+    },
+    {
+      "id": "how-many-are-there",
+      "pattern": "How many ... are there? — There is one ... / There are ...",
+      "meaningTh": "มี ... อยู่กี่อัน/กี่ต้น? — มี 1 อัน / มีหลายอัน",
+      "examples": [
+        { "en": "How many flowers are there? There is one flower.", "th": "มีดอกไม้กี่ดอก? มีดอกไม้ 1 ดอก" },
+        { "en": "How many trees are there? There are four trees.", "th": "มีต้นไม้กี่ต้น? มีต้นไม้ 4 ต้น" }
+      ],
+      "notes": "1 อย่างใช้ There is one ..., มากกว่า 1 ใช้ There are [number] ...s",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [50, 51] }
+    },
+    {
+      "id": "wheres-the",
+      "pattern": "Where's the ...? — It's in / on / under / by ...",
+      "meaningTh": "...อยู่ที่ไหน? (1 ชิ้น) — มันอยู่ใน / บน / ใต้ / ข้าง ...",
+      "examples": [
+        { "en": "Where's the bat?", "th": "ไม้เบสบอลอยู่ที่ไหน?" },
+        { "en": "It's on the table.", "th": "มันอยู่บนโต๊ะ" }
+      ],
+      "notes": "in = ข้างใน, on = บน, under = ข้างใต้, by = ข้างๆ",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [52, 53] }
+    },
+    {
+      "id": "where-are-the",
+      "pattern": "Where are the ...? — They're in / on / under / by ...",
+      "meaningTh": "...อยู่ที่ไหน? (หลายชิ้น) — พวกมันอยู่ใน / บน / ใต้ / ข้าง ...",
+      "examples": [
+        { "en": "Where are the balls?", "th": "ลูกบอลหลายลูกอยู่ที่ไหน?" },
+        { "en": "They're under the table.", "th": "พวกมันอยู่ใต้โต๊ะ" }
+      ],
+      "notes": "หลายชิ้นใช้ Where are และตอบด้วย They're",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [52, 53] }
+    },
+    {
+      "id": "phonics-i",
+      "pattern": "Phonics: Ii (igloo, bib, big, pit)",
+      "meaningTh": "ฝึกออกเสียงตัว I เสียงสั้น /ɪ/",
+      "examples": [
+        { "en": "igloo, bib, big, pit", "th": "กระท่อมน้ำแข็ง, ผ้ากันเปื้อนเด็ก, ใหญ่, หลุม" }
+      ],
+      "notes": "Ii เสียงสั้นออกเสียงอิ (อิก/บิบ/บิก/พิท)",
+      "bookRef": { "book": "Let's Go 1 (4th Edition)", "unitNumber": 6, "pages": [54, 55] }
+    }
+  ]
+}

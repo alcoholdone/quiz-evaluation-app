@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "final_exam_prep",
+  "term": 1,
+  "scope": "term",
+  "examKind": "final",
+  "icon": "🏆",
+  "title": "ติวสอบปลายภาค",
+  "subtitle": "Unit 3–4 + Grammar",
+  "questionCount": 29,
+  "bonusStars": 25,
+  "theme": "final",
+  "sections": [
+    {
+      "kind": "vocab-mix",
+      "count": 8,
+      "units": ["unit_3", "unit_4"],
+      "types": [
+        "audio",
+        "audio",
+        "audio",
+        "visual_word",
+        "visual_word",
+        "visual_word",
+        "thai_image",
+        "thai_image"
+      ]
+    },
+    {
+      "kind": "singular-plural",
+      "count": 3,
+      "skill": "Grammar: Singular/Plural",
+      "unitSlugForSvg": "unit-03-friends",
+      "items": [
+        { "sg": "a crayon", "pl": "crayons", "meaning": "สีเทียน", "media": { "kind": "emoji", "value": "🖍️" } },
+        { "sg": "a marker", "pl": "markers", "meaning": "ปากกาเมจิก", "media": { "kind": "emoji", "value": "🖊️" } },
+        { "sg": "a notebook", "pl": "notebooks", "meaning": "สมุด", "media": { "kind": "emoji", "value": "📓" } },
+        { "sg": "a pencil case", "pl": "pencil cases", "meaning": "กล่องดินสอ", "media": { "kind": "svg", "file": "pencil-case.svg" } },
+        { "sg": "a CD", "pl": "CDs", "meaning": "แผ่นซีดี", "media": { "kind": "emoji", "value": "💿" } },
+        { "sg": "a video game", "pl": "video games", "meaning": "วีดีโอเกม", "media": { "kind": "emoji", "value": "🎮" } },
+        { "sg": "a cell phone", "pl": "cell phones", "meaning": "โทรศัพท์", "media": { "kind": "emoji", "value": "📱" } }
+      ]
+    },
+    {
+      "kind": "whats-this-items",
+      "count": 2,
+      "skill": "Sentence Q&A: What's this?",
+      "unitSlugForSvg": "unit-03-friends",
+      "items": [
+        { "word": "cell phone", "meaning": "โทรศัพท์", "media": { "kind": "emoji", "value": "📱" } },
+        { "word": "computer", "meaning": "คอมพิวเตอร์", "media": { "kind": "emoji", "value": "💻" } },
+        { "word": "CD", "meaning": "แผ่นซีดี", "media": { "kind": "emoji", "value": "💿" } },
+        { "word": "crayon", "meaning": "สีเทียน", "media": { "kind": "emoji", "value": "🖍️" } },
+        { "word": "notebook", "meaning": "สมุด", "media": { "kind": "emoji", "value": "📓" } }
+      ]
+    },
+    {
+      "kind": "what-are-these-items",
+      "count": 2,
+      "skill": "Sentence Q&A: What are these?",
+      "unitSlugForSvg": "unit-03-friends",
+      "items": [
+        { "sg": "CD", "pl": "CDs", "meaning": "แผ่นซีดี", "media": { "kind": "emoji", "value": "💿" } },
+        { "sg": "video game", "pl": "video games", "meaning": "วีดีโอเกม", "media": { "kind": "emoji", "value": "🎮" } },
+        { "sg": "notebook", "pl": "notebooks", "meaning": "สมุด", "media": { "kind": "emoji", "value": "📓" } },
+        { "sg": "pencil case", "pl": "pencil cases", "meaning": "กล่องดินสอ", "media": { "kind": "svg", "file": "pencil-case.svg" } },
+        { "sg": "cell phone", "pl": "cell phones", "meaning": "โทรศัพท์", "media": { "kind": "emoji", "value": "📱" } }
+      ]
+    },
+    {
+      "kind": "how-many-visual",
+      "count": 3,
+      "skill": "Grammar: How many",
+      "unitSlugForSvg": "unit-03-friends",
+      "countRange": [1, 4],
+      "items": [
+        { "sg": "crayon", "pl": "crayons", "meaning": "สีเทียน", "media": { "kind": "emoji", "value": "🖍️" } },
+        { "sg": "marker", "pl": "markers", "meaning": "ปากกาเมจิก", "media": { "kind": "emoji", "value": "🖊️" } },
+        { "sg": "notebook", "pl": "notebooks", "meaning": "สมุด", "media": { "kind": "emoji", "value": "📓" } },
+        { "sg": "CD", "pl": "CDs", "meaning": "แผ่นซีดี", "media": { "kind": "emoji", "value": "💿" } },
+        { "sg": "pencil case", "pl": "pencil cases", "meaning": "กล่องดินสอ", "media": { "kind": "svg", "file": "pencil-case.svg" } }
+      ]
+    },
+    {
+      "kind": "family-whos",
+      "count": 3,
+      "skill": "Sentence Q&A: Who's she/he?",
+      "members": [
+        { "word": "grandmother", "meaning": "คุณยาย/คุณย่า", "gender": "she", "media": { "kind": "emoji", "value": "👵" } },
+        { "word": "grandfather", "meaning": "คุณตา/คุณปู่", "gender": "he", "media": { "kind": "emoji", "value": "👴" } },
+        { "word": "mother", "meaning": "แม่", "gender": "she", "media": { "kind": "emoji", "value": "👩" } },
+        { "word": "father", "meaning": "พ่อ", "gender": "he", "media": { "kind": "emoji", "value": "👨" } },
+        { "word": "sister", "meaning": "พี่สาว/น้องสาว", "gender": "she", "media": { "kind": "emoji", "value": "👧" } },
+        { "word": "brother", "meaning": "พี่ชาย/น้องชาย", "gender": "he", "media": { "kind": "emoji", "value": "👦" } },
+        { "word": "baby sister", "meaning": "น้องสาวคนเล็ก", "gender": "she", "media": { "kind": "emoji", "value": "👶" } },
+        { "word": "baby brother", "meaning": "น้องชายคนเล็ก", "gender": "he", "media": { "kind": "emoji", "value": "👶" } }
+      ]
+    },
+    {
+      "kind": "person-yes-no",
+      "count": 3,
+      "units": ["unit_4"],
+      "skill": "Yes/No Question",
+      "scenarios": [
+        { "imgWordKey": "Tall", "adjective": "tall", "person": "he", "isYes": true, "thaiAdj": "สูง" },
+        { "imgWordKey": "Short", "adjective": "short", "person": "she", "isYes": true, "thaiAdj": "เตี้ย" },
+        { "imgWordKey": "Young", "adjective": "old", "person": "he", "isYes": false, "thaiAdj": "อายุมาก" },
+        { "imgWordKey": "Old", "adjective": "young", "person": "she", "isYes": false, "thaiAdj": "อายุน้อย" },
+        { "imgWordKey": "Pretty", "adjective": "pretty", "person": "she", "isYes": true, "thaiAdj": "สวย" },
+        { "imgWordKey": "Handsome", "adjective": "handsome", "person": "he", "isYes": true, "thaiAdj": "หล่อ" }
+      ]
+    },
+    {
+      "kind": "static-mcq",
+      "count": 2,
+      "skill": "Conversation",
+      "items": [
+        {
+          "targetWord": {
+            "word": "friend",
+            "meaning": "เพื่อน",
+            "media": { "kind": "emoji", "value": "🧑‍🤝‍🧑" }
+          },
+          "promptEn": "Hi, Mom! This is my friend, Sarah.",
+          "promptTh": "สวัสดีแม่! นี่คือเพื่อนของผม ชื่อ Sarah",
+          "options": [
+            { "text": "It's nice to meet you, Sarah.", "isCorrect": true, "meaning": "ยินดีที่ได้รู้จัก" },
+            { "text": "How many crayons?", "isCorrect": false, "meaning": "กี่อัน" },
+            { "text": "They're CDs.", "isCorrect": false, "meaning": "แผ่นซีดี" },
+            { "text": "Yes, he is.", "isCorrect": false, "meaning": "ใช่" }
+          ]
+        },
+        {
+          "targetWord": {
+            "word": "meet",
+            "meaning": "ยินดีที่ได้รู้จัก",
+            "media": { "kind": "emoji", "value": "🤝" }
+          },
+          "promptEn": "It's nice to meet you, Scott.",
+          "promptTh": "ยินดีที่ได้รู้จักคุณ Scott จ้า",
+          "options": [
+            { "text": "It's nice to meet you, too.", "isCorrect": true, "meaning": "เช่นกัน" },
+            { "text": "What's this?", "isCorrect": false, "meaning": "อะไร" },
+            { "text": "She's my sister.", "isCorrect": false, "meaning": "น้องสาว" },
+            { "text": "One crayon.", "isCorrect": false, "meaning": "หนึ่ง" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "phonics-curated",
+      "count": 3,
+      "skill": "Phonics",
+      "sets": [
+        {
+          "letter": "D",
+          "targets": [
+            { "word": "Desk", "meaning": "โต๊ะเรียน", "media": { "kind": "emoji", "value": "🏫" } },
+            { "word": "Duck", "meaning": "เป็ด", "media": { "kind": "emoji", "value": "🦆" } },
+            { "word": "Door", "meaning": "ประตู", "media": { "kind": "emoji", "value": "🚪" } }
+          ],
+          "distractors": [
+            { "word": "Tiger", "meaning": "เสือ", "media": { "kind": "emoji", "value": "🐯" } },
+            { "word": "Apple", "meaning": "แอปเปิ้ล", "media": { "kind": "emoji", "value": "🍎" } },
+            { "word": "Cat", "meaning": "แมว", "media": { "kind": "emoji", "value": "🐱" } }
+          ]
+        },
+        {
+          "letter": "T",
+          "targets": [
+            { "word": "Tiger", "meaning": "เสือ", "media": { "kind": "emoji", "value": "🐯" } },
+            { "word": "Two", "meaning": "สอง", "media": { "kind": "emoji", "value": "2️⃣" } },
+            { "word": "Toys", "meaning": "ของเล่น", "media": { "kind": "emoji", "value": "🧸" } }
+          ],
+          "distractors": [
+            { "word": "Duck", "meaning": "เป็ด", "media": { "kind": "emoji", "value": "🦆" } },
+            { "word": "Apple", "meaning": "แอปเปิ้ล", "media": { "kind": "emoji", "value": "🍎" } },
+            { "word": "Bag", "meaning": "กระเป๋า", "media": { "kind": "emoji", "value": "🎒" } }
+          ]
+        },
+        {
+          "letter": "A",
+          "targets": [
+            { "word": "Apple", "meaning": "แอปเปิ้ล", "media": { "kind": "emoji", "value": "🍎" } }
+          ],
+          "distractors": [
+            { "word": "Tiger", "meaning": "เสือ", "media": { "kind": "emoji", "value": "🐯" } },
+            { "word": "Duck", "meaning": "เป็ด", "media": { "kind": "emoji", "value": "🦆" } },
+            { "word": "Door", "meaning": "ประตู", "media": { "kind": "emoji", "value": "🚪" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

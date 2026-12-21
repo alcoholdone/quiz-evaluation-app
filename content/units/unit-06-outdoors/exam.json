@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "unit6_exam",
+  "term": 2,
+  "scope": "unit",
+  "examKind": "unit",
+  "unitId": "unit_6",
+  "icon": "🎯",
+  "title": "สอบท้ายบท Unit 6",
+  "subtitle": "Weather + There is/are + Prepositions + Phonics Ii",
+  "questionCount": 15,
+  "bonusStars": 15,
+  "theme": "unit6",
+  "sections": [
+    {
+      "kind": "vocab-mix",
+      "count": 4,
+      "units": ["unit_6"],
+      "excludeWords": ["in", "on", "under", "by"],
+      "types": ["audio", "audio", "visual_word", "thai_image"]
+    },
+    {
+      "kind": "preposition-scenarios",
+      "count": 5,
+      "units": ["unit_6"],
+      "skill": "Grammar: Prepositions"
+    },
+    {
+      "kind": "unit-sentence-qa",
+      "count": 3,
+      "units": ["unit_6"],
+      "includeWords": ["sunny", "rainy", "windy", "cloudy", "snowy"],
+      "skill": "Sentence Q&A: Weather"
+    },
+    {
+      "kind": "static-mcq",
+      "count": 2,
+      "skill": "Grammar: There is / There are",
+      "items": [
+        {
+          "targetWord": {
+            "word": "flower",
+            "meaning": "ดอกไม้",
+            "media": { "kind": "emoji", "value": "🌸" },
+            "explanation": "🌸 มี 1 ดอก ใช้ \"There is one flower.\" (เอกพจน์ไม่เติม -s)"
+          },
+          "promptEn": "How many flowers are there? (🌸 × 1)",
+          "promptTh": "มีดอกไม้กี่ดอก? (1 ดอก)",
+          "options": [
+            { "text": "There is one flower.", "isCorrect": true, "meaning": "มีดอกไม้ 1 ดอก" },
+            { "text": "There are one flowers.", "isCorrect": false, "meaning": "ไม่ถูกต้อง" },
+            { "text": "There are four flowers.", "isCorrect": false, "meaning": "มีดอกไม้ 4 ดอก" },
+            { "text": "It's sunny.", "isCorrect": false, "meaning": "อากาศแดดออก" }
+          ]
+        },
+        {
+          "targetWord": {
+            "word": "tree",
+            "meaning": "ต้นไม้",
+            "media": { "kind": "emoji", "value": "🌳" },
+            "explanation": "🌳 มีมากกว่า 1 ต้น ใช้ \"There are four trees.\" (พหูพจน์เติม -s)"
+          },
+          "promptEn": "How many trees are there? (🌳 × 4)",
+          "promptTh": "มีต้นไม้กี่ต้น? (4 ต้น)",
+          "options": [
+            { "text": "There are four trees.", "isCorrect": true, "meaning": "มีต้นไม้ 4 ต้น" },
+            { "text": "There is four tree.", "isCorrect": false, "meaning": "ไม่ถูกต้อง" },
+            { "text": "There is one tree.", "isCorrect": false, "meaning": "มีต้นไม้ 1 ต้น" },
+            { "text": "It's rainy.", "isCorrect": false, "meaning": "ฝนตก" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "phonics-curated",
+      "count": 1,
+      "skill": "Phonics: Ii",
+      "sets": [
+        {
+          "letter": "I",
+          "targets": [
+            { "word": "igloo", "meaning": "กระท่อมน้ำแข็ง", "media": { "kind": "emoji", "value": "🧊" } },
+            { "word": "bib", "meaning": "ผ้ากันเปื้อนเด็ก", "media": { "kind": "emoji", "value": "👶" } },
+            { "word": "big", "meaning": "ใหญ่", "media": { "kind": "emoji", "value": "🐘" } },
+            { "word": "pit", "meaning": "หลุม", "media": { "kind": "emoji", "value": "🕳️" } }
+          ],
+          "distractors": [
+            { "word": "flower", "meaning": "ดอกไม้", "media": { "kind": "emoji", "value": "🌸" } },
+            { "word": "tree", "meaning": "ต้นไม้", "media": { "kind": "emoji", "value": "🌳" } },
+            { "word": "cloud", "meaning": "เมฆ", "media": { "kind": "emoji", "value": "☁️" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

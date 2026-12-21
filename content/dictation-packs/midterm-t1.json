@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "dict_midterm_t1",
+  "term": 1,
+  "kind": "midterm",
+  "label": "รวมกลางภาค เทอม 1",
+  "subtitle": "Unit 1–2",
+  "unitIds": ["unit_1", "unit_2"],
+  "words": [
+    { "unitId": "unit_1", "word": "bag" },
+    { "unitId": "unit_1", "word": "book" },
+    { "unitId": "unit_1", "word": "chair" },
+    { "unitId": "unit_1", "word": "desk" },
+    { "unitId": "unit_1", "word": "pen" },
+    { "unitId": "unit_1", "word": "ruler" },
+    { "unitId": "unit_2", "word": "red" },
+    { "unitId": "unit_2", "word": "blue" },
+    { "unitId": "unit_2", "word": "green" },
+    { "unitId": "unit_2", "word": "yellow" },
+    { "unitId": "unit_2", "word": "circle" },
+    { "unitId": "unit_2", "word": "square" }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "midterm_t2_prep",
+  "term": 2,
+  "scope": "term",
+  "examKind": "midterm",
+  "icon": "🎓",
+  "title": "ติวสอบกลางภาค เทอม 2",
+  "subtitle": "Unit 5–6 + Adjectives + Prepositions",
+  "questionCount": 20,
+  "bonusStars": 20,
+  "theme": "midterm",
+  "sections": [
+    {
+      "kind": "vocab-mix",
+      "count": 6,
+      "units": ["unit_5", "unit_6"],
+      "excludeWords": ["in", "on", "under", "by"],
+      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image", "thai_image"]
+    },
+    {
+      "kind": "opposites-mcq",
+      "count": 3,
+      "units": ["unit_5"],
+      "distractorPool": ["big", "little", "new", "old", "long", "short", "round", "square"],
+      "skill": "Adjectives",
+      "pairs": [
+        { "a": "big", "aTh": "ใหญ่", "b": "little", "bTh": "เล็ก" },
+        { "a": "new", "aTh": "ใหม่", "b": "old", "bTh": "เก่า" },
+        { "a": "long", "aTh": "ยาว", "b": "short", "bTh": "สั้น" },
+        { "a": "round", "aTh": "กลม", "b": "square", "bTh": "สี่เหลี่ยมจัตุรัส" }
+      ]
+    },
+    {
+      "kind": "article-adj-noun",
+      "count": 2,
+      "units": ["unit_5"],
+      "articleMode": "an",
+      "prompts": [
+        "Which sentence uses \"a / an\" correctly?",
+        "Choose the correct sentence."
+      ],
+      "skill": "Grammar: a/an + Adj",
+      "items": [
+        { "adj": "old", "noun": "car", "thai": "รถยนต์ของเล่นเก่า" },
+        { "adj": "old", "noun": "doll", "thai": "ตุ๊กตาเก่า" },
+        { "adj": "old", "noun": "bicycle", "thai": "รถจักรยานเก่า" },
+        { "adj": "old", "noun": "robot", "thai": "หุ่นยนต์เก่า" },
+        { "adj": "old", "noun": "bat", "thai": "ไม้ตีเบสบอลเก่า" }
+      ]
+    },
+    {
+      "kind": "article-adj-noun",
+      "count": 2,
+      "units": ["unit_5"],
+      "articleMode": "a",
+      "prompts": ["Pick the right word order!", "Which sentence is correct?"],
+      "skill": "Grammar: a/an + Adj",
+      "items": [
+        { "adj": "big", "noun": "robot", "thai": "หุ่นยนต์ตัวใหญ่" },
+        { "adj": "new", "noun": "bicycle", "thai": "รถจักรยานใหม่" },
+        { "adj": "little", "noun": "doll", "thai": "ตุ๊กตาตัวเล็ก" },
+        { "adj": "long", "noun": "jump rope", "thai": "เชือกกระโดดเส้นยาว" },
+        { "adj": "short", "noun": "bat", "thai": "ไม้ตีเบสบอลอันสั้น" },
+        { "adj": "round", "noun": "baseball", "thai": "ลูกเบสบอลทรงกลม" },
+        { "adj": "square", "noun": "puzzle", "thai": "ตัวต่อจิ๊กซอว์สี่เหลี่ยม" }
+      ]
+    },
+    {
+      "kind": "preposition-scenarios",
+      "count": 4,
+      "units": ["unit_6"],
+      "skill": "Grammar: Prepositions"
+    },
+    {
+      "kind": "unit-sentence-qa",
+      "count": 3,
+      "units": ["unit_6"],
+      "includeWords": ["sunny", "rainy", "windy", "cloudy", "snowy"],
+      "skill": "Sentence Q&A: Weather"
+    }
+  ]
+}

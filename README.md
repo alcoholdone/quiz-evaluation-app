@@ -1,92 +1,69 @@
-# 🎒 เกมคำศัพท์แสนสนุก & ระบบวัดผล (ป.1)
+# สมุดฝึกคำศัพท์ ป.1 (v2)
 
-เว็บแอปฝึกคำศัพท์ภาษาอังกฤษพื้นฐานสำหรับนักเรียน ป.1 พร้อมโหมดฝึกสะกดคำ
-เล่นเกมท้าทาย เขียนตามคำบอก แบบฝึกพิเศษ Unit 3 และรายงานผลสำหรับผู้ปกครอง
+เว็บแอปฝึกคำศัพท์ภาษาอังกฤษสำหรับนักเรียน ป.1 ออกแบบเป็น **Kraft & Ink Workbook** (Option A) รองรับติดตั้งเป็น **PWA ใช้งานออฟไลน์บน iPad**, หลายโปรไฟล์ในครอบครัว, และซิงค์ข้ามเครื่องผ่าน Firebase
 
-เป็น **Zero-build static site** (HTML / Modular CSS / Native ES Modules) ไม่มี backend — ข้อมูลทั้งหมดเก็บใน
-`localStorage` ของเครื่องผู้ใช้ ใช้ Web Speech API (`speechSynthesis`) อ่านออกเสียง
-และ lazy-load Chart.js (`chart.js@4.4.8` พร้อม Subresource Integrity) และ Google Fonts ผ่าน CDN
+## Tech Stack (v2)
 
-## โครงสร้างไฟล์
-- `index.html` — หน้าหลัก โครงสร้าง UI, CSP/Referrer headers และ native `<dialog>`
-- `.nojekyll` — ให้ GitHub Pages เสิร์ฟไฟล์ static โดยตรง
-- `css/` — สไตล์แยกตามหน้าที่ (สไตล์ Warm Classroom Workbook & Responsive)
-  - `css/tokens.css`, `css/base.css`, `css/layout.css`, `css/components.css`, `css/features.css`, `css/responsive.css`
-- `src/main.js` — จุดเริ่มต้นแอป (bootstrap & event listeners)
-- `src/state/store.js` — State กลาง, `STORAGE_KEYS`, และ scoped timer registry
-- `src/data/` — คลังคำศัพท์แยกบท (`unit1-school.js` – `unit6-outdoors.js`), metadata (`units.js`), และชุดเขียนตามคำบอก (`dictation-rounds.js`)
-- `src/features/` — โมดูลแต่ละฟีเจอร์ (`catalog.js`, `learn.js`, `quiz-generator.js`, `game.js`, `dictation.js`, `special.js`, `dashboard.js`, `vocab-manager.js`, `rewards.js`, `navigation.js`)
-- `src/services/` — บริการระบบ (`storage.js`, `speech.js`, `charts.js`, `sync.js`)
-- `src/utils/` — ยูทิลิตี้ (`sanitize.js`, `shuffle.js`, `word-helpers.js`, `toast.js`)
-- `firebase-config.js`, `firestore.rules` — ค่าตั้งค่าและกฎความปลอดภัย Firebase Cloud Sync
-- `test-quiz.js` — ชุดทดสอบอัตโนมัติ (Syntax, Security/XSS, Regression & Game Modes)
+- **Build & UI:** Vite 7, React 19 (+ React Compiler), TypeScript (strict), Tailwind CSS v4, TanStack Router
+- **State & Validation:** Zustand, Zod 4 (validate content & schemas ตอน build), `import.meta.glob` lazy chunks
+- **Offline & Cloud:** `vite-plugin-pwa` (Workbox prompt-to-reload), Firebase JS SDK v12 (dynamic import + Firestore `persistentLocalCache` + optional App Check)
+- **Quality & Media:** Biome 2 (format/lint + architecture boundary rules), Vitest, SVGO 4, Chart.js 4 (lazy chunk), Web Speech API, self-hosted `@fontsource/fredoka` + `@fontsource/ibm-plex-sans-thai`
 
-## รันในเครื่อง (local)
-แอปใช้ `<script type="module">` (Native ES Modules) จึงต้องเปิดผ่าน **HTTP static server** (ไม่ควรเปิดไฟล์ `index.html` ด้วย `file://` ตรงๆ):
+## โครงสร้างโปรเจกต์
 
-```bash
-# Python 3
-python3 -m http.server 8000
-# หรือ Node.js: npx serve .
-# แล้วเปิด http://localhost:8000
+```text
+content/
+  units/unit-01-school/     # unit.json, words.json, dictation.json, images/*.svg
+    (optional)              # special.json, grammar.json, sentences.json, review.json
+  scenarios/                # prepositions.json + images/*.svg
+  exams/                    # midterm-t1.json, final-t1.json, unit5-t2.json (declarative blueprints)
+src/
+  app/                      # App, Zustand store, PWA updater
+  content/                  # Zod schemas + lazy glob registry
+  engine/                   # Pure TS core (no React/DOM/Firebase): rng, plugins, blueprint, scoring
+  features/                 # shelf, learn, game, dictation, special, rewards, dashboard, vocab, profiles
+  routes/                   # TanStack file-based routes
+  services/                 # speech, storage, migrator, charts, firebase/
+  shared/                   # Workbook UI primitives & hooks
+scripts/                    # validate-content.ts, check-bundle-budget.ts, extract-legacy-content.ts
+tests/unit/                 # Vitest (content parity, engine, migrator, store, security config)
+legacy/                     # แอปเวอร์ชันเดิม (เก็บไว้อ้างอิงจนกว่าจะ cutover)
 ```
 
-## การทดสอบ (Automated Tests)
-รันชุดทดสอบด้วย Node.js เพื่อตรวจสอบ syntax, inline handler audit, XSS/SVG sanitizer, category filter และชุดคำถามทุกโหมด:
+## คำสั่งที่ใช้บ่อย
 
 ```bash
-node test-quiz.js
+npm run dev               # รันในเครื่อง (Vite dev server)
+npm run validate:content  # ตรวจ schema บทเรียน, SVG, dictation และ exam blueprints
+npm run lint              # ตรวจ Biome format/lint + architecture boundaries
+npm run typecheck         # สร้าง routeTree และตรวจ TypeScript
+npm test                  # รัน Vitest unit tests
+npm run build             # validate + route gen + typecheck + production build
+npm run check:budget      # ตรวจขนาด bundle, lazy chunks และไฟล์ PWA
 ```
 
-## Deploy ฟรี (เลือกอย่างใดอย่างหนึ่ง)
+## การเพิ่มบทเรียน / Grammar / ประโยคตามหนังสือ
 
-รองรับ static site นี้ได้ทันที ไม่ต้องมีขั้นตอน build:
+1. **เพิ่ม Unit ใหม่:** สร้างโฟลเดอร์ `content/units/unit-XX-name/` ที่มี `unit.json`, `words.json`, และ `images/*.svg` — ระบบค้นพบอัตโนมัติ ไม่ต้องแก้โค้ด
+2. **เติม Grammar / ประโยค / บททบทวนตามหนังสือ (optional):** เพิ่มไฟล์ `grammar.json`, `sentences.json`, หรือ `review.json` ในโฟลเดอร์บทนั้น พร้อมฟิลด์ `bookRef` เพื่ออ้างอิงหน้าในหนังสือ
+3. **เพิ่มชุดสอบ:** เพิ่มไฟล์ blueprint JSON ใน `content/exams/` แล้วรัน `npm run validate:content`
 
-### 1) GitHub Pages — แนะนำ (ใช้ git อยู่แล้ว)
-1. Push โค้ดขึ้น GitHub repository
-2. ไปที่ repo → **Settings → Pages**
-3. **Source**: เลือก `Deploy from a branch` → branch `main` → folder `/ (root)` → Save
-4. รอสักครู่ จะได้ลิงก์ `https://<username>.github.io/<repo>/` (ทุก path ในโปรเจกต์เป็น relative path รองรับ subpath ของ GitHub Pages)
+## Deploy ขึ้น Firebase Hosting (ฟรี — Spark Plan)
 
-### 2) Cloudflare Pages / Netlify — ง่ายสุด
-- **Netlify Drop**: เข้า https://app.netlify.com/drop แล้วลากโฟลเดอร์โปรเจกต์ทั้งโฟลเดอร์วาง → ได้ลิงก์ทันที
-- **Cloudflare Pages**: https://pages.cloudflare.com → เชื่อม GitHub repo หรืออัปโหลดตรง
+1. ติดตั้ง Firebase CLI (`npm i -g firebase-tools`) แล้วล็อกอิน `firebase login`
+2. Build โปรเจกต์: `npm run build && npm run check:budget`
+3. Deploy Preview เพื่อทดสอบก่อน:
+   ```bash
+   firebase hosting:channel:deploy v2-preview
+   ```
+4. Deploy Rules & Production:
+   ```bash
+   firebase deploy --only firestore:rules,hosting
+   ```
+5. ใน Firebase Console → Firestore สร้างเอกสาร `/allowlist/<email>` สำหรับอีเมลผู้ปกครองเพิ่มเติม (ไม่ต้องแก้ rules)
+6. *(แนะนำ)* เปิด Firebase App Check และกำหนด `VITE_RECAPTCHA_SITE_KEY` ตอน build
 
-ทั้งสามเจ้าให้ HTTPS ฟรี (จำเป็นสำหรับ `speechSynthesis` บน iOS)
+## การย้ายข้อมูลจาก v1 → v2
 
-## ☁️ ระบบ Login + Sync ดาวข้ามเครื่อง (Firebase)
-
-แอปนี้ซิงค์ความก้าวหน้า (ดาวสะสม, ประวัติ, รายงาน) ระหว่าง iPad ↔ คอม ผ่าน
-Google Sign-in + Firestore โดย **ไม่ต้องมี backend** — ถ้ายังไม่ตั้งค่าหรือออฟไลน์ แอปจะทำงาน
-แบบ offline ปกติ (เก็บข้อมูลในเครื่อง)
-
-ไฟล์ที่เกี่ยวข้อง: `firebase-config.js` (ใส่ค่า), `src/services/sync.js` (เลเยอร์ซิงค์), `firestore.rules`
-
-### ตั้งค่า Firebase (ครั้งเดียว ~5 นาที)
-1. ไปที่ https://console.firebase.google.com → **Add project** (ปิด Google Analytics ได้)
-2. **Authentication** → Get started → แท็บ Sign-in method → เปิด **Google** → Save
-3. **Firestore Database** → Create database → เลือก region (เช่น `asia-southeast1`) → Production mode
-4. แท็บ **Rules** → วางเนื้อหาจากไฟล์ `firestore.rules` → **Publish**
-5. **Project settings (⚙️)** → ส่วน *Your apps* → กดไอคอน **Web `</>`** → ตั้งชื่อ →
-   คัดลอกค่าใน `firebaseConfig` มาวางทับใน **`firebase-config.js`**
-6. **Authentication → Settings → Authorized domains** → กด *Add domain* แล้วใส่โดเมนที่ deploy
-   (เช่น `your-app.vercel.app`, `<username>.github.io`) — ไม่งั้น Google login จะถูกบล็อก
-
-### วิธีใช้
-- กดปุ่ม **"เข้าสู่ระบบ"** (แถบด้านบนซ้าย) → ล็อกอินด้วยบัญชี Google ของคุณ
-- จุดสีเขียว = ซิงค์อยู่ การเปลี่ยนแปลงจะ push ขึ้น cloud อัตโนมัติ
-- เปิดอีกเครื่อง ล็อกอินบัญชีเดียวกัน → ข้อมูลตามมา; ถ้ามีอัปเดตระหว่างเล่นจะเด้ง toast ให้กดอัปเดต
-
-> ⚠️ **ครั้งแรกที่เชื่อม 2 เครื่อง:** ให้ล็อกอินที่เครื่องที่ "มีความก้าวหน้ามากกว่า" ก่อน
-> (ระบบ push ของเครื่องแรกขึ้น cloud) แล้วค่อยล็อกอินเครื่องที่สอง (จะดึงข้อมูลลงมาทับ)
-> เพราะการซิงค์เป็นแบบ last-write-wins ทั้งก้อน ไม่ได้ merge ทีละรายการ
-
-### สิทธิ์การใช้งาน / logout
-- **ยังไม่ล็อกอิน** → ใช้ได้แค่ **โหมดฝึกสะกดคำ** และซ่อนจำนวนดาวไว้; โหมดเกม/เขียนตามคำบอก/แบบฝึกพิเศษ/รายงานผล ต้องล็อกอินก่อน
-- **logout** → ข้อมูลในเครื่องนี้จะถูก**ล้างออก** (สำรองไว้บน cloud แล้ว) เพื่อกันข้อมูลปนกับผู้ใช้คนอื่น — ล็อกอินใหม่แล้วข้อมูลกลับมาครบ
-
-## หมายเหตุสำหรับการใช้บน iPad และมือถือ
-- เพิ่มลงหน้าจอโฮม (Share → "เพิ่มไปยังหน้าจอโฮม") เพื่อเปิดแบบเต็มจอเหมือนแอป
-- ต้องเปิดผ่าน **HTTPS** เสียงอ่านออกเสียงถึงจะทำงานบน Safari
-- บนมือถือ (`<= 640px`) แถบโหมดจะย้ายเป็นแถบล่าง (Bottom Tab Bar), หน้าต่างฝึกสะกดคำเปิดเป็น Bottom Sheet และตารางจะเรียงเป็นการ์ดให้อ่านง่าย
-- ข้อมูลความก้าวหน้าเก็บอยู่บนเครื่องเครื่องนั้น (`localStorage`) — หากต้องการย้ายข้ามเครื่องแนะนำให้เข้าสู่ระบบ Cloud Sync
+- ข้อมูลเก่า `aura_kids_*` ใน `localStorage` จะถูก **สำรองไว้** ที่ `quiz_v2_legacy_backup_v1` และย้ายเข้าโปรไฟล์ `default` อัตโนมัติแบบ idempotent (ไม่ลบคีย์เดิม)
+- สามารถดาวน์โหลดไฟล์สำรองข้อมูล (JSON) ได้ตลอดเวลาจากหน้า **โปรไฟล์ (`/profiles`)**

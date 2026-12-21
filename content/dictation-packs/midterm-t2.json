@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "dict_midterm_t2",
+  "term": 2,
+  "kind": "midterm",
+  "label": "รวมกลางภาค เทอม 2",
+  "subtitle": "Unit 5–6",
+  "unitIds": ["unit_5", "unit_6"],
+  "words": [
+    { "unitId": "unit_5", "word": "kite" },
+    { "unitId": "unit_5", "word": "doll" },
+    { "unitId": "unit_5", "word": "car" },
+    { "unitId": "unit_5", "word": "robot" },
+    { "unitId": "unit_5", "word": "bicycle" },
+    { "unitId": "unit_5", "word": "puzzle" },
+    { "unitId": "unit_6", "word": "sunny" },
+    { "unitId": "unit_6", "word": "rainy" },
+    { "unitId": "unit_6", "word": "windy" },
+    { "unitId": "unit_6", "word": "cloudy" },
+    { "unitId": "unit_6", "word": "flower" },
+    { "unitId": "unit_6", "word": "tree" }
+  ]
+}

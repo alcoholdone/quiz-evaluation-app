@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "unit7_exam",
+  "term": 2,
+  "scope": "unit",
+  "examKind": "unit",
+  "unitId": "unit_7",
+  "icon": "🍕",
+  "title": "สอบท้ายบท Unit 7",
+  "subtitle": "Food + I want / Do you want...?",
+  "questionCount": 15,
+  "bonusStars": 15,
+  "theme": "unit7",
+  "sections": [
+    {
+      "kind": "vocab-mix",
+      "count": 5,
+      "units": ["unit_7"],
+      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image"]
+    },
+    {
+      "kind": "static-mcq",
+      "count": 6,
+      "skill": "Grammar: Food & Want",
+      "items": [
+        {
+          "targetWord": { "word": "hungry", "meaning": "หิว", "media": { "kind": "emoji", "value": "😋" } },
+          "promptEn": "I'm ___. I want an apple.",
+          "promptTh": "ฉันหิว ฉันอยากกินแอปเปิล",
+          "options": [
+            { "text": "hungry", "isCorrect": true, "meaning": "หิว" },
+            { "text": "thirsty", "isCorrect": false, "meaning": "กระหายน้ำ" },
+            { "text": "welcome", "isCorrect": false, "meaning": "ยินดีต้อนรับ" }
+          ]
+        },
+        {
+          "targetWord": { "word": "thirsty", "meaning": "กระหายน้ำ", "media": { "kind": "emoji", "value": "🥤" } },
+          "promptEn": "I'm ___. I want juice.",
+          "promptTh": "ฉันกระหายน้ำ ฉันอยากดื่มน้ำผลไม้",
+          "options": [
+            { "text": "thirsty", "isCorrect": true, "meaning": "กระหายน้ำ" },
+            { "text": "hungry", "isCorrect": false, "meaning": "หิว" },
+            { "text": "salad", "isCorrect": false, "meaning": "สลัด" }
+          ]
+        },
+        {
+          "targetWord": { "word": "banana", "meaning": "กล้วย", "media": { "kind": "emoji", "value": "🍌" } },
+          "promptEn": "What do you want?",
+          "promptTh": "คุณต้องการอะไร?",
+          "options": [
+            { "text": "I want a banana.", "isCorrect": true, "meaning": "ฉันต้องการกล้วย" },
+            { "text": "I'm fine. Thank you.", "isCorrect": false, "meaning": "ฉันสบายดี ขอบคุณ" },
+            { "text": "It's sunny.", "isCorrect": false, "meaning": "อากาศแดดออก" }
+          ]
+        },
+        {
+          "targetWord": { "word": "pizza", "meaning": "พิซซ่า", "media": { "kind": "emoji", "value": "🍕" } },
+          "promptEn": "Do you want pizza? (✓)",
+          "promptTh": "คุณอยากกินพิซซ่าไหม? (ต้องการ)",
+          "options": [
+            { "text": "Yes, I do.", "isCorrect": true, "meaning": "ใช่ ฉันต้องการ" },
+            { "text": "No, I don't.", "isCorrect": false, "meaning": "ไม่ ฉันไม่ต้องการ" },
+            { "text": "Yes, it is.", "isCorrect": false, "meaning": "ใช่ มันคือ" }
+          ]
+        },
+        {
+          "targetWord": { "word": "fish", "meaning": "ปลา", "media": { "kind": "emoji", "value": "🐟" } },
+          "promptEn": "I want chicken. I ___ fish.",
+          "promptTh": "ฉันอยากกินไก่ ฉันไม่อยากกินปลา",
+          "options": [
+            { "text": "don't want", "isCorrect": true, "meaning": "ไม่ต้องการ" },
+            { "text": "want", "isCorrect": false, "meaning": "ต้องการ" },
+            { "text": "is not", "isCorrect": false, "meaning": "ไม่ใช่" }
+          ]
+        },
+        {
+          "targetWord": { "word": "welcome", "meaning": "ยินดีต้อนรับ", "media": { "kind": "emoji", "value": "🤗" } },
+          "promptEn": "Here you are. — Thank you. — ___",
+          "promptTh": "นี่จ้ะ — ขอบคุณ — ตอบว่าอะไรดี?",
+          "options": [
+            { "text": "You're welcome.", "isCorrect": true, "meaning": "ด้วยความยินดี" },
+            { "text": "I'm hungry.", "isCorrect": false, "meaning": "ฉันหิว" },
+            { "text": "No, I don't.", "isCorrect": false, "meaning": "ไม่ ฉันไม่ต้องการ" }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "article-whats-this",
+      "count": 2,
+      "units": ["unit_7"],
+      "skill": "Grammar: a / an"
+    },
+    {
+      "kind": "phonics-curated",
+      "count": 2,
+      "skill": "Phonics: Oo",
+      "sets": [
+        {
+          "letter": "O",
+          "targets": [
+            { "word": "octopus", "meaning": "ปลาหมึกยักษ์", "media": { "kind": "emoji", "value": "🐙" } },
+            { "word": "dot", "meaning": "จุด", "media": { "kind": "emoji", "value": "🔴" } }
+          ],
+          "distractors": [
+            { "word": "banana", "meaning": "กล้วย", "media": { "kind": "emoji", "value": "🍌" } },
+            { "word": "milk", "meaning": "นม", "media": { "kind": "emoji", "value": "🥛" } },
+            { "word": "cake", "meaning": "เค้ก", "media": { "kind": "emoji", "value": "🍰" } }
+          ]
+        },
+        {
+          "letter": "O",
+          "targets": [
+            { "word": "pot", "meaning": "หม้อ", "media": { "kind": "emoji", "value": "🍲" } },
+            { "word": "top", "meaning": "ลูกข่าง", "media": { "kind": "emoji", "value": "🪀" } }
+          ],
+          "distractors": [
+            { "word": "fish", "meaning": "ปลา", "media": { "kind": "emoji", "value": "🐟" } },
+            { "word": "bread", "meaning": "ขนมปัง", "media": { "kind": "emoji", "value": "🍞" } },
+            { "word": "rice", "meaning": "ข้าว", "media": { "kind": "emoji", "value": "🍚" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

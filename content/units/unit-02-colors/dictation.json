@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "unitId": "unit_2",
+  "rounds": [
+    {
+      "id": "r4",
+      "term": 1,
+      "label": "ยูนิต 2",
+      "words": [
+        "yellow",
+        "purple",
+        "triangle",
+        "star",
+        "diamond"
+      ]
+    }
+  ]
+}

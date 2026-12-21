@@ -1,0 +1,108 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "files": {
+    "includes": [
+      "**",
+      "!legacy",
+      "!dist",
+      "!node_modules",
+      "!content",
+      "!src/routeTree.gen.ts",
+      "!public",
+      "!README.md"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "always"
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended"
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "src/engine/**/*.ts",
+        "src/engine/**/*.tsx",
+        "!src/engine/question-types/**/View.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "react": "Engine core must stay pure TypeScript without React.",
+                  "react-dom": "Engine core must stay pure TypeScript without React DOM."
+                },
+                "patterns": [
+                  {
+                    "group": ["firebase/*", "@/services/*", "@/features/*", "@/routes/*"],
+                    "message": "Engine core must not depend on services, features, routes, or Firebase."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/content/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/features/*", "@/services/*", "@/routes/*"],
+                    "message": "Content module must not depend on features, services, or routes."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/shared/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@/features/*", "@/services/*", "@/routes/*"],
+                    "message": "Shared module must not depend on features, services, or routes."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+import { Link } from '@tanstack/react-router';
+import { ClipboardCheck } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { useAppStore } from '@/app/store';
+import {
+  listUnits,
+  loadPrepositionScenarios,
+  loadUnitExams,
+  loadUnitWords,
+} from '@/content/registry';
+import type { ExamBlueprint } from '@/content/schemas';
+import { createDefaultRng, generateUnitQuiz, type Question } from '@/engine';
+import { TestsSubNav } from '@/shared/ui/TestsSubNav';
+import { WorkbookSelect } from '@/shared/ui/WorkbookSelect';
+import { QuizArena } from './QuizArena';
+
+const PRACTICE_QUESTION_COUNT = 10;
+
+export function GamePage() {
+  const units = listUnits();
+  const activeUnitId = useAppStore((s) => s.activeUnitId);
+  const setActiveUnit = useAppStore((s) => s.setActiveUnit);
+  const weakWords = useAppStore((s) => s.weakWords);
+  const customVocabByUnit = useAppStore((s) => s.customVocabByUnit);
+
+  const [seedTick, setSeedTick] = useState(0);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [unitExams, setUnitExams] = useState<readonly ExamBlueprint[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const unitMeta = units.find((u) => u.id === activeUnitId) ?? units[0];
+  const activeUnitExam = unitExams.find((e) => e.unitId === unitMeta?.id);
+
+  useEffect(() => {
+    let active = true;
+    void loadUnitExams().then((exams) => {
+      if (active) setUnitExams(exams);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const loadQuiz = useCallback(async () => {
+    if (!unitMeta) return;
+    setLoading(true);
+    try {
+      const [wordsFile, prepFile] = await Promise.all([
+        loadUnitWords(unitMeta.id),
+        loadPrepositionScenarios(),
+      ]);
+      const customWords = customVocabByUnit[unitMeta.id] ?? [];
+      const generated = generateUnitQuiz({
+        unit: { meta: unitMeta, words: wordsFile.words },
+        mode: 'mixed',
+        questionCount: PRACTICE_QUESTION_COUNT,
+        customWords,
+        weakWordNames: weakWords,
+        prepositionScenarios: prepFile.scenarios,
+        rng: createDefaultRng(),
+      });
+      setQuestions(generated);
+    } finally {
+      setLoading(false);
+    }
+  }, [unitMeta, customVocabByUnit, weakWords]);
+
+  useEffect(() => {
+    void seedTick;
+    void loadQuiz();
+  }, [loadQuiz, seedTick]);
+
+  const toolbar = (
+    <div className="flex flex-wrap items-center gap-2 text-xs">
+      <WorkbookSelect
+        aria-label="เลือกบทเรียน"
+        align="left"
+        value={activeUnitId}
+        onChange={(val) => setActiveUnit(val)}
+        options={units.map((u) => ({
+          value: u.id,
+          label: `${u.code}: ${u.titleEn}`,
+        }))}
+      />
+
+      <span className="inline-flex min-h-10 items-center rounded border border-rule bg-desk px-2.5 py-1.5 font-semibold text-ink-muted">
+        รอบละ {PRACTICE_QUESTION_COUNT} ข้อ
+      </span>
+    </div>
+  );
+
+  if (loading && questions.length === 0) {
+    return (
+      <div className="space-y-4">
+        <TestsSubNav active="practice" />
+        <div className="wb-card-flat rounded-md p-8 text-center text-sm text-ink-muted">
+          กำลังสร้างแบบฝึกหัด...
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      <TestsSubNav active="practice" />
+      <QuizArena
+        title={`ฝึกผสม ${unitMeta?.code ?? ''}: ${unitMeta?.titleEn ?? ''}`}
+        subtitle={unitMeta?.titleTh}
+        unitOrExamId={activeUnitId}
+        mode="mixed"
+        questions={questions}
+        onRestart={() => setSeedTick((n) => n + 1)}
+        toolbar={toolbar}
+      />
+      {activeUnitExam && (
+        <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-2 rounded-md border border-rule bg-desk px-3.5 py-2.5 text-xs">
+          <span className="text-ink-muted">จำคำศัพท์บทนี้ได้แล้ว? ลองทำข้อสอบท้ายบทดูเลย</span>
+          <Link
+            to="/exam/$examId"
+            params={{ examId: activeUnitExam.id }}
+            className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded border-marigold bg-marigold-tint px-3 py-1.5 font-semibold text-[#7A5616]"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            สอบท้ายบท {unitMeta?.code} ({activeUnitExam.questionCount} ข้อ) →
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
