@@ -7,6 +7,7 @@ import { speakEN } from '@/services/speech';
 import { ModalDialog } from '@/shared/ui/ModalDialog';
 import { ParentSubNav } from '@/shared/ui/ParentSubNav';
 import { WordMediaView } from '@/shared/ui/WordMediaView';
+import { WorkbookSelect } from '@/shared/ui/WorkbookSelect';
 
 export function VocabManagerPage() {
   const units = listUnits();
@@ -99,18 +100,17 @@ export function VocabManagerPage() {
           <p className="text-xs text-ink-muted">คลังคำศัพท์เพิ่มเติม · Custom Vocab</p>
           <h1 className="mt-0.5 text-xl font-bold text-ink-strong">เพิ่มคำศัพท์เอง</h1>
         </div>
-        <select
+        <WorkbookSelect
           aria-label="เลือกบทเรียนที่ต้องการจัดการคำศัพท์"
           value={unitId}
           onChange={(e) => setUnitId(e.target.value)}
-          className="rounded-md border border-ink bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
         >
           {units.map((u) => (
             <option key={u.id} value={u.id}>
               {u.code}: {u.titleEn}
             </option>
           ))}
-        </select>
+        </WorkbookSelect>
       </div>
 
       <section className="wb-card rounded-lg p-4 sm:p-5">
@@ -151,18 +151,19 @@ export function VocabManagerPage() {
             <label htmlFor={labelId} className="block text-xs font-semibold text-ink-strong">
               ชนิดของคำ
             </label>
-            <select
+            <WorkbookSelect
               id={labelId}
+              fullWidth
+              selectSize="md"
               value={label}
               onChange={(e) => setLabel(e.target.value as WordLabel)}
-              className="w-full rounded-md border-[1.5px] border-ink bg-card px-3 py-2 text-sm text-ink-strong"
             >
               <option value="n">คำนาม (n.)</option>
               <option value="v">คำกริยา (v.)</option>
               <option value="adj">คำคุณศัพท์ (adj.)</option>
               <option value="prep">คำบุพบท (prep.)</option>
               <option value="phrase">วลี (phrase)</option>
-            </select>
+            </WorkbookSelect>
           </div>
 
           <div className="space-y-1">

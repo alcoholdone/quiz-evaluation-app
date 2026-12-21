@@ -3,7 +3,7 @@ import type { Chart } from 'chart.js';
 import { Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAppStore } from '@/app/store';
-import { listUnits, loadAllExams } from '@/content/registry';
+import { listUnits, loadTermExams, loadUnitExams } from '@/content/registry';
 import type { ExamBlueprint } from '@/content/schemas';
 import { checkQuestionAnswer, type SkillScore, scoreQuizAttempt } from '@/engine';
 import { renderScoreTrendChart, renderSkillBarChart } from '@/services/charts';
@@ -12,6 +12,7 @@ import { cn } from '@/shared/lib/cn';
 import { ParentalLockDialog } from '@/shared/ui/ParentalLockDialog';
 import { ParentSubNav } from '@/shared/ui/ParentSubNav';
 import { QuestionVisualView } from '@/shared/ui/QuestionVisualView';
+import { WorkbookSelect } from '@/shared/ui/WorkbookSelect';
 
 type SubTab = 'overview' | 'review' | 'dictation';
 
@@ -53,10 +54,12 @@ export function DashboardPage() {
   const historyByTarget = useAppStore((s) => s.historyByTarget);
   const weakWords = useAppStore((s) => s.weakWords);
   const dictationHistory = useAppStore((s) => s.dictationHistory);
+  const customDictationSets = useAppStore((s) => s.customDictationSets);
   const clearTargetHistory = useAppStore((s) => s.clearTargetHistory);
   const pushToast = useAppStore((s) => s.pushToast);
 
-  const [exams, setExams] = useState<readonly ExamBlueprint[]>([]);
+  const [unitExams, setUnitExams] = useState<readonly ExamBlueprint[]>([]);
+  const [termExams, setTermExams] = useState<readonly ExamBlueprint[]>([]);
   const [targetId, setTargetId] = useState(activeUnitId);
   const [subTab, setSubTab] = useState<SubTab>('overview');
   const [lockOpen, setLockOpen] = useState(false);
@@ -64,10 +67,22 @@ export function DashboardPage() {
   const trendCanvasRef = useRef<HTMLCanvasElement>(null);
   const skillCanvasRef = useRef<HTMLCanvasElement>(null);
 
+  const unitById = useMemo(() => new Map(units.map((u) => [u.id, u])), [units]);
+  const customSetById = useMemo(
+    () => new Map(customDictationSets.map((s) => [s.id, s])),
+    [customDictationSets],
+  );
+  const termExamsWithHistory = useMemo(
+    () => termExams.filter((ex) => (historyByTarget[ex.id]?.length ?? 0) > 0),
+    [termExams, historyByTarget],
+  );
+
   useEffect(() => {
     let active = true;
-    void loadAllExams().then((loaded) => {
-      if (active) setExams(loaded);
+    void Promise.all([loadUnitExams(), loadTermExams()]).then(([uExams, tExams]) => {
+      if (!active) return;
+      setUnitExams(uExams);
+      setTermExams(tExams);
     });
     return () => {
       active = false;
@@ -138,29 +153,48 @@ export function DashboardPage() {
           <p className="text-xs text-ink-muted">สมุดพกคะแนน · Parent Dashboard</p>
           <h1 className="mt-0.5 text-xl font-bold text-ink-strong">รายงานผลพัฒนาการ</h1>
         </div>
-        <select
+        <WorkbookSelect
           aria-label="เลือกบทหรือชุดสอบที่ต้องการดูรายงาน"
           value={targetId}
           onChange={(e) => setTargetId(e.target.value)}
-          className="rounded-md border border-ink bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
         >
-          <optgroup label="บทเรียน">
-            {units.map((u) => (
-              <option key={u.id} value={u.id}>
-                {u.code}: {u.titleEn}
-              </option>
-            ))}
-          </optgroup>
-          {exams.length > 0 && (
-            <optgroup label="ชุดจำลองสอบ">
-              {exams.map((ex) => (
-                <option key={ex.id} value={ex.id}>
-                  {ex.title}
+          <optgroup label="ฝึกผสมรายบท">
+            {units.map((u) => {
+              const count = historyByTarget[u.id]?.length ?? 0;
+              return (
+                <option key={u.id} value={u.id}>
+                  {u.code}: {u.titleEn}
+                  {count > 0 ? ` (${count} ครั้ง)` : ''}
                 </option>
-              ))}
+              );
+            })}
+          </optgroup>
+          {unitExams.length > 0 && (
+            <optgroup label="สอบท้ายบท">
+              {unitExams.map((ex) => {
+                const count = historyByTarget[ex.id]?.length ?? 0;
+                return (
+                  <option key={ex.id} value={ex.id}>
+                    {ex.title}
+                    {count > 0 ? ` (${count} ครั้ง)` : ''}
+                  </option>
+                );
+              })}
             </optgroup>
           )}
-        </select>
+          {termExamsWithHistory.length > 0 && (
+            <optgroup label="ข้อสอบรวมเดิม (มีประวัติ)">
+              {termExamsWithHistory.map((ex) => {
+                const count = historyByTarget[ex.id]?.length ?? 0;
+                return (
+                  <option key={ex.id} value={ex.id}>
+                    {ex.title} ({count} ครั้ง)
+                  </option>
+                );
+              })}
+            </optgroup>
+          )}
+        </WorkbookSelect>
       </div>
 
       <fieldset aria-label="หัวข้อรายงาน" className="flex flex-wrap gap-1.5">
@@ -398,16 +432,24 @@ export function DashboardPage() {
                   </td>
                 </tr>
               ) : (
-                dictationHistory.map((h) => (
-                  <tr key={h.id}>
-                    <td className="px-4 py-2.5 tabular-nums">{h.dateLabel}</td>
-                    <td className="px-4 py-2.5 font-semibold uppercase">{h.roundId}</td>
-                    <td className="px-4 py-2.5">{h.unitId}</td>
-                    <td className="px-4 py-2.5 font-bold text-sage tabular-nums">
-                      {h.score} / {h.total}
-                    </td>
-                  </tr>
-                ))
+                dictationHistory.map((h) => {
+                  const customName = customSetById.get(h.roundId)?.name;
+                  const unitLabel =
+                    unitById.get(h.unitId)?.code ??
+                    (h.unitId === 'custom_dictation' ? 'ชุดเพิ่มเอง' : h.unitId);
+                  return (
+                    <tr key={h.id}>
+                      <td className="px-4 py-2.5 tabular-nums">{h.dateLabel}</td>
+                      <td className="px-4 py-2.5 font-semibold">
+                        {customName ?? h.roundId.toUpperCase()}
+                      </td>
+                      <td className="px-4 py-2.5">{unitLabel}</td>
+                      <td className="px-4 py-2.5 font-bold text-sage tabular-nums">
+                        {h.score} / {h.total}
+                      </td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>

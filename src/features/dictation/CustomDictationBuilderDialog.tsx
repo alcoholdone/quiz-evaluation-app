@@ -5,6 +5,7 @@ import { isSpellable } from '@/engine';
 import type { CustomDictationSet, CustomDictationWordRef } from '@/services/storage';
 import { cn } from '@/shared/lib/cn';
 import { ModalDialog } from '@/shared/ui/ModalDialog';
+import { WorkbookSelect } from '@/shared/ui/WorkbookSelect';
 
 export interface SelectableDictationWord {
   unitId: string;
@@ -148,11 +149,11 @@ export function CustomDictationBuilderDialog({
             <label htmlFor={unitFilterId} className="block text-xs font-medium text-ink-muted">
               กรองตามบท
             </label>
-            <select
+            <WorkbookSelect
               id={unitFilterId}
+              fullWidth
               value={unitFilter}
               onChange={(e) => setUnitFilter(e.target.value)}
-              className="min-h-10 w-full rounded-md border border-ink bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
             >
               <option value="all">ทุกบทเรียน</option>
               {unitOptions.map(([id, code]) => (
@@ -160,7 +161,7 @@ export function CustomDictationBuilderDialog({
                   {code}
                 </option>
               ))}
-            </select>
+            </WorkbookSelect>
           </div>
 
           <div className="space-y-1">

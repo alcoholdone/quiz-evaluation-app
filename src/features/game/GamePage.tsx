@@ -11,6 +11,7 @@ import {
 import type { ExamBlueprint } from '@/content/schemas';
 import { createDefaultRng, generateUnitQuiz, type Question } from '@/engine';
 import { TestsSubNav } from '@/shared/ui/TestsSubNav';
+import { WorkbookSelect } from '@/shared/ui/WorkbookSelect';
 import { QuizArena } from './QuizArena';
 
 export function GamePage() {
@@ -70,29 +71,27 @@ export function GamePage() {
 
   const toolbar = (
     <div className="flex flex-wrap items-center gap-2 text-xs">
-      <select
+      <WorkbookSelect
         aria-label="เลือกบทเรียน"
         value={activeUnitId}
         onChange={(e) => setActiveUnit(e.target.value)}
-        className="min-h-10 rounded-md border border-ink bg-card px-2.5 py-1.5 font-semibold text-ink-strong"
       >
         {units.map((u) => (
           <option key={u.id} value={u.id}>
             {u.code}: {u.titleEn}
           </option>
         ))}
-      </select>
+      </WorkbookSelect>
 
-      <select
+      <WorkbookSelect
         aria-label="จำนวนข้อ"
         value={questionCount}
         onChange={(e) => setQuestionCount(Number(e.target.value))}
-        className="min-h-10 rounded-md border border-ink bg-card px-2.5 py-1.5 font-semibold text-ink-strong"
       >
         <option value={10}>10 ข้อ</option>
         <option value={15}>15 ข้อ</option>
         <option value={20}>20 ข้อ</option>
-      </select>
+      </WorkbookSelect>
     </div>
   );
 

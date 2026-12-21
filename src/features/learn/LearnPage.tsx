@@ -1,5 +1,5 @@
 import { BookOpen, MessageSquareText, Volume2 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { useAppStore } from '@/app/store';
 import { listUnits, loadUnitGrammar, loadUnitSentences, loadUnitWords } from '@/content/registry';
 import type { GrammarFile, SentencesFile, WordEntry } from '@/content/schemas';
@@ -7,6 +7,7 @@ import { getSentenceQA } from '@/engine';
 import { speakEN, stopAllSpeech } from '@/services/speech';
 import { cn } from '@/shared/lib/cn';
 import { ACCENT_STYLES } from '@/shared/ui/unit-accent';
+import { WorkbookSelect } from '@/shared/ui/WorkbookSelect';
 import { SpellingPracticeDialog } from './SpellingPracticeDialog';
 import { VocabCard } from './VocabCard';
 
@@ -46,6 +47,7 @@ export function LearnPage() {
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState<CategoryKey>('all');
   const [practiceWord, setPracticeWord] = useState<WordEntry | null>(null);
+  const unitSelectId = useId();
 
   const unitMeta = units.find((u) => u.id === activeUnitId) ?? units[0];
   const unitSlug = unitMeta?.slug ?? '';
@@ -171,20 +173,20 @@ export function LearnPage() {
           </h1>
         </div>
 
-        <label className="flex items-center gap-2 text-xs font-medium text-ink-muted">
-          <span>เปลี่ยนบท:</span>
-          <select
+        <div className="flex items-center gap-2 text-xs font-medium text-ink-muted">
+          <label htmlFor={unitSelectId}>เปลี่ยนบท:</label>
+          <WorkbookSelect
+            id={unitSelectId}
             value={activeUnitId}
             onChange={(e) => setActiveUnit(e.target.value)}
-            className="min-h-10 rounded-md border border-ink bg-card px-3 py-2 text-xs font-semibold text-ink-strong"
           >
             {units.map((u) => (
               <option key={u.id} value={u.id}>
                 {u.code}: {u.titleEn}
               </option>
             ))}
-          </select>
-        </label>
+          </WorkbookSelect>
+        </div>
       </div>
 
       {/* 2-Tab switcher: Vocab vs Grammar/Sentences */}
