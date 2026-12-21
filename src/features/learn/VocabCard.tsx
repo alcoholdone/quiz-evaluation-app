@@ -1,4 +1,4 @@
-import { Keyboard, Turtle, Volume2 } from 'lucide-react';
+import { Keyboard, Volume2 } from 'lucide-react';
 import { useState } from 'react';
 import type { WordEntry } from '@/content/schemas';
 import { getSentenceQA, isSeparatorChar } from '@/engine';
@@ -194,7 +194,7 @@ export function VocabCard({ word, unitSlug, isWeak, onPracticeSpelling }: VocabC
           </div>
         </div>
 
-        <div className="mt-auto grid grid-cols-2 gap-2">
+        <div className={cn('mt-auto grid gap-2', isCommand ? 'grid-cols-1' : 'grid-cols-2')}>
           <button
             type="button"
             onClick={() => handlePlay(0.8)}
@@ -203,19 +203,11 @@ export function VocabCard({ word, unitSlug, isWeak, onPracticeSpelling }: VocabC
             <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
             ฟัง+สะกด
           </button>
-          <button
-            type="button"
-            onClick={() => handlePlay(0.4)}
-            className="wb-btn inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md bg-desk px-2.5 py-2 text-xs font-semibold text-ink-strong"
-          >
-            <Turtle className="h-3.5 w-3.5" aria-hidden="true" />
-            {isCommand ? 'อ่านช้าๆ' : 'สะกดช้าๆ'}
-          </button>
           {!isCommand && (
             <button
               type="button"
               onClick={() => onPracticeSpelling(word)}
-              className="wb-btn col-span-2 inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md bg-card px-2.5 py-2 text-xs font-semibold text-ink-strong"
+              className="wb-btn inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md bg-card px-2.5 py-2 text-xs font-semibold text-ink-strong"
             >
               <Keyboard className="h-3.5 w-3.5" aria-hidden="true" />
               ฝึกสะกดคำ

@@ -10,7 +10,6 @@ import {
   RotateCcw,
   Star,
   Trash2,
-  Turtle,
   Volume2,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -152,24 +151,14 @@ function StudyWordCard({ word, unitSlug }: { word: WordEntry; unitSlug: string }
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
-        <button
-          type="button"
-          onClick={() => spellAndSpeak(word, { rate: 0.8, onStateChange: setSpeechState })}
-          className="wb-btn inline-flex min-h-10 items-center justify-center gap-1 rounded bg-sage px-2 py-1.5 text-xs font-semibold text-paper"
-        >
-          <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-          ฟัง+สะกด
-        </button>
-        <button
-          type="button"
-          onClick={() => spellAndSpeak(word, { rate: 0.4, onStateChange: setSpeechState })}
-          className="wb-btn inline-flex min-h-10 items-center justify-center gap-1 rounded bg-desk px-2 py-1.5 text-xs font-semibold text-ink-strong"
-        >
-          <Turtle className="h-3.5 w-3.5" aria-hidden="true" />
-          ช้าๆ
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => spellAndSpeak(word, { rate: 0.8, onStateChange: setSpeechState })}
+        className="wb-btn inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded bg-sage px-2.5 py-1.5 text-xs font-semibold text-paper"
+      >
+        <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+        ฟัง+สะกด
+      </button>
     </article>
   );
 }
@@ -694,14 +683,6 @@ export function DictationPage() {
                 >
                   <Volume2 className="h-4 w-4" aria-hidden="true" />
                   ฟังคำศัพท์
-                </button>
-                <button
-                  type="button"
-                  onClick={() => speakEN(currentItem.word.word, 0.42)}
-                  className="wb-btn inline-flex min-h-11 items-center gap-1.5 rounded-md bg-desk px-3.5 py-2 text-sm font-semibold text-ink-strong"
-                >
-                  <Turtle className="h-4 w-4" aria-hidden="true" />
-                  ช้าๆ
                 </button>
                 <button
                   type="button"

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { ArrowRight, Delete, RotateCcw, SkipForward, Star, Turtle, Volume2 } from 'lucide-react';
+import { ArrowRight, Delete, RotateCcw, SkipForward, Star, Volume2 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAppStore } from '@/app/store';
 import {
@@ -326,24 +326,14 @@ export function QuizArena({
           {currentQuestion.type === 'audio' && (
             <div className="space-y-3">
               <p className="text-xs font-semibold text-sage">ฟังเสียงแล้วเลือกรูปที่ตรงกับคำศัพท์</p>
-              <div className="flex justify-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => speakEN(currentQuestion.targetWord.word, 0.8)}
-                  className="wb-btn inline-flex min-h-12 items-center gap-2 rounded-md bg-sage px-5 py-2.5 text-sm font-semibold text-paper"
-                >
-                  <Volume2 className="h-4 w-4" aria-hidden="true" />
-                  ฟังเสียงคำศัพท์
-                </button>
-                <button
-                  type="button"
-                  onClick={() => speakEN(currentQuestion.targetWord.word, 0.45)}
-                  className="wb-btn inline-flex min-h-12 items-center gap-1.5 rounded-md bg-desk px-3.5 py-2.5 text-sm font-semibold text-ink-strong"
-                >
-                  <Turtle className="h-4 w-4" aria-hidden="true" />
-                  ช้าๆ
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => speakEN(currentQuestion.targetWord.word, 0.8)}
+                className="wb-btn inline-flex min-h-12 items-center gap-2 rounded-md bg-sage px-5 py-2.5 text-sm font-semibold text-paper"
+              >
+                <Volume2 className="h-4 w-4" aria-hidden="true" />
+                ฟังเสียงคำศัพท์
+              </button>
             </div>
           )}
 

@@ -1,4 +1,4 @@
-import { BookOpen, MessageSquareText, Turtle, Volume2 } from 'lucide-react';
+import { BookOpen, MessageSquareText, Volume2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useAppStore } from '@/app/store';
 import { listUnits, loadUnitGrammar, loadUnitSentences, loadUnitWords } from '@/content/registry';
@@ -369,24 +369,14 @@ export function LearnPage() {
                       </p>
                       <p className="text-sm text-sage">{s.th}</p>
                     </div>
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() => speakEN(s.en, 0.85)}
-                        className="wb-btn inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded bg-sage px-3 py-1.5 text-xs font-semibold text-paper"
-                      >
-                        <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        ฟังประโยค
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => speakEN(s.en, 0.5)}
-                        className="wb-btn inline-flex min-h-10 items-center justify-center gap-1.5 rounded bg-desk px-3 py-1.5 text-xs font-semibold text-ink-strong"
-                      >
-                        <Turtle className="h-3.5 w-3.5" aria-hidden="true" />
-                        ช้าๆ
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => speakEN(s.en, 0.85)}
+                      className="wb-btn inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded bg-sage px-3 py-1.5 text-xs font-semibold text-paper"
+                    >
+                      <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      ฟังประโยค
+                    </button>
                   </article>
                 ))}
               </div>
@@ -419,24 +409,14 @@ export function LearnPage() {
                       </div>
                       <p className="text-xs text-ink-muted">{qa.thaiAnswer}</p>
                     </div>
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() => speakEN(`${qa.question} ${qa.answer}`, 0.8)}
-                        className="wb-btn inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded bg-sage px-3 py-1.5 text-xs font-semibold text-paper"
-                      >
-                        <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        ฟัง Q&amp;A
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => speakEN(`${qa.question} ${qa.answer}`, 0.5)}
-                        className="wb-btn inline-flex min-h-10 items-center justify-center gap-1.5 rounded bg-desk px-3 py-1.5 text-xs font-semibold text-ink-strong"
-                      >
-                        <Turtle className="h-3.5 w-3.5" aria-hidden="true" />
-                        ช้าๆ
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={() => speakEN(`${qa.question} ${qa.answer}`, 0.8)}
+                      className="wb-btn inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded bg-sage px-3 py-1.5 text-xs font-semibold text-paper"
+                    >
+                      <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      ฟัง Q&amp;A
+                    </button>
                   </article>
                 ))}
               </div>
