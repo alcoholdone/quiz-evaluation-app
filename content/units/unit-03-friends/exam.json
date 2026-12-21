@@ -8,7 +8,7 @@
   "icon": "🎯",
   "title": "สอบท้ายบท Unit 3",
   "subtitle": "Singular/Plural + How many + Phonics Dd/Tt",
-  "questionCount": 16,
+  "questionCount": 15,
   "bonusStars": 15,
   "theme": "unit3",
   "sections": [
@@ -35,7 +35,7 @@
     },
     {
       "kind": "whats-this-items",
-      "count": 3,
+      "count": 2,
       "skill": "Sentence Q&A: What's this?",
       "unitSlugForSvg": "unit-03-friends",
       "items": [

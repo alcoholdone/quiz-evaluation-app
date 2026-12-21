@@ -8,16 +8,16 @@
   "icon": "🎯",
   "title": "สอบท้ายบท Unit 6",
   "subtitle": "Weather + There is/are + Prepositions + Phonics Ii",
-  "questionCount": 16,
+  "questionCount": 15,
   "bonusStars": 15,
   "theme": "unit6",
   "sections": [
     {
       "kind": "vocab-mix",
-      "count": 5,
+      "count": 4,
       "units": ["unit_6"],
       "excludeWords": ["in", "on", "under", "by"],
-      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image"]
+      "types": ["audio", "audio", "visual_word", "thai_image"]
     },
     {
       "kind": "preposition-scenarios",

@@ -74,7 +74,7 @@ describe('exam blueprints', () => {
     }
   });
 
-  it('generates unit5_exam (20 Qs) with zero duplicate sentences and trait visuals', async () => {
+  it('generates unit5_exam (15 Qs) with zero duplicate sentences and trait visuals', async () => {
     const { ctx, exams } = await loadTestContent();
     const blueprint = exams.unit5_exam;
     expect(blueprint).toBeDefined();
@@ -82,13 +82,13 @@ describe('exam blueprints', () => {
 
     for (const seed of ['u5-1', 'u5-2', 'u5-3', 'u5-4', 'u5-5']) {
       const qs = generateExamFromBlueprint(blueprint, ctx, createRng(seed));
-      expect(qs).toHaveLength(20);
+      expect(qs).toHaveLength(15);
 
       const traitQs = qs.filter((q) => q.visual.kind === 'trait');
-      expect(traitQs).toHaveLength(10); // 4 Part 3 + 6 Part 4
+      expect(traitQs).toHaveLength(8); // 4 Part 3 + 4 Part 4
 
       const sentences = traitQs.map((q) => q.options.find((o) => o.isCorrect)?.text ?? '');
-      expect(new Set(sentences).size).toBe(10);
+      expect(new Set(sentences).size).toBe(8);
 
       for (const q of qs) {
         expect(JSON.stringify(q.visual)).not.toContain('<svg');

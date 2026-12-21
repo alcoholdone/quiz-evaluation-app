@@ -8,15 +8,15 @@
   "icon": "🍕",
   "title": "สอบท้ายบท Unit 7",
   "subtitle": "Food + I want / Do you want...?",
-  "questionCount": 16,
+  "questionCount": 15,
   "bonusStars": 15,
   "theme": "unit7",
   "sections": [
     {
       "kind": "vocab-mix",
-      "count": 6,
+      "count": 5,
       "units": ["unit_7"],
-      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image", "thai_image"]
+      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image"]
     },
     {
       "kind": "static-mcq",

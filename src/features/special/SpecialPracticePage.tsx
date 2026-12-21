@@ -11,7 +11,12 @@ import {
   type Question,
   type SpecialActivityId,
 } from '@/engine';
-import { makeUtterance, playFeedbackSounds, speakEN, stopAllSpeech } from '@/services/speech';
+import {
+  makeUtterance,
+  playFeedbackSounds,
+  speakSentenceEN,
+  stopAllSpeech,
+} from '@/services/speech';
 import { cn } from '@/shared/lib/cn';
 import { QuestionVisualView } from '@/shared/ui/QuestionVisualView';
 import { TestsSubNav } from '@/shared/ui/TestsSubNav';
@@ -80,7 +85,7 @@ export function SpecialPracticePage() {
   useEffect(() => {
     if (!currentQuestion || pickedOptionId || finished || activity === 4) return;
     const id = setTimeout(() => {
-      if (currentQuestion.promptEn) speakEN(currentQuestion.promptEn, 0.85);
+      if (currentQuestion.promptEn) speakSentenceEN(currentQuestion.promptEn);
     }, 350);
     return () => clearTimeout(id);
   }, [currentQuestion, pickedOptionId, finished, activity]);
@@ -236,7 +241,7 @@ export function SpecialPracticePage() {
               {activity !== 4 && currentQuestion.promptEn && (
                 <button
                   type="button"
-                  onClick={() => speakEN(currentQuestion.promptEn ?? '', 0.85)}
+                  onClick={() => speakSentenceEN(currentQuestion.promptEn ?? '')}
                   className="wb-btn inline-flex min-h-9 items-center gap-1 rounded-md bg-card px-3 py-1 text-xs font-semibold text-ink-strong"
                 >
                   <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />

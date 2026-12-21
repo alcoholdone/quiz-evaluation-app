@@ -14,6 +14,8 @@ import { TestsSubNav } from '@/shared/ui/TestsSubNav';
 import { WorkbookSelect } from '@/shared/ui/WorkbookSelect';
 import { QuizArena } from './QuizArena';
 
+const PRACTICE_QUESTION_COUNT = 10;
+
 export function GamePage() {
   const units = listUnits();
   const activeUnitId = useAppStore((s) => s.activeUnitId);
@@ -21,7 +23,6 @@ export function GamePage() {
   const weakWords = useAppStore((s) => s.weakWords);
   const customVocabByUnit = useAppStore((s) => s.customVocabByUnit);
 
-  const [questionCount, setQuestionCount] = useState<number>(10);
   const [seedTick, setSeedTick] = useState(0);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [unitExams, setUnitExams] = useState<readonly ExamBlueprint[]>([]);
@@ -52,7 +53,7 @@ export function GamePage() {
       const generated = generateUnitQuiz({
         unit: { meta: unitMeta, words: wordsFile.words },
         mode: 'mixed',
-        questionCount,
+        questionCount: PRACTICE_QUESTION_COUNT,
         customWords,
         weakWordNames: weakWords,
         prepositionScenarios: prepFile.scenarios,
@@ -62,7 +63,7 @@ export function GamePage() {
     } finally {
       setLoading(false);
     }
-  }, [unitMeta, questionCount, customVocabByUnit, weakWords]);
+  }, [unitMeta, customVocabByUnit, weakWords]);
 
   useEffect(() => {
     void seedTick;
@@ -82,17 +83,9 @@ export function GamePage() {
         }))}
       />
 
-      <WorkbookSelect
-        aria-label="จำนวนข้อ"
-        align="right"
-        value={String(questionCount)}
-        onChange={(val) => setQuestionCount(Number(val))}
-        options={[
-          { value: '10', label: '10 ข้อ' },
-          { value: '15', label: '15 ข้อ' },
-          { value: '20', label: '20 ข้อ' },
-        ]}
-      />
+      <span className="inline-flex min-h-10 items-center rounded border border-rule bg-desk px-2.5 py-1.5 font-semibold text-ink-muted">
+        รอบละ {PRACTICE_QUESTION_COUNT} ข้อ
+      </span>
     </div>
   );
 

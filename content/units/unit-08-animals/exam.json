@@ -8,15 +8,15 @@
   "icon": "🦁",
   "title": "สอบท้ายบท Unit 8",
   "subtitle": "Animals + I like / I don't like",
-  "questionCount": 16,
+  "questionCount": 15,
   "bonusStars": 15,
   "theme": "unit8",
   "sections": [
     {
       "kind": "vocab-mix",
-      "count": 6,
+      "count": 5,
       "units": ["unit_8"],
-      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image", "thai_image"]
+      "types": ["audio", "audio", "visual_word", "visual_word", "thai_image"]
     },
     {
       "kind": "static-mcq",

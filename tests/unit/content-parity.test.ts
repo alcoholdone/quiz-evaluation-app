@@ -300,14 +300,16 @@ describe('content extraction parity with legacy data', () => {
       expect(extracted?.title).toBe(legacyExam.title);
       if (legacyExam.id === 'unit5_exam') {
         expect(extracted?.subtitle).toBe('Toys + How old + Adjectives + Phonics Ee');
+        expect(extracted?.questionCount).toBe(15);
+        expect(extracted?.bonusStars).toBe(15);
       } else {
         expect(extracted?.subtitle).toBe(legacyExam.subtitle);
+        expect(extracted?.questionCount).toBe(legacyExam.count);
+        expect(extracted?.bonusStars).toBe(legacyExam.bonusStars);
       }
-      expect(extracted?.questionCount).toBe(legacyExam.count);
-      expect(extracted?.bonusStars).toBe(legacyExam.bonusStars);
       expect(extracted?.theme).toBe(legacyExam.theme);
       const sectionSum = extracted?.sections.reduce((s, sec) => s + sec.count, 0) ?? 0;
-      expect(sectionSum).toBe(legacyExam.count);
+      expect(sectionSum).toBe(extracted?.questionCount);
     }
   });
 

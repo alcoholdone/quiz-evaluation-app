@@ -142,6 +142,59 @@ export function speakEN(text: string, rate = 0.8): SpeechSynthesisUtterance | nu
   return u;
 }
 
+const SENTENCE_SPLIT_RE = /(?<=[.!?])\s+|\s+[—/]\s+/;
+
+export function speakSentenceEN(text: string, rate = 0.65): void {
+  if (!supportsSpeech()) return;
+  const segments = text
+    .split(SENTENCE_SPLIT_RE)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+  if (segments.length === 0) return;
+
+  stopAllSpeech();
+  if (segments.length === 1) {
+    speakEN(segments[0] ?? text, rate);
+    return;
+  }
+
+  const token = Symbol('sentence');
+  currentSpeechToken = token;
+  startSpeechKeepAlive();
+
+  const playAt = (index: number) => {
+    if (currentSpeechToken !== token) return;
+    const segment = segments[index];
+    if (!segment) return;
+
+    const u = makeUtterance(segment, 'en-US', rate);
+    if (!u) return;
+
+    let advanced = false;
+    const next = () => {
+      if (advanced || currentSpeechToken !== token) return;
+      advanced = true;
+      if (index + 1 < segments.length) {
+        scheduleSpeechTimer(() => playAt(index + 1), 500);
+      } else {
+        currentSpeechToken = null;
+      }
+    };
+
+    u.addEventListener('end', next);
+    u.addEventListener('error', next);
+    window.speechSynthesis.resume();
+    window.speechSynthesis.speak(u);
+    scheduleSpeechTimer(next, Math.max(2500, segment.length * 140));
+  };
+
+  if (Date.now() - lastCancelTime < 200) {
+    scheduleSpeechTimer(() => playAt(0), 80);
+  } else {
+    playAt(0);
+  }
+}
+
 export function speakTH(text: string, rate = 1): SpeechSynthesisUtterance | null {
   if (!supportsSpeech()) return null;
   window.speechSynthesis.resume();

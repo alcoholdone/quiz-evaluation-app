@@ -4,7 +4,7 @@ import { useAppStore } from '@/app/store';
 import { listUnits, loadUnitGrammar, loadUnitSentences, loadUnitWords } from '@/content/registry';
 import type { GrammarFile, SentencesFile, WordEntry } from '@/content/schemas';
 import { getSentenceQA } from '@/engine';
-import { speakEN, stopAllSpeech } from '@/services/speech';
+import { speakSentenceEN, stopAllSpeech } from '@/services/speech';
 import { cn } from '@/shared/lib/cn';
 import { ACCENT_STYLES } from '@/shared/ui/unit-accent';
 import { WorkbookSelect } from '@/shared/ui/WorkbookSelect';
@@ -31,6 +31,85 @@ function getWordCategory(word: WordEntry): Exclude<CategoryKey, 'all' | 'weak'> 
   if (word.label === 'adj') return 'adj';
   if (word.label === 'prep') return 'prep';
   return 'other';
+}
+
+interface DisplayLine {
+  en: string;
+  th?: string;
+  role: 'Q' | 'A' | null;
+}
+
+const EN_LINE_SPLIT_RE = /(?<=[.!?])\s+|\s+[—/]\s+/;
+const TH_LINE_SPLIT_RE = /(?<=[?!])\s+|\s+[—/]\s+/;
+
+function splitDisplayLines(en: string, th: string): { lines: DisplayLine[]; sharedTh?: string } {
+  const enParts = en
+    .split(EN_LINE_SPLIT_RE)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0);
+  const thParts = th
+    .split(TH_LINE_SPLIT_RE)
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0);
+
+  const pairTh = thParts.length === enParts.length && enParts.length > 0;
+  let prevWasQ = false;
+  const lines: DisplayLine[] = enParts.map((part, i) => {
+    const isQ = part.endsWith('?');
+    const role: 'Q' | 'A' | null = isQ ? 'Q' : prevWasQ ? 'A' : null;
+    prevWasQ = isQ;
+    return {
+      en: part,
+      th: pairTh ? thParts[i] : undefined,
+      role,
+    };
+  });
+
+  return {
+    lines,
+    sharedTh: pairTh ? undefined : th,
+  };
+}
+
+function DialogueLines({ en, th, compact = false }: { en: string; th: string; compact?: boolean }) {
+  const { lines, sharedTh } = splitDisplayLines(en, th);
+  return (
+    <div className="space-y-1.5">
+      {lines.map((line) => (
+        <div key={`${line.role ?? 'L'}-${line.en}`} className="space-y-0.5">
+          <div
+            lang="en"
+            className={cn(
+              'font-display font-semibold text-ink-strong',
+              compact ? 'text-sm leading-snug' : 'text-base leading-snug',
+            )}
+          >
+            {line.role && (
+              <span
+                className={cn(
+                  'mr-1.5 font-sans text-xs font-bold',
+                  line.role === 'Q' ? 'text-sage' : 'text-cobalt',
+                )}
+              >
+                {line.role}:
+              </span>
+            )}
+            {line.en}
+          </div>
+          {line.th && (
+            <div className={cn(compact ? 'text-xs text-ink-muted' : 'text-sm text-sage')}>
+              {line.th}
+            </div>
+          )}
+        </div>
+      ))}
+      {sharedTh && (
+        <div className={cn(compact ? 'text-xs text-ink-muted' : 'text-sm text-sage')}>
+          {sharedTh}
+        </div>
+      )}
+    </div>
+  );
 }
 
 export function LearnPage() {
@@ -324,17 +403,11 @@ export function LearnPage() {
                           className="flex items-start justify-between gap-2 text-xs"
                         >
                           <div className="min-w-0">
-                            <div
-                              lang="en"
-                              className="font-display text-sm font-semibold text-ink-strong"
-                            >
-                              {ex.en}
-                            </div>
-                            <div className="text-ink-muted">{ex.th}</div>
+                            <DialogueLines en={ex.en} th={ex.th} compact />
                           </div>
                           <button
                             type="button"
-                            onClick={() => speakEN(ex.en, 0.8)}
+                            onClick={() => speakSentenceEN(ex.en)}
                             aria-label={`ฟังประโยค ${ex.en}`}
                             className="wb-btn inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded bg-desk text-ink-strong"
                           >
@@ -363,16 +436,13 @@ export function LearnPage() {
                     key={s.id}
                     className="wb-card flex flex-col justify-between gap-3 rounded-lg p-4"
                   >
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       {s.prompt && <p className="text-xs font-medium text-ink-muted">{s.prompt}</p>}
-                      <p lang="en" className="font-display text-base font-bold text-ink-strong">
-                        {s.en}
-                      </p>
-                      <p className="text-sm text-sage">{s.th}</p>
+                      <DialogueLines en={s.en} th={s.th} />
                     </div>
                     <button
                       type="button"
-                      onClick={() => speakEN(s.en, 0.85)}
+                      onClick={() => speakSentenceEN(s.en)}
                       className="wb-btn inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded bg-sage px-3 py-1.5 text-xs font-semibold text-paper"
                     >
                       <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -412,7 +482,7 @@ export function LearnPage() {
                     </div>
                     <button
                       type="button"
-                      onClick={() => speakEN(`${qa.question} ${qa.answer}`, 0.8)}
+                      onClick={() => speakSentenceEN(`${qa.question} ${qa.answer}`)}
                       className="wb-btn inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded bg-sage px-3 py-1.5 text-xs font-semibold text-paper"
                     >
                       <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />

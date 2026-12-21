@@ -9,7 +9,13 @@ import {
   scoreQuizAttempt,
   type UserAnswer,
 } from '@/engine';
-import { makeUtterance, playFeedbackSounds, speakEN, stopAllSpeech } from '@/services/speech';
+import {
+  makeUtterance,
+  playFeedbackSounds,
+  speakEN,
+  speakSentenceEN,
+  stopAllSpeech,
+} from '@/services/speech';
 import { cn } from '@/shared/lib/cn';
 import { QuestionVisualView } from '@/shared/ui/QuestionVisualView';
 import { WordMediaView } from '@/shared/ui/WordMediaView';
@@ -92,7 +98,7 @@ export function QuizArena({
       } else if (currentQuestion.type === 'phonics_midterm' && currentQuestion.phonicsLetter) {
         speakEN(currentQuestion.phonicsLetter, 0.75);
       } else if (currentQuestion.promptEn && currentQuestion.type !== 'fill_blank') {
-        speakEN(currentQuestion.promptEn, 0.85);
+        speakSentenceEN(currentQuestion.promptEn);
       }
     }, 320);
     return () => clearTimeout(id);
@@ -438,7 +444,7 @@ export function QuizArena({
               {currentQuestion.promptEn && currentQuestion.type !== 'fill_blank' && (
                 <button
                   type="button"
-                  onClick={() => speakEN(currentQuestion.promptEn ?? '', 0.85)}
+                  onClick={() => speakSentenceEN(currentQuestion.promptEn ?? '')}
                   className="wb-btn inline-flex min-h-9 items-center gap-1.5 rounded-md bg-card px-3 py-1.5 text-xs font-semibold text-ink-strong"
                 >
                   <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />

@@ -8,13 +8,13 @@
   "icon": "🎯",
   "title": "สอบท้ายบท Unit 5",
   "subtitle": "Toys + How old + Adjectives + Phonics Ee",
-  "questionCount": 20,
-  "bonusStars": 20,
+  "questionCount": 15,
+  "bonusStars": 15,
   "theme": "unit5",
   "sections": [
     {
       "kind": "vocab-mix",
-      "count": 3,
+      "count": 2,
       "units": ["unit_5"],
       "includeWords": [
         "yo-yo",
@@ -28,7 +28,7 @@
         "jump rope",
         "puzzle"
       ],
-      "types": ["audio", "visual_word", "thai_image"]
+      "types": ["audio", "visual_word"]
     },
     {
       "kind": "static-mcq",
@@ -76,16 +76,16 @@
     },
     {
       "kind": "vocab-mix",
-      "count": 3,
+      "count": 2,
       "units": ["unit_5"],
       "includeWords": ["big", "little", "new", "old", "long", "short", "round", "square"],
-      "types": ["visual_word", "thai_image", "audio"],
+      "types": ["visual_word", "thai_image"],
       "skillOverride": "Adjectives",
       "trackUsedKey": "u5_adj_vocab"
     },
     {
       "kind": "opposites-mcq",
-      "count": 2,
+      "count": 1,
       "units": ["unit_5"],
       "distractorPool": ["big", "little", "new", "old", "long", "short", "round", "square"],
       "avoidUsedKey": "u5_adj_vocab",
@@ -134,7 +134,7 @@
     },
     {
       "kind": "describe-object-qa",
-      "count": 6,
+      "count": 4,
       "units": ["unit_5"],
       "skill": "Sentence Q&A",
       "coreScenarios": [
