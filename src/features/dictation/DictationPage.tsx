@@ -3,6 +3,7 @@ import {
   BookOpen,
   Delete,
   Eye,
+  HelpCircle,
   Pencil,
   Play,
   Plus,
@@ -69,6 +70,7 @@ interface SessionResultRow {
   unitSlug: string;
   input: string;
   check: DictationCheckResult;
+  usedSpellHelper: boolean;
 }
 
 interface Tile {
@@ -205,6 +207,7 @@ export function DictationPage() {
   const [pickedIds, setPickedIds] = useState<string[]>([]);
   const [typedInput, setTypedInput] = useState('');
   const [showHint, setShowHint] = useState(false);
+  const [usedSpellHelper, setUsedSpellHelper] = useState(false);
   const [currentCheck, setCurrentCheck] = useState<DictationCheckResult | null>(null);
   const [results, setResults] = useState<SessionResultRow[]>([]);
 
@@ -347,6 +350,7 @@ export function DictationPage() {
     setPickedIds([]);
     setTypedInput('');
     setShowHint(false);
+    setUsedSpellHelper(false);
     setCurrentCheck(null);
     if (item) {
       setTiles(makeTiles(item.word.word, `d-${stepIndex}-${item.word.id}`));
@@ -398,6 +402,7 @@ export function DictationPage() {
         unitSlug: currentItem.unitSlug,
         input: effectiveInput,
         check,
+        usedSpellHelper,
       },
     ]);
     stopAllSpeech();
@@ -706,7 +711,21 @@ export function DictationPage() {
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                   {showHint ? 'ซ่อนคำใบ้' : 'ดูความหมาย'}
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUsedSpellHelper(true);
+                    spellAndSpeak(currentItem.word, { rate: 0.55 });
+                  }}
+                  className="wb-btn inline-flex min-h-11 items-center gap-1.5 rounded-md border-marigold bg-marigold-tint px-3 py-2 text-xs font-semibold text-[#7A5616]"
+                >
+                  <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  ช่วยสะกด
+                </button>
               </div>
+              {usedSpellHelper && (
+                <p className="text-xs font-medium text-[#7A5616]">ใช้ตัวช่วยสะกดในคำนี้แล้ว</p>
+              )}
               {showHint && (
                 <div className="mx-auto flex max-w-xs items-center justify-center gap-3 rounded-md border border-rule bg-[#F7F3EA] px-3 py-2">
                   <div className="flex h-12 w-12 items-center justify-center">
@@ -912,78 +931,109 @@ export function DictationPage() {
         </div>
       )}
 
-      {mode === 'result' && (
-        <div className="wb-card mx-auto max-w-xl space-y-4 rounded-lg p-5 sm:p-6">
-          <div className="flex items-center justify-between border-b border-dashed border-[#D5C9B4] pb-4">
-            <div>
-              <p className="text-xs font-semibold text-sage">ผลสอบเขียนตามคำบอก</p>
-              <h2 className="text-2xl font-bold text-ink-strong">
-                {results.filter((r) => r.check.isCorrect).length} / {results.length} คำ
-              </h2>
-            </div>
-            <div
-              role="img"
-              className="flex gap-0.5"
-              aria-label={`ได้คะแนน ${results.filter((r) => r.check.isCorrect).length} จาก ${results.length}`}
-            >
-              {results.map((r) => (
-                <Star
-                  key={`${r.unitSlug}-${r.word.id}`}
-                  className={cn(
-                    'h-5 w-5',
-                    r.check.isCorrect ? 'fill-marigold text-marigold' : 'text-rule',
-                  )}
-                  aria-hidden="true"
-                />
-              ))}
-            </div>
-          </div>
-
-          <ul className="divide-y divide-dashed divide-[#D5C9B4] text-sm">
-            {results.map((r) => (
-              <li
-                key={`${r.unitSlug}-${r.word.id}`}
-                className="flex items-center justify-between gap-2 py-2"
-              >
+      {mode === 'result' &&
+        (() => {
+          const helperUsedCount = results.filter((r) => r.usedSpellHelper).length;
+          const correctCount = results.filter((r) => r.check.isCorrect).length;
+          return (
+            <div className="wb-card mx-auto max-w-xl space-y-4 rounded-lg p-5 sm:p-6">
+              <div className="flex items-center justify-between border-b border-dashed border-[#D5C9B4] pb-4">
                 <div>
-                  <span lang="en" className="font-display font-bold text-ink-strong">
-                    {r.word.word}
-                  </span>{' '}
-                  <span className="text-xs text-ink-muted">({r.word.meaning})</span>
+                  <p className="text-xs font-semibold text-sage">ผลสอบเขียนตามคำบอก</p>
+                  <h2 className="text-2xl font-bold text-ink-strong">
+                    {correctCount} / {results.length} คำ
+                  </h2>
                 </div>
-                <span
-                  className={cn(
-                    'rounded border px-2 py-0.5 text-xs font-semibold',
-                    r.check.isCorrect
-                      ? 'border-stamp-ok bg-stamp-ok-bg text-stamp-ok'
-                      : 'border-stamp-err bg-stamp-err-bg text-stamp-err',
-                  )}
+                <div
+                  role="img"
+                  className="flex gap-0.5"
+                  aria-label={`ได้คะแนน ${correctCount} จาก ${results.length}`}
                 >
-                  {r.check.isCorrect ? 'ถูก' : `ตอบ: ${r.input || '-'}`}
-                </span>
-              </li>
-            ))}
-          </ul>
+                  {results.map((r) => (
+                    <Star
+                      key={`${r.unitSlug}-${r.word.id}`}
+                      className={cn(
+                        'h-5 w-5',
+                        r.check.isCorrect ? 'fill-marigold text-marigold' : 'text-rule',
+                      )}
+                      aria-hidden="true"
+                    />
+                  ))}
+                </div>
+              </div>
 
-          <div className="flex flex-wrap gap-2 border-t border-dashed border-[#D5C9B4] pt-3">
-            <button
-              type="button"
-              onClick={startTest}
-              className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md bg-sage px-4 py-2 text-xs font-semibold text-paper"
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              สอบรอบนี้อีกครั้ง
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('study')}
-              className="wb-btn inline-flex min-h-10 items-center rounded-md bg-desk px-4 py-2 text-xs font-semibold text-ink-strong"
-            >
-              กลับหน้าทบทวน
-            </button>
-          </div>
-        </div>
-      )}
+              {helperUsedCount > 0 ? (
+                <div
+                  role="status"
+                  className="rounded-md border border-marigold bg-marigold-tint px-3.5 py-2.5 text-xs font-semibold text-[#7A5616]"
+                >
+                  รอบนี้ใช้ตัวช่วยสะกด {helperUsedCount} คำ — ลองสอบใหม่อีกรอบแบบไม่กดช่วยสะกดนะ!
+                </div>
+              ) : (
+                results.length > 0 &&
+                correctCount === results.length && (
+                  <div
+                    role="status"
+                    className="rounded-md border border-stamp-ok bg-stamp-ok-bg px-3.5 py-2.5 text-xs font-semibold text-stamp-ok"
+                  >
+                    เยี่ยมมาก! สะกดถูกครบทุกคำโดยไม่ใช้ตัวช่วยเลย
+                  </div>
+                )
+              )}
+
+              <ul className="divide-y divide-dashed divide-[#D5C9B4] text-sm">
+                {results.map((r) => (
+                  <li
+                    key={`${r.unitSlug}-${r.word.id}`}
+                    className="flex flex-wrap items-center justify-between gap-2 py-2"
+                  >
+                    <div>
+                      <span lang="en" className="font-display font-bold text-ink-strong">
+                        {r.word.word}
+                      </span>{' '}
+                      <span className="text-xs text-ink-muted">({r.word.meaning})</span>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      {r.usedSpellHelper && (
+                        <span className="rounded border border-marigold bg-marigold-tint px-2 py-0.5 text-xs font-semibold text-[#7A5616]">
+                          ช่วยสะกด
+                        </span>
+                      )}
+                      <span
+                        className={cn(
+                          'rounded border px-2 py-0.5 text-xs font-semibold',
+                          r.check.isCorrect
+                            ? 'border-stamp-ok bg-stamp-ok-bg text-stamp-ok'
+                            : 'border-stamp-err bg-stamp-err-bg text-stamp-err',
+                        )}
+                      >
+                        {r.check.isCorrect ? 'ถูก' : `ตอบ: ${r.input || '-'}`}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex flex-wrap gap-2 border-t border-dashed border-[#D5C9B4] pt-3">
+                <button
+                  type="button"
+                  onClick={startTest}
+                  className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md bg-sage px-4 py-2 text-xs font-semibold text-paper"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                  {helperUsedCount > 0 ? 'สอบใหม่แบบไม่ใช้ตัวช่วย' : 'สอบรอบนี้อีกครั้ง'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('study')}
+                  className="wb-btn inline-flex min-h-10 items-center rounded-md bg-desk px-4 py-2 text-xs font-semibold text-ink-strong"
+                >
+                  กลับหน้าทบทวน
+                </button>
+              </div>
+            </div>
+          );
+        })()}
 
       <ParentalLockDialog
         open={pendingLock !== null}
