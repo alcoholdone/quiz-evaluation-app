@@ -1,5 +1,5 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { BookOpen, ClipboardCheck, GraduationCap, PencilLine, Sparkles } from 'lucide-react';
+import { BookOpen, ClipboardCheck, PencilLine } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useAppStore } from '@/app/store';
 import { listUnits, loadUnitExams } from '@/content/registry';
@@ -38,7 +38,7 @@ export function LessonShelfPage() {
     };
   }, []);
 
-  const openUnit = (unitId: string, destination: '/learn' | '/game' | '/special') => {
+  const openUnit = (unitId: string, destination: '/learn' | '/game') => {
     setActiveUnit(unitId);
     void navigate({ to: destination });
   };
@@ -125,19 +125,11 @@ export function LessonShelfPage() {
                       {unit.titleEn}
                     </h2>
                     <p className="text-xs text-ink-muted">{unit.titleTh}</p>
-                    {(bestExamScore !== null || unit.hasSpecial) && (
-                      <div className="mt-1.5 flex flex-wrap gap-1.5">
-                        {bestExamScore !== null && (
-                          <span className="rounded border border-rule bg-desk px-1.5 py-0.5 text-[11px] font-medium text-ink-muted">
-                            สอบท้ายบทสูงสุด {bestExamScore}/500
-                          </span>
-                        )}
-                        {unit.hasSpecial && (
-                          <span className="inline-flex items-center gap-1 rounded border border-plum bg-plum-tint px-1.5 py-0.5 text-[11px] font-semibold text-plum">
-                            <Sparkles className="h-3 w-3" aria-hidden="true" />
-                            มีแบบฝึกพิเศษ
-                          </span>
-                        )}
+                    {bestExamScore !== null && (
+                      <div className="mt-1.5">
+                        <span className="rounded border border-rule bg-desk px-1.5 py-0.5 text-[11px] font-medium text-ink-muted">
+                          สอบท้ายบทสูงสุด {bestExamScore}/500
+                        </span>
                       </div>
                     )}
                   </div>
@@ -150,7 +142,7 @@ export function LessonShelfPage() {
                     className="wb-btn inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
                   >
                     <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                    บัตรคำ
+                    บทเรียน
                   </button>
                   <button
                     type="button"
@@ -158,7 +150,7 @@ export function LessonShelfPage() {
                     className="wb-btn inline-flex min-h-10 flex-1 items-center justify-center gap-1 rounded bg-desk px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
                   >
                     <PencilLine className="h-3.5 w-3.5" aria-hidden="true" />
-                    ฝึก / สอบ
+                    ฝึกผสม
                   </button>
                 </div>
               </div>
@@ -169,29 +161,16 @@ export function LessonShelfPage() {
 
       <section className="wb-card-flat flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-3.5">
         <div>
-          <h2 className="text-sm font-bold text-ink-strong">พร้อมวัดผลแล้วหรือยัง?</h2>
-          <p className="text-xs text-ink-muted">
-            สอบท้ายบท Unit 1–6 (Q&amp;A · Grammar) และติวสอบกลางภาค / ปลายภาค
-          </p>
+          <h2 className="text-sm font-bold text-ink-strong">พร้อมสอบท้ายบทแล้วหรือยัง?</h2>
+          <p className="text-xs text-ink-muted">ทบทวนคำศัพท์และประโยค Q&amp;A / Grammar ของแต่ละบท</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            to="/tests"
-            search={{ tab: 'unit' }}
-            className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md border-marigold bg-marigold-tint px-3.5 py-2 text-xs font-semibold text-[#7A5616]"
-          >
-            <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            สอบท้ายบท
-          </Link>
-          <Link
-            to="/tests"
-            search={{ tab: 'term' }}
-            className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md bg-sage px-3.5 py-2 text-xs font-semibold text-paper"
-          >
-            <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
-            ติวกลางภาค / ปลายภาค
-          </Link>
-        </div>
+        <Link
+          to="/tests"
+          className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md border-marigold bg-marigold-tint px-4 py-2 text-xs font-semibold text-[#7A5616]"
+        >
+          <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          ไปหน้าสอบท้ายบท
+        </Link>
       </section>
     </div>
   );

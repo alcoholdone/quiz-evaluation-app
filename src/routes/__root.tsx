@@ -10,7 +10,7 @@ import { WorkbookShell } from '@/shared/ui/WorkbookShell';
 
 const NAV_ITEMS = [
   { to: '/', label: 'สารบัญ' },
-  { to: '/learn', label: 'บัตรคำ' },
+  { to: '/learn', label: 'บทเรียน' },
   { to: '/dictation', label: 'เขียนตามคำบอก' },
   {
     to: '/tests',

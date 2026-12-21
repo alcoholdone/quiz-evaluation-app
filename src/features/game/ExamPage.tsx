@@ -103,10 +103,9 @@ export function ExamPage({ examId }: ExamPageProps) {
       toolbar={
         <Link
           to="/tests"
-          search={{ tab: blueprint.scope === 'unit' ? 'unit' : 'term' }}
           className="wb-btn inline-flex min-h-10 items-center rounded-md bg-card px-3 py-1.5 text-xs font-semibold text-ink"
         >
-          ← กลับหน้าแบบทดสอบ
+          ← กลับหน้าสอบท้ายบท
         </Link>
       }
     />

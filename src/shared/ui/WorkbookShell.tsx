@@ -125,7 +125,7 @@ export function WorkbookShell({
                 to={item.to}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'inline-flex min-h-10 shrink-0 items-center rounded-t-md border-[1.5px] border-b-0 px-2 py-2 text-[11px] font-semibold transition-colors sm:px-4 sm:text-xs',
+                  'inline-flex min-h-10 shrink-0 items-center rounded-t-md border-[1.5px] border-b-0 px-1.5 py-2 text-[11px] font-semibold transition-colors sm:px-4 sm:text-xs',
                   isActive
                     ? 'border-ink bg-paper text-ink-strong'
                     : 'border-transparent text-[#6A5C51] hover:text-ink-strong',

@@ -1,13 +1,16 @@
+import { BookOpen, MessageSquareText, Turtle, Volume2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useAppStore } from '@/app/store';
-import { listUnits, loadUnitWords } from '@/content/registry';
-import type { WordEntry } from '@/content/schemas';
-import { stopAllSpeech } from '@/services/speech';
+import { listUnits, loadUnitGrammar, loadUnitSentences, loadUnitWords } from '@/content/registry';
+import type { GrammarFile, SentencesFile, WordEntry } from '@/content/schemas';
+import { getSentenceQA } from '@/engine';
+import { speakEN, stopAllSpeech } from '@/services/speech';
 import { cn } from '@/shared/lib/cn';
 import { ACCENT_STYLES } from '@/shared/ui/unit-accent';
 import { SpellingPracticeDialog } from './SpellingPracticeDialog';
 import { VocabCard } from './VocabCard';
 
+type LearnTab = 'vocab' | 'grammar';
 type CategoryKey = 'all' | 'noun' | 'verb' | 'adj' | 'prep' | 'command' | 'other' | 'weak';
 
 const CATEGORY_DEFS: ReadonlyArray<{ key: Exclude<CategoryKey, 'weak'>; label: string }> = [
@@ -36,7 +39,10 @@ export function LearnPage() {
   const weakWords = useAppStore((s) => s.weakWords);
   const customVocabByUnit = useAppStore((s) => s.customVocabByUnit);
 
+  const [learnTab, setLearnTab] = useState<LearnTab>('vocab');
   const [baseWords, setBaseWords] = useState<WordEntry[]>([]);
+  const [grammarData, setGrammarData] = useState<GrammarFile | null>(null);
+  const [sentencesData, setSentencesData] = useState<SentencesFile | null>(null);
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState<CategoryKey>('all');
   const [practiceWord, setPracticeWord] = useState<WordEntry | null>(null);
@@ -49,9 +55,16 @@ export function LearnPage() {
     stopAllSpeech();
     setLoading(true);
     setCategory('all');
-    loadUnitWords(activeUnitId)
-      .then((file) => {
-        if (active) setBaseWords(file.words);
+    Promise.all([
+      loadUnitWords(activeUnitId),
+      loadUnitGrammar(activeUnitId),
+      loadUnitSentences(activeUnitId),
+    ])
+      .then(([wordsFile, grammarFile, sentencesFile]) => {
+        if (!active) return;
+        setBaseWords(wordsFile.words);
+        setGrammarData(grammarFile);
+        setSentencesData(sentencesFile);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -97,6 +110,39 @@ export function LearnPage() {
     return allWords.filter((w) => getWordCategory(w) === category);
   }, [allWords, category, weakSet]);
 
+  const previewQAs = useMemo(() => {
+    const seen = new Set<string>();
+    const items: Array<{
+      key: string;
+      question: string;
+      answer: string;
+      thaiAnswer: string;
+      meaning: string;
+      word: string;
+    }> = [];
+    for (const w of baseWords) {
+      if (w.type === 'command') continue;
+      const qa = getSentenceQA(w);
+      const dedupeKey = `${qa.question}::${qa.answer}`;
+      if (seen.has(dedupeKey)) continue;
+      seen.add(dedupeKey);
+      items.push({
+        key: w.id,
+        question: qa.question,
+        answer: qa.answer,
+        thaiAnswer: qa.thaiAnswer,
+        meaning: w.meaning,
+        word: w.word,
+      });
+      if (items.length >= 8) break;
+    }
+    return items;
+  }, [baseWords]);
+
+  const hasCustomTextbookContent =
+    (grammarData !== null && grammarData.patterns.length > 0) ||
+    (sentencesData !== null && sentencesData.sentences.length > 0);
+
   const accent = unitMeta ? ACCENT_STYLES[unitMeta.accent] : ACCENT_STYLES.sage;
 
   return (
@@ -114,7 +160,11 @@ export function LearnPage() {
                 {unitMeta.code}
               </span>
             )}
-            <span className="text-xs text-ink-muted">บัตรคำศัพท์ · กดที่รูปหรือตัวอักษรเพื่อฟังเสียง</span>
+            <span className="text-xs text-ink-muted">
+              {learnTab === 'vocab'
+                ? 'กดที่รูปหรือตัวอักษรเพื่อฟังเสียงสะกดทีละตัว'
+                : 'ฝึกอ่านและฟังประโยคที่ใช้จริงในบทนี้'}
+            </span>
           </div>
           <h1 className="mt-1 text-xl font-bold text-ink-strong">
             <span lang="en">{unitMeta?.titleEn}</span> · {unitMeta?.titleTh}
@@ -137,69 +187,263 @@ export function LearnPage() {
         </label>
       </div>
 
-      <fieldset aria-label="กรองหมวดหมู่คำศัพท์" className="flex flex-wrap gap-1.5">
-        {CATEGORY_DEFS.filter((def) => def.key === 'all' || counts[def.key] > 0).map((def) => {
-          const active = category === def.key;
-          return (
-            <button
-              key={def.key}
-              type="button"
-              aria-pressed={active}
-              onClick={() => setCategory(def.key)}
-              className={cn(
-                'inline-flex min-h-10 items-center gap-1 rounded border px-3 py-1.5 text-xs font-medium transition-colors',
-                active
-                  ? 'border-ink bg-ink text-paper'
-                  : 'border-[#C6B89E] bg-card text-[#5C4F45] hover:border-ink',
-              )}
-            >
-              <span>{def.label}</span>
-              <span className="tabular-nums opacity-80">{counts[def.key]}</span>
-            </button>
-          );
-        })}
-
-        {counts.weak > 0 && (
-          <button
-            type="button"
-            aria-pressed={category === 'weak'}
-            onClick={() => setCategory('weak')}
-            className={cn(
-              'inline-flex min-h-10 items-center gap-1 rounded border px-3 py-1.5 text-xs font-semibold transition-colors',
-              category === 'weak'
-                ? 'border-stamp-err bg-stamp-err text-paper'
-                : 'border-stamp-err bg-stamp-err-bg text-stamp-err',
-            )}
-          >
-            <span>คำที่ต้องทบทวน</span>
-            <span className="tabular-nums">{counts.weak}</span>
-          </button>
-        )}
+      {/* 2-Tab switcher: Vocab vs Grammar/Sentences */}
+      <fieldset aria-label="ส่วนของบทเรียน" className="flex flex-wrap gap-1.5">
+        <button
+          type="button"
+          aria-pressed={learnTab === 'vocab'}
+          onClick={() => {
+            stopAllSpeech();
+            setLearnTab('vocab');
+          }}
+          className={cn(
+            'inline-flex min-h-10 items-center gap-1.5 rounded-md border-[1.5px] px-3.5 py-1.5 text-xs font-semibold transition-colors',
+            learnTab === 'vocab'
+              ? 'border-ink bg-ink text-paper'
+              : 'border-rule bg-card text-[#5C4F45] hover:border-ink',
+          )}
+        >
+          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+          คำศัพท์ &amp; สะกดคำ ({allWords.length})
+        </button>
+        <button
+          type="button"
+          aria-pressed={learnTab === 'grammar'}
+          onClick={() => {
+            stopAllSpeech();
+            setLearnTab('grammar');
+          }}
+          className={cn(
+            'inline-flex min-h-10 items-center gap-1.5 rounded-md border-[1.5px] px-3.5 py-1.5 text-xs font-semibold transition-colors',
+            learnTab === 'grammar'
+              ? 'border-ink bg-ink text-paper'
+              : 'border-rule bg-card text-[#5C4F45] hover:border-ink',
+          )}
+        >
+          <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
+          ประโยค &amp; Grammar
+        </button>
       </fieldset>
 
-      {loading ? (
+      {learnTab === 'vocab' ? (
+        <>
+          <fieldset aria-label="กรองหมวดหมู่คำศัพท์" className="flex flex-wrap gap-1.5">
+            {CATEGORY_DEFS.filter((def) => def.key === 'all' || counts[def.key] > 0).map((def) => {
+              const active = category === def.key;
+              return (
+                <button
+                  key={def.key}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setCategory(def.key)}
+                  className={cn(
+                    'inline-flex min-h-10 items-center gap-1 rounded border px-3 py-1.5 text-xs font-medium transition-colors',
+                    active
+                      ? 'border-ink bg-ink text-paper'
+                      : 'border-[#C6B89E] bg-card text-[#5C4F45] hover:border-ink',
+                  )}
+                >
+                  <span>{def.label}</span>
+                  <span className="tabular-nums opacity-80">{counts[def.key]}</span>
+                </button>
+              );
+            })}
+
+            {counts.weak > 0 && (
+              <button
+                type="button"
+                aria-pressed={category === 'weak'}
+                onClick={() => setCategory('weak')}
+                className={cn(
+                  'inline-flex min-h-10 items-center gap-1 rounded border px-3 py-1.5 text-xs font-semibold transition-colors',
+                  category === 'weak'
+                    ? 'border-stamp-err bg-stamp-err text-paper'
+                    : 'border-stamp-err bg-stamp-err-bg text-stamp-err',
+                )}
+              >
+                <span>คำที่ต้องทบทวน</span>
+                <span className="tabular-nums">{counts.weak}</span>
+              </button>
+            )}
+          </fieldset>
+
+          {loading ? (
+            <div className="wb-card-flat rounded-md p-8 text-center text-sm text-ink-muted">
+              กำลังเปิดสมุดคำศัพท์...
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+              {visibleWords.map((word) => (
+                <VocabCard
+                  key={word.id}
+                  word={word}
+                  unitSlug={unitSlug}
+                  isWeak={weakSet.has(word.word.toLowerCase())}
+                  onPracticeSpelling={setPracticeWord}
+                />
+              ))}
+            </div>
+          )}
+
+          <SpellingPracticeDialog
+            word={practiceWord}
+            unitSlug={unitSlug}
+            onClose={() => setPracticeWord(null)}
+          />
+        </>
+      ) : loading ? (
         <div className="wb-card-flat rounded-md p-8 text-center text-sm text-ink-muted">
-          กำลังเปิดสมุดคำศัพท์...
+          กำลังโหลดเนื้อหาประโยคและ Grammar...
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
-          {visibleWords.map((word) => (
-            <VocabCard
-              key={word.id}
-              word={word}
-              unitSlug={unitSlug}
-              isWeak={weakSet.has(word.word.toLowerCase())}
-              onPracticeSpelling={setPracticeWord}
-            />
-          ))}
+        <div className="space-y-5">
+          {!hasCustomTextbookContent && (
+            <div className="rounded-md border border-dashed border-marigold bg-marigold-tint px-4 py-3 text-xs text-[#7A5616]">
+              ตัวอย่างประโยคและไวยากรณ์ตามหนังสือเรียนของบทนี้พร้อมเติมเพิ่มได้ทันที — ด้านล่างคือชุด Q&amp;A
+              ตัวอย่างจากคำศัพท์ในบทเพื่อให้ลองฟังและฝึกอ่านก่อนครับ
+            </div>
+          )}
+
+          {grammarData && grammarData.patterns.length > 0 && (
+            <section className="space-y-3">
+              <h2 className="text-sm font-bold text-ink-strong">โครงสร้างไวยากรณ์ (Grammar)</h2>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                {grammarData.patterns.map((pat) => (
+                  <article key={pat.id} className="wb-card space-y-2.5 rounded-lg p-4">
+                    <div>
+                      <h3 lang="en" className="font-display text-lg font-bold text-ink-strong">
+                        {pat.pattern}
+                      </h3>
+                      <p className="text-xs font-medium text-sage">{pat.meaningTh}</p>
+                    </div>
+                    <ul className="space-y-2 border-t border-dashed border-[#D5C9B4] pt-2.5">
+                      {pat.examples.map((ex) => (
+                        <li
+                          key={`${pat.id}-${ex.en}-${ex.th}`}
+                          className="flex items-start justify-between gap-2 text-xs"
+                        >
+                          <div className="min-w-0">
+                            <div
+                              lang="en"
+                              className="font-display text-sm font-semibold text-ink-strong"
+                            >
+                              {ex.en}
+                            </div>
+                            <div className="text-ink-muted">{ex.th}</div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => speakEN(ex.en, 0.8)}
+                            aria-label={`ฟังประโยค ${ex.en}`}
+                            className="wb-btn inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center rounded bg-desk text-ink-strong"
+                          >
+                            <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                    {pat.notes && (
+                      <p className="rounded bg-desk px-2.5 py-1.5 text-xs text-ink-muted">
+                        {pat.notes}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {sentencesData && sentencesData.sentences.length > 0 && (
+            <section className="space-y-3">
+              <h2 className="text-sm font-bold text-ink-strong">ประโยคตัวอย่างในบทเรียน</h2>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                {sentencesData.sentences.map((s) => (
+                  <article
+                    key={s.id}
+                    className="wb-card flex flex-col justify-between gap-3 rounded-lg p-4"
+                  >
+                    <div className="space-y-1">
+                      {s.prompt && <p className="text-xs font-medium text-ink-muted">{s.prompt}</p>}
+                      <p lang="en" className="font-display text-base font-bold text-ink-strong">
+                        {s.en}
+                      </p>
+                      <p className="text-sm text-sage">{s.th}</p>
+                    </div>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => speakEN(s.en, 0.85)}
+                        className="wb-btn inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded bg-sage px-3 py-1.5 text-xs font-semibold text-paper"
+                      >
+                        <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        ฟังประโยค
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => speakEN(s.en, 0.5)}
+                        className="wb-btn inline-flex min-h-10 items-center justify-center gap-1.5 rounded bg-desk px-3 py-1.5 text-xs font-semibold text-ink-strong"
+                      >
+                        <Turtle className="h-3.5 w-3.5" aria-hidden="true" />
+                        ช้าๆ
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {!hasCustomTextbookContent && previewQAs.length > 0 && (
+            <section className="space-y-3">
+              <h2 className="text-sm font-bold text-ink-strong">
+                ตัวอย่างประโยคถาม-ตอบ (Q&amp;A) ประจำบท
+              </h2>
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                {previewQAs.map((qa) => (
+                  <article
+                    key={qa.key}
+                    className="wb-card flex flex-col justify-between gap-3 rounded-lg p-4"
+                  >
+                    <div className="ruled-line space-y-0.5 text-sm text-ink">
+                      <div>
+                        <span className="font-bold text-sage">Q:</span>{' '}
+                        <span lang="en" className="font-display font-semibold text-ink-strong">
+                          {qa.question}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="font-bold text-sage">A:</span>{' '}
+                        <span lang="en" className="font-display font-semibold text-ink-strong">
+                          {qa.answer}
+                        </span>
+                      </div>
+                      <p className="text-xs text-ink-muted">{qa.thaiAnswer}</p>
+                    </div>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        onClick={() => speakEN(`${qa.question} ${qa.answer}`, 0.8)}
+                        className="wb-btn inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded bg-sage px-3 py-1.5 text-xs font-semibold text-paper"
+                      >
+                        <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        ฟัง Q&amp;A
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => speakEN(`${qa.question} ${qa.answer}`, 0.5)}
+                        className="wb-btn inline-flex min-h-10 items-center justify-center gap-1.5 rounded bg-desk px-3 py-1.5 text-xs font-semibold text-ink-strong"
+                      >
+                        <Turtle className="h-3.5 w-3.5" aria-hidden="true" />
+                        ช้าๆ
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       )}
-
-      <SpellingPracticeDialog
-        word={practiceWord}
-        unitSlug={unitSlug}
-        onClose={() => setPracticeWord(null)}
-      />
     </div>
   );
 }

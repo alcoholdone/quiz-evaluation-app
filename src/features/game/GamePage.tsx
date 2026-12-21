@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import { ClipboardCheck, Sparkles } from 'lucide-react';
+import { ClipboardCheck } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { useAppStore } from '@/app/store';
 import {
@@ -120,38 +120,6 @@ export function GamePage() {
     </div>
   );
 
-  const contextBar =
-    unitMeta?.hasSpecial || activeUnitExam ? (
-      <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-2 rounded-md border border-rule bg-desk px-3.5 py-2 text-xs">
-        <div className="flex flex-wrap items-center gap-1.5">
-          {unitMeta?.hasSpecial && (
-            <>
-              <span className="inline-flex min-h-9 items-center rounded border border-ink bg-card px-2.5 py-1 font-semibold text-ink-strong">
-                แบบฝึกหัดสุ่ม
-              </span>
-              <Link
-                to="/special"
-                className="wb-btn inline-flex min-h-9 items-center gap-1 rounded border-plum bg-plum-tint px-2.5 py-1 font-semibold text-plum"
-              >
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                แบบฝึกพิเศษ (4 กิจกรรม)
-              </Link>
-            </>
-          )}
-        </div>
-        {activeUnitExam && (
-          <Link
-            to="/exam/$examId"
-            params={{ examId: activeUnitExam.id }}
-            className="wb-btn inline-flex min-h-9 items-center gap-1 rounded border-marigold bg-marigold-tint px-2.5 py-1 font-semibold text-[#7A5616]"
-          >
-            <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
-            สอบท้ายบท {unitMeta?.code} ({activeUnitExam.questionCount} ข้อ) →
-          </Link>
-        )}
-      </div>
-    ) : null;
-
   if (loading && questions.length === 0) {
     return (
       <div className="space-y-4">
@@ -166,9 +134,8 @@ export function GamePage() {
   return (
     <div className="space-y-4">
       <TestsSubNav active="practice" />
-      {contextBar}
       <QuizArena
-        title={`แบบฝึกหัด ${unitMeta?.code ?? ''}: ${unitMeta?.titleEn ?? ''}`}
+        title={`ฝึกผสม ${unitMeta?.code ?? ''}: ${unitMeta?.titleEn ?? ''}`}
         subtitle={unitMeta?.titleTh}
         unitOrExamId={activeUnitId}
         mode={mode}
@@ -176,6 +143,19 @@ export function GamePage() {
         onRestart={() => setSeedTick((n) => n + 1)}
         toolbar={toolbar}
       />
+      {activeUnitExam && (
+        <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-2 rounded-md border border-rule bg-desk px-3.5 py-2.5 text-xs">
+          <span className="text-ink-muted">จำคำศัพท์บทนี้ได้แล้ว? ลองทำข้อสอบท้ายบทดูเลย</span>
+          <Link
+            to="/exam/$examId"
+            params={{ examId: activeUnitExam.id }}
+            className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded border-marigold bg-marigold-tint px-3 py-1.5 font-semibold text-[#7A5616]"
+          >
+            <ClipboardCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            สอบท้ายบท {unitMeta?.code} ({activeUnitExam.questionCount} ข้อ) →
+          </Link>
+        </div>
+      )}
     </div>
   );
 }
