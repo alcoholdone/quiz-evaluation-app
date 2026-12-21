@@ -20,8 +20,6 @@ export function GamePage() {
   const units = listUnits();
   const activeUnitId = useAppStore((s) => s.activeUnitId);
   const setActiveUnit = useAppStore((s) => s.setActiveUnit);
-  const weakWords = useAppStore((s) => s.weakWords);
-  const customVocabByUnit = useAppStore((s) => s.customVocabByUnit);
 
   const [seedTick, setSeedTick] = useState(0);
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -49,6 +47,7 @@ export function GamePage() {
         loadUnitWords(unitMeta.id),
         loadPrepositionScenarios(),
       ]);
+      const { customVocabByUnit, weakWords } = useAppStore.getState();
       const customWords = customVocabByUnit[unitMeta.id] ?? [];
       const generated = generateUnitQuiz({
         unit: { meta: unitMeta, words: wordsFile.words },
@@ -63,7 +62,7 @@ export function GamePage() {
     } finally {
       setLoading(false);
     }
-  }, [unitMeta, customVocabByUnit, weakWords]);
+  }, [unitMeta]);
 
   useEffect(() => {
     void seedTick;
