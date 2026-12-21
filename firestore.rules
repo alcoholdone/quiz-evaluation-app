@@ -36,7 +36,7 @@ rules_version = '2';
 //     - createdAt: int (>= 0, immutable on update; Unix ms)
 //     - updatedAt: int (>= 0; Unix ms)
 //
-// Subcollection: families/{familyId}/profiles/{profileId}/attempts/{attemptId}  [append-only]
+// Subcollection: families/{familyId}/profiles/{profileId}/attempts/{attemptId}  [immutable; delete allowed by family member for clearing reports]
 //   Fields:
 //     - kind: string (required, enum: 'quiz' | 'dictation')
 //     - score: int (required, 0..100000)
@@ -288,14 +288,15 @@ service cloud.firestore {
 
         allow delete: if isFamilyMember(familyId) && profileId != 'default';
 
-        // Append-only attempt history
+        // Attempt history (immutable; delete allowed by family member for clearing reports)
         match /attempts/{attemptId} {
           allow read: if isFamilyMember(familyId);
 
           allow create: if isFamilyMember(familyId)
             && isValidAttempt(request.resource.data);
 
-          allow update, delete: if false;
+          allow update: if false;
+          allow delete: if isFamilyMember(familyId);
         }
 
         // Redemption ledger — only `paid` may be updated after creation

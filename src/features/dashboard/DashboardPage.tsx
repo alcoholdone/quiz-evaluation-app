@@ -56,6 +56,7 @@ export function DashboardPage() {
   const dictationHistory = useAppStore((s) => s.dictationHistory);
   const customDictationSets = useAppStore((s) => s.customDictationSets);
   const clearTargetHistory = useAppStore((s) => s.clearTargetHistory);
+  const clearAllReports = useAppStore((s) => s.clearAllReports);
   const pushToast = useAppStore((s) => s.pushToast);
 
   const [unitExams, setUnitExams] = useState<readonly ExamBlueprint[]>([]);
@@ -63,6 +64,7 @@ export function DashboardPage() {
   const [targetId, setTargetId] = useState(activeUnitId);
   const [subTab, setSubTab] = useState<SubTab>('overview');
   const [lockOpen, setLockOpen] = useState(false);
+  const [clearMode, setClearMode] = useState<'target' | 'all'>('target');
 
   const trendCanvasRef = useRef<HTMLCanvasElement>(null);
   const skillCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -145,6 +147,11 @@ export function DashboardPage() {
       ? Math.round(entries.reduce((sum, e) => sum + e.durationSec, 0) / entries.length)
       : 0;
 
+  const hasAnyReports =
+    Object.values(historyByTarget).some((list) => list.length > 0) ||
+    dictationHistory.length > 0 ||
+    weakWords.length > 0;
+
   return (
     <div className="space-y-5">
       <ParentSubNav active="dashboard" />
@@ -153,38 +160,52 @@ export function DashboardPage() {
           <p className="text-xs text-ink-muted">สมุดพกคะแนน · Parent Dashboard</p>
           <h1 className="mt-0.5 text-xl font-bold text-ink-strong">รายงานผลพัฒนาการ</h1>
         </div>
-        <WorkbookSelect
-          aria-label="เลือกบทหรือชุดสอบที่ต้องการดูรายงาน"
-          align="right"
-          value={targetId}
-          onChange={(val) => setTargetId(val)}
-          options={[
-            ...units.map((u) => {
-              const count = historyByTarget[u.id]?.length ?? 0;
-              return {
-                group: 'ฝึกผสมรายบท',
-                value: u.id,
-                label: `${u.code}: ${u.titleEn}${count > 0 ? ` (${count} ครั้ง)` : ''}`,
-              };
-            }),
-            ...unitExams.map((ex) => {
-              const count = historyByTarget[ex.id]?.length ?? 0;
-              return {
-                group: 'สอบท้ายบท',
-                value: ex.id,
-                label: `${ex.title}${count > 0 ? ` (${count} ครั้ง)` : ''}`,
-              };
-            }),
-            ...termExamsWithHistory.map((ex) => {
-              const count = historyByTarget[ex.id]?.length ?? 0;
-              return {
-                group: 'ข้อสอบรวมเดิม (มีประวัติ)',
-                value: ex.id,
-                label: `${ex.title} (${count} ครั้ง)`,
-              };
-            }),
-          ]}
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <WorkbookSelect
+            aria-label="เลือกบทหรือชุดสอบที่ต้องการดูรายงาน"
+            align="right"
+            value={targetId}
+            onChange={(val) => setTargetId(val)}
+            options={[
+              ...units.map((u) => {
+                const count = historyByTarget[u.id]?.length ?? 0;
+                return {
+                  group: 'ฝึกผสมรายบท',
+                  value: u.id,
+                  label: `${u.code}: ${u.titleEn}${count > 0 ? ` (${count} ครั้ง)` : ''}`,
+                };
+              }),
+              ...unitExams.map((ex) => {
+                const count = historyByTarget[ex.id]?.length ?? 0;
+                return {
+                  group: 'สอบท้ายบท',
+                  value: ex.id,
+                  label: `${ex.title}${count > 0 ? ` (${count} ครั้ง)` : ''}`,
+                };
+              }),
+              ...termExamsWithHistory.map((ex) => {
+                const count = historyByTarget[ex.id]?.length ?? 0;
+                return {
+                  group: 'ข้อสอบรวมเดิม (มีประวัติ)',
+                  value: ex.id,
+                  label: `${ex.title} (${count} ครั้ง)`,
+                };
+              }),
+            ]}
+          />
+          <button
+            type="button"
+            disabled={!hasAnyReports}
+            onClick={() => {
+              setClearMode('all');
+              setLockOpen(true);
+            }}
+            className="wb-btn inline-flex min-h-10 items-center gap-1.5 rounded-md border-stamp-err bg-stamp-err-bg px-3 py-1.5 text-xs font-semibold text-stamp-err disabled:opacity-45"
+          >
+            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+            ล้างรายงานทั้งหมด
+          </button>
+        </div>
       </div>
 
       <fieldset aria-label="หัวข้อรายงาน" className="flex flex-wrap gap-1.5">
@@ -312,7 +333,10 @@ export function DashboardPage() {
               {entries.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => setLockOpen(true)}
+                  onClick={() => {
+                    setClearMode('target');
+                    setLockOpen(true);
+                  }}
                   className="wb-btn inline-flex min-h-9 items-center gap-1 rounded-md border-stamp-err bg-stamp-err-bg px-3 py-1.5 text-xs font-semibold text-stamp-err"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -448,10 +472,19 @@ export function DashboardPage() {
 
       <ParentalLockDialog
         open={lockOpen}
-        reason="ยืนยันการล้างประวัติคะแนนของบทเรียนนี้ (กู้คืนไม่ได้)"
+        reason={
+          clearMode === 'all'
+            ? 'ล้างรายงานผลทั้งหมดของโปรไฟล์นี้ (ประวัติฝึกผสม, สอบท้ายบท, เขียนตามคำบอก และคำที่ต้องทบทวน) — ดาวและประวัติแลกรางวัลจะยังอยู่ครบ'
+            : 'ยืนยันการล้างประวัติคะแนนของบทเรียนนี้ (กู้คืนไม่ได้)'
+        }
         onApproved={() => {
-          clearTargetHistory(targetId);
-          pushToast('ล้างประวัติเรียบร้อยแล้ว', 'ok');
+          if (clearMode === 'all') {
+            clearAllReports();
+            pushToast('ล้างรายงานผลทั้งหมดเรียบร้อยแล้ว', 'ok');
+          } else {
+            clearTargetHistory(targetId);
+            pushToast('ล้างประวัติเรียบร้อยแล้ว', 'ok');
+          }
         }}
         onClose={() => setLockOpen(false)}
       />

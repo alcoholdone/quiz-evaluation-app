@@ -6,7 +6,14 @@ export const STORAGE_PREFIX = 'quiz_v2_';
 export const STORAGE_KEYS = {
   STATE: `${STORAGE_PREFIX}state`,
   AUTH_HINT: `${STORAGE_PREFIX}auth_hint`,
+  AUTH_USER: `${STORAGE_PREFIX}auth_user`,
 } as const;
+
+export interface CachedAuthUser {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+}
 
 export interface QuizHistoryEntry {
   id: string;
@@ -364,4 +371,34 @@ export function formatThaiShortDate(timestamp = Date.now()): string {
     day: 'numeric',
     month: 'short',
   });
+}
+
+export function loadCachedAuthUser(): CachedAuthUser | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEYS.AUTH_USER);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CachedAuthUser>;
+    if (typeof parsed.uid !== 'string' || parsed.uid.length === 0) return null;
+    return {
+      uid: parsed.uid,
+      email: typeof parsed.email === 'string' ? parsed.email : null,
+      displayName: typeof parsed.displayName === 'string' ? parsed.displayName : null,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function saveCachedAuthUser(user: CachedAuthUser | null): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (user) {
+      window.localStorage.setItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(user));
+    } else {
+      window.localStorage.removeItem(STORAGE_KEYS.AUTH_USER);
+    }
+  } catch {
+    // Ignore storage errors.
+  }
 }

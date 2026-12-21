@@ -3,6 +3,7 @@ import {
   CloudOff,
   Download,
   LogOut,
+  Pencil,
   Plus,
   RefreshCw,
   ShieldCheck,
@@ -25,6 +26,7 @@ export function ProfilesPage() {
   const syncStatus = useAppStore((s) => s.syncStatus);
   const switchProfile = useAppStore((s) => s.switchProfile);
   const createProfile = useAppStore((s) => s.createProfile);
+  const renameProfile = useAppStore((s) => s.renameProfile);
   const deleteProfile = useAppStore((s) => s.deleteProfile);
   const setAuthUser = useAppStore((s) => s.setAuthUser);
   const setSyncStatus = useAppStore((s) => s.setSyncStatus);
@@ -35,6 +37,10 @@ export function ProfilesPage() {
   const [name, setName] = useState('');
   const [grade, setGrade] = useState('ป.1');
   const [avatar, setAvatar] = useState<string>(AVATARS[1]);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editName, setEditName] = useState('');
+  const [editGrade, setEditGrade] = useState('ป.1');
+  const [editAvatar, setEditAvatar] = useState<string>(AVATARS[0]);
   const [lockState, setLockState] = useState<{
     open: boolean;
     reason: string;
@@ -168,6 +174,7 @@ export function ProfilesPage() {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {profileList.map((profile) => {
             const active = profile.id === activeProfileId;
+            const isEditing = editingId === profile.id;
             return (
               <div
                 key={profile.id}
@@ -176,61 +183,167 @@ export function ProfilesPage() {
                   active && 'ring-2 ring-sage ring-offset-2 ring-offset-paper',
                 )}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="flex h-12 w-12 items-center justify-center rounded-md border border-rule bg-[#F7F3EA] text-2xl"
-                    >
-                      {profile.avatar}
-                    </span>
-                    <div>
-                      <div className="font-bold text-ink-strong">{profile.name}</div>
-                      <div className="text-xs text-ink-muted">
-                        {profile.grade} · {profile.data.totalStars} ดาว
-                      </div>
-                    </div>
-                  </div>
-                  {active && (
-                    <span className="rounded border border-sage bg-sage-tint px-2 py-0.5 text-xs font-semibold text-sage">
-                      ใช้งานอยู่
-                    </span>
-                  )}
-                </div>
-
-                <div className="flex gap-2 border-t border-dashed border-[#E2D8C7] pt-2.5">
-                  <button
-                    type="button"
-                    disabled={active}
-                    onClick={() => {
-                      switchProfile(profile.id);
-                      pushToast(`สลับไปโปรไฟล์ "${profile.name}" แล้ว`, 'ok');
-                    }}
-                    className="wb-btn min-h-9 flex-1 rounded bg-sage px-3 py-1.5 text-xs font-semibold text-paper disabled:bg-desk disabled:text-ink-muted"
-                  >
-                    {active ? 'โปรไฟล์ปัจจุบัน' : 'สลับใช้งาน'}
-                  </button>
-                  {profile.id !== 'default' && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLockState({
-                          open: true,
-                          reason: `ยืนยันการลบโปรไฟล์ "${profile.name}" (ประวัติและดาวในโปรไฟล์นี้จะหายจากเครื่อง)`,
-                          action: () => {
-                            if (deleteProfile(profile.id)) {
-                              pushToast(`ลบโปรไฟล์ "${profile.name}" แล้ว`, 'ok');
-                            }
-                          },
-                        })
+                {isEditing ? (
+                  <form
+                    className="space-y-3"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const trimmed = editName.trim();
+                      if (!trimmed) {
+                        pushToast('กรุณากรอกชื่อโปรไฟล์', 'warn');
+                        return;
                       }
-                      aria-label={`ลบโปรไฟล์ ${profile.name}`}
-                      className="wb-btn inline-flex h-9 w-9 items-center justify-center rounded border-stamp-err bg-stamp-err-bg text-stamp-err"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  )}
-                </div>
+                      renameProfile(profile.id, {
+                        name: trimmed,
+                        avatar: editAvatar,
+                        grade: editGrade.trim() || 'ป.1',
+                      });
+                      setEditingId(null);
+                      pushToast('บันทึกการแก้ไขโปรไฟล์แล้ว', 'ok');
+                    }}
+                  >
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor={`edit-name-${profile.id}`}
+                        className="block text-xs font-semibold text-ink-strong"
+                      >
+                        ชื่อโปรไฟล์
+                      </label>
+                      <input
+                        id={`edit-name-${profile.id}`}
+                        type="text"
+                        value={editName}
+                        onChange={(e) => setEditName(e.target.value)}
+                        maxLength={40}
+                        className="w-full rounded-md border border-ink bg-paper px-2.5 py-1.5 text-sm text-ink-strong focus:outline-none focus:ring-2 focus:ring-sage"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor={`edit-grade-${profile.id}`}
+                        className="block text-xs font-semibold text-ink-strong"
+                      >
+                        ระดับชั้น
+                      </label>
+                      <input
+                        id={`edit-grade-${profile.id}`}
+                        type="text"
+                        value={editGrade}
+                        onChange={(e) => setEditGrade(e.target.value)}
+                        maxLength={20}
+                        className="w-full rounded-md border border-ink bg-paper px-2.5 py-1.5 text-sm text-ink-strong focus:outline-none focus:ring-2 focus:ring-sage"
+                      />
+                    </div>
+                    <fieldset className="space-y-1.5">
+                      <legend className="text-xs font-semibold text-ink-strong">รูปประจำตัว</legend>
+                      <div className="flex flex-wrap gap-1.5">
+                        {AVATARS.map((ico) => (
+                          <button
+                            key={ico}
+                            type="button"
+                            aria-pressed={editAvatar === ico}
+                            onClick={() => setEditAvatar(ico)}
+                            className={cn(
+                              'flex h-9 w-9 items-center justify-center rounded-md border text-lg',
+                              editAvatar === ico
+                                ? 'border-sage bg-sage-tint ring-1 ring-sage'
+                                : 'border-rule bg-paper',
+                            )}
+                          >
+                            {ico}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+                    <div className="flex gap-2 pt-1">
+                      <button
+                        type="submit"
+                        className="wb-btn min-h-9 flex-1 rounded bg-sage px-3 py-1.5 text-xs font-semibold text-paper"
+                      >
+                        บันทึก
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setEditingId(null)}
+                        className="wb-btn min-h-9 rounded bg-desk px-3 py-1.5 text-xs font-semibold text-ink-strong"
+                      >
+                        ยกเลิก
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-3">
+                        <span
+                          aria-hidden="true"
+                          className="flex h-12 w-12 items-center justify-center rounded-md border border-rule bg-[#F7F3EA] text-2xl"
+                        >
+                          {profile.avatar}
+                        </span>
+                        <div>
+                          <div className="font-bold text-ink-strong">{profile.name}</div>
+                          <div className="text-xs text-ink-muted">
+                            {profile.grade} · {profile.data.totalStars} ดาว
+                          </div>
+                        </div>
+                      </div>
+                      {active && (
+                        <span className="rounded border border-sage bg-sage-tint px-2 py-0.5 text-xs font-semibold text-sage">
+                          ใช้งานอยู่
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex gap-2 border-t border-dashed border-[#E2D8C7] pt-2.5">
+                      <button
+                        type="button"
+                        disabled={active}
+                        onClick={() => {
+                          switchProfile(profile.id);
+                          pushToast(`สลับไปโปรไฟล์ "${profile.name}" แล้ว`, 'ok');
+                        }}
+                        className="wb-btn min-h-9 flex-1 rounded bg-sage px-3 py-1.5 text-xs font-semibold text-paper disabled:bg-desk disabled:text-ink-muted"
+                      >
+                        {active ? 'โปรไฟล์ปัจจุบัน' : 'สลับใช้งาน'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingId(profile.id);
+                          setEditName(profile.name);
+                          setEditGrade(profile.grade);
+                          setEditAvatar(profile.avatar);
+                        }}
+                        aria-label={`แก้ไขโปรไฟล์ ${profile.name}`}
+                        className="wb-btn inline-flex min-h-9 items-center gap-1 rounded bg-card px-2.5 py-1.5 text-xs font-semibold text-ink-strong"
+                      >
+                        <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                        แก้ไข
+                      </button>
+                      {profile.id !== 'default' && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setLockState({
+                              open: true,
+                              reason: `ยืนยันการลบโปรไฟล์ "${profile.name}" (ประวัติและดาวในโปรไฟล์นี้จะหายจากเครื่อง)`,
+                              action: () => {
+                                if (deleteProfile(profile.id)) {
+                                  pushToast(`ลบโปรไฟล์ "${profile.name}" แล้ว`, 'ok');
+                                }
+                              },
+                            })
+                          }
+                          aria-label={`ลบโปรไฟล์ ${profile.name}`}
+                          className="wb-btn inline-flex h-9 w-9 items-center justify-center rounded border-stamp-err bg-stamp-err-bg text-stamp-err"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
+                  </>
+                )}
               </div>
             );
           })}

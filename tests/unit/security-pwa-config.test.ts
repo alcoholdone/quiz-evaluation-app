@@ -57,7 +57,8 @@ describe('security headers & firestore rules baseline', () => {
     expect(rules).toContain('match /profiles/{profileId}');
     expect(rules).toContain("profileId != 'default'");
     expect(rules).toContain('match /attempts/{attemptId}');
-    expect(rules).toContain('allow update, delete: if false');
+    expect(rules).toContain('allow update: if false;');
+    expect(rules).toContain('allow delete: if isFamilyMember(familyId);');
     expect(rules).toContain('match /redeemLog/{redeemId}');
     expect(rules).toContain("hasOnly(['paid'])");
     expect(rules).toContain('match /{document=**}');

@@ -11,6 +11,7 @@ import {
   type RedeemLogEntry,
   STORAGE_KEYS,
   sanitizeCustomDictationSets,
+  saveCachedAuthUser,
 } from '@/services/storage';
 import {
   type FirebaseClientBundle,
@@ -112,6 +113,7 @@ export async function signOutFromCloud(): Promise<void> {
   const { auth, authMod } = await getFirebaseClient();
   await authMod.signOut(auth);
   setAuthHint(false);
+  saveCachedAuthUser(null);
 }
 
 export async function subscribeToAuthState(
@@ -217,6 +219,28 @@ export async function updateRedeemPaidDoc(
   const { db, firestoreMod } = await getFirebaseClient();
   const ref = firestoreMod.doc(db, 'families', uid, 'profiles', profileId, 'redeemLog', redeemId);
   await firestoreMod.updateDoc(ref, { paid });
+}
+
+export async function clearProfileAttemptsInCloud(uid: string, profileId: string): Promise<void> {
+  const { db, firestoreMod } = await getFirebaseClient();
+  const attemptsCol = firestoreMod.collection(
+    db,
+    'families',
+    uid,
+    'profiles',
+    profileId,
+    'attempts',
+  );
+  const snap = await firestoreMod.getDocs(attemptsCol);
+  if (snap.empty) return;
+  const BATCH_LIMIT = 400;
+  for (let i = 0; i < snap.docs.length; i += BATCH_LIMIT) {
+    const batch = firestoreMod.writeBatch(db);
+    for (const d of snap.docs.slice(i, i + BATCH_LIMIT)) {
+      batch.delete(d.ref);
+    }
+    await batch.commit();
+  }
 }
 
 export async function pullAndSyncFamily(
@@ -365,7 +389,14 @@ export async function pullAndSyncFamily(
     }),
   );
 
+  const remoteProfileIds = new Set<string>();
+  const remoteAttemptIdsByProfile = new Map<string, Set<string>>();
+  const remoteRedeemIdsByProfile = new Map<string, Set<string>>();
+
   for (const { pDoc, attemptsSnap, redeemSnap } of fetched) {
+    remoteProfileIds.add(pDoc.id);
+    remoteAttemptIdsByProfile.set(pDoc.id, new Set(attemptsSnap.docs.map((d) => d.id)));
+    remoteRedeemIdsByProfile.set(pDoc.id, new Set(redeemSnap.docs.map((d) => d.id)));
     const raw = pDoc.data() as Record<string, unknown>;
     const localProfile = nextProfiles[pDoc.id];
     const baseData = localProfile?.data ?? { ...DEFAULT_PERSISTED_STATE };
@@ -475,6 +506,105 @@ export async function pullAndSyncFamily(
         customDictationSets: mergedDictationSets,
       },
     };
+  }
+
+  // Push any local-only offline progress (new profiles, attempts, redeem logs) back to Cloud.
+  const uploadWrites: Array<{
+    ref: ReturnType<typeof firestoreMod.doc>;
+    data: Record<string, unknown>;
+  }> = [];
+
+  for (const profile of Object.values(nextProfiles)) {
+    const isLocalOnlyProfile = !remoteProfileIds.has(profile.id);
+    const remoteAttempts = remoteAttemptIdsByProfile.get(profile.id) ?? new Set<string>();
+    const remoteRedeems = remoteRedeemIdsByProfile.get(profile.id) ?? new Set<string>();
+    let hasLocalNewData = isLocalOnlyProfile;
+
+    for (const entries of Object.values(profile.data.historyByTarget)) {
+      for (const entry of entries) {
+        if (!remoteAttempts.has(entry.id)) {
+          hasLocalNewData = true;
+          uploadWrites.push({
+            ref: firestoreMod.doc(
+              db,
+              'families',
+              uid,
+              'profiles',
+              profile.id,
+              'attempts',
+              entry.id,
+            ),
+            data: {
+              kind: 'quiz',
+              unitOrExamId: entry.unitOrExamId,
+              mode: entry.mode,
+              score: Math.max(0, Math.round(entry.score)),
+              correctCount: Math.max(0, Math.round(entry.correctCount)),
+              total: Math.max(1, Math.round(entry.total)),
+              durationSec: Math.max(0, Math.round(entry.durationSec)),
+              starsEarned: Math.max(0, Math.round(entry.starsEarned)),
+              isFinalTest: entry.isFinalTest,
+              dateLabel: entry.dateLabel,
+              timestamp: entry.timestamp,
+            },
+          });
+        }
+      }
+    }
+
+    for (const d of profile.data.dictationHistory) {
+      if (!remoteAttempts.has(d.id)) {
+        hasLocalNewData = true;
+        uploadWrites.push({
+          ref: firestoreMod.doc(db, 'families', uid, 'profiles', profile.id, 'attempts', d.id),
+          data: {
+            kind: 'dictation',
+            unitOrExamId: d.unitId,
+            roundId: d.roundId,
+            score: Math.max(0, Math.round(d.score)),
+            total: Math.max(1, Math.round(d.total)),
+            dateLabel: d.dateLabel,
+            timestamp: d.timestamp,
+          },
+        });
+      }
+    }
+
+    for (const r of profile.data.redeemLog) {
+      if (!remoteRedeems.has(r.id)) {
+        hasLocalNewData = true;
+        uploadWrites.push({
+          ref: firestoreMod.doc(db, 'families', uid, 'profiles', profile.id, 'redeemLog', r.id),
+          data: {
+            stars: Math.max(1, Math.round(r.stars)),
+            baht: Math.max(0, r.baht),
+            rate: Math.max(0.01, r.rate),
+            item: r.item.slice(0, 100),
+            paid: r.paid,
+            dateLabel: r.dateLabel,
+            timestamp: r.timestamp,
+          },
+        });
+      }
+    }
+
+    if (hasLocalNewData) {
+      uploadWrites.push({
+        ref: firestoreMod.doc(db, 'families', uid, 'profiles', profile.id),
+        data: buildProfilePayload(profile),
+      });
+    }
+  }
+
+  if (uploadWrites.length > 0) {
+    const BATCH_LIMIT = 400;
+    for (let i = 0; i < uploadWrites.length; i += BATCH_LIMIT) {
+      const batch = firestoreMod.writeBatch(db);
+      for (const w of uploadWrites.slice(i, i + BATCH_LIMIT)) {
+        batch.set(w.ref, w.data);
+      }
+      await batch.commit();
+    }
   }
 
   return {

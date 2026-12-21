@@ -9,12 +9,14 @@ import {
   createDefaultProfile,
   DEFAULT_PERSISTED_STATE,
   formatThaiShortDate,
+  loadCachedAuthUser,
   loadMultiProfileState,
   type MultiProfilePersistedState,
   type ProfileProgressData,
   type QuizHistoryEntry,
   type RedeemLogEntry,
   removeReviewSnapshot,
+  saveCachedAuthUser,
   saveMultiProfileState,
   saveReviewSnapshot,
 } from '@/services/storage';
@@ -68,6 +70,7 @@ export interface AppStore extends ProfileProgressData {
   redeemStars: (stars: number, item: string) => boolean;
   toggleRedeemPaid: (id: string) => void;
   clearTargetHistory: (targetId: string) => void;
+  clearAllReports: () => void;
 
   // Multi-profile actions
   switchProfile: (profileId: string) => void;
@@ -172,7 +175,7 @@ export const useAppStore = create<AppStore>((set, get) => {
     ...(initialMulti.legacyMigratedAt !== undefined
       ? { legacyMigratedAt: initialMulti.legacyMigratedAt }
       : {}),
-    authUser: null,
+    authUser: loadCachedAuthUser(),
     syncStatus: 'offline',
     pwaUpdateReady: false,
     toasts: [],
@@ -430,6 +433,28 @@ export const useAppStore = create<AppStore>((set, get) => {
       });
     },
 
+    clearAllReports: () => {
+      const profileId = get().activeProfileId;
+      const targetIds = Object.keys(get().historyByTarget);
+      for (const targetId of targetIds) {
+        removeReviewSnapshot(targetId, profileId);
+      }
+      const updated = updateActiveProfile((d) => ({
+        ...d,
+        historyByTarget: {},
+        dictationHistory: [],
+        specialScores: {},
+        weakWords: [],
+      }));
+      const uid = get().authUser?.uid;
+      if (updated && uid) {
+        scheduleCloudWrite(async (m, u) => {
+          await m.clearProfileAttemptsInCloud(u, updated.id);
+          await m.pushProfileDoc(u, updated);
+        }, uid);
+      }
+    },
+
     switchProfile: (profileId) => {
       set((prev) => {
         const target = prev.profiles[profileId];
@@ -529,7 +554,10 @@ export const useAppStore = create<AppStore>((set, get) => {
       return true;
     },
 
-    setAuthUser: (user) => set({ authUser: user }),
+    setAuthUser: (user) => {
+      saveCachedAuthUser(user);
+      set({ authUser: user });
+    },
     setSyncStatus: (status) => set({ syncStatus: status }),
     setPwaUpdateReady: (ready) => set({ pwaUpdateReady: ready }),
 

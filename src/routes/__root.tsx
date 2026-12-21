@@ -53,6 +53,7 @@ function RootLayout() {
 
   const syncModRef = useRef<typeof import('@/services/firebase/sync') | null>(null);
   const syncedUidRef = useRef<string | null>(null);
+  const wasOfflineRef = useRef<boolean>(!isOnline);
 
   const runInitialSync = useCallback(
     async (mod: typeof import('@/services/firebase/sync'), user: AuthUserInfo) => {
@@ -89,11 +90,19 @@ function RootLayout() {
         mod.preloadFirebaseSync();
         return mod.subscribeToAuthState((user) => {
           if (cancelled) return;
-          setAuthUser(user);
           if (user) {
-            void runInitialSync(mod, user);
-          } else {
+            setAuthUser(user);
+            if (typeof navigator === 'undefined' || navigator.onLine) {
+              void runInitialSync(mod, user);
+            } else {
+              setSyncStatus('offline');
+            }
+          } else if (typeof navigator === 'undefined' || navigator.onLine) {
+            setAuthUser(null);
             syncedUidRef.current = null;
+            setSyncStatus('offline');
+          } else {
+            // Keep cached offline session intact when device has no network.
             setSyncStatus('offline');
           }
         });
@@ -112,6 +121,19 @@ function RootLayout() {
       unsub?.();
     };
   }, [runInitialSync, setAuthUser, setSyncStatus]);
+
+  // Automatically re-sync offline progress when internet connection returns.
+  useEffect(() => {
+    if (!isOnline) {
+      wasOfflineRef.current = true;
+      return;
+    }
+    if (wasOfflineRef.current && authUser && syncModRef.current) {
+      wasOfflineRef.current = false;
+      syncedUidRef.current = null;
+      void runInitialSync(syncModRef.current, authUser);
+    }
+  }, [isOnline, authUser, runInitialSync]);
 
   const handleSignIn = useCallback(() => {
     setSyncStatus('connecting');
