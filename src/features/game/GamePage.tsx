@@ -9,8 +9,7 @@ import {
   loadUnitWords,
 } from '@/content/registry';
 import type { ExamBlueprint } from '@/content/schemas';
-import { createDefaultRng, generateUnitQuiz, type Question, type UnitQuizMode } from '@/engine';
-import { cn } from '@/shared/lib/cn';
+import { createDefaultRng, generateUnitQuiz, type Question } from '@/engine';
 import { TestsSubNav } from '@/shared/ui/TestsSubNav';
 import { QuizArena } from './QuizArena';
 
@@ -21,7 +20,6 @@ export function GamePage() {
   const weakWords = useAppStore((s) => s.weakWords);
   const customVocabByUnit = useAppStore((s) => s.customVocabByUnit);
 
-  const [mode, setMode] = useState<UnitQuizMode>('mixed');
   const [questionCount, setQuestionCount] = useState<number>(10);
   const [seedTick, setSeedTick] = useState(0);
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -52,7 +50,7 @@ export function GamePage() {
       const customWords = customVocabByUnit[unitMeta.id] ?? [];
       const generated = generateUnitQuiz({
         unit: { meta: unitMeta, words: wordsFile.words },
-        mode,
+        mode: 'mixed',
         questionCount,
         customWords,
         weakWordNames: weakWords,
@@ -63,7 +61,7 @@ export function GamePage() {
     } finally {
       setLoading(false);
     }
-  }, [unitMeta, mode, questionCount, customVocabByUnit, weakWords]);
+  }, [unitMeta, questionCount, customVocabByUnit, weakWords]);
 
   useEffect(() => {
     void seedTick;
@@ -84,28 +82,6 @@ export function GamePage() {
           </option>
         ))}
       </select>
-
-      <div className="inline-flex rounded-md border border-ink bg-card p-0.5 font-medium">
-        {(
-          [
-            ['mixed', 'ผสม'],
-            ['qa', 'Q&A'],
-          ] as const
-        ).map(([m, label]) => (
-          <button
-            key={m}
-            type="button"
-            aria-pressed={mode === m}
-            onClick={() => setMode(m)}
-            className={cn(
-              'inline-flex min-h-10 items-center rounded px-3 py-1.5',
-              mode === m ? 'bg-ink text-paper' : 'text-[#6A5C51]',
-            )}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
 
       <select
         aria-label="จำนวนข้อ"
@@ -138,7 +114,7 @@ export function GamePage() {
         title={`ฝึกผสม ${unitMeta?.code ?? ''}: ${unitMeta?.titleEn ?? ''}`}
         subtitle={unitMeta?.titleTh}
         unitOrExamId={activeUnitId}
-        mode={mode}
+        mode="mixed"
         questions={questions}
         onRestart={() => setSeedTick((n) => n + 1)}
         toolbar={toolbar}
